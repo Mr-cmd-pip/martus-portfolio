@@ -1,5 +1,4 @@
 import { siteData } from '../data/portfolio';
-import { Reveal } from './MotionPrimitives';
 
 export default function About() {
   const { about } = siteData;
@@ -14,26 +13,26 @@ export default function About() {
       <div className="mx-auto max-w-6xl px-6 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
-            <Reveal>
+            <div>
               <h2
                 id="about-heading"
                 className="font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl"
               >
                 {about.heading}
               </h2>
-            </Reveal>
+            </div>
           </div>
 
           <div className="lg:col-span-7">
-            <Reveal delay={0.05}>
+            <div>
               <div className="space-y-5 text-base leading-relaxed text-muted sm:text-[1.0625rem]">
                 {about.paragraphs.map((paragraph, index) => (
                   <p key={index}>{paragraph}</p>
                 ))}
               </div>
-            </Reveal>
+            </div>
 
-            <Reveal delay={0.1}>
+            <div>
               <dl className="mt-10 divide-y divide-line border-y border-line">
                 {about.focusItems.map((item) => (
                   <div
@@ -49,7 +48,7 @@ export default function About() {
                   </div>
                 ))}
               </dl>
-            </Reveal>
+            </div>
           </div>
         </div>
       </div>

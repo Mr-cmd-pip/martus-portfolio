@@ -16,7 +16,9 @@ export default function Footer() {
     <footer className="border-t border-line py-8">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <p>
-          {siteData.brand.fullName} · {siteData.brand.location}
+          {siteData.brand.fullName}
+          <br />
+          {siteData.brand.location}
         </p>
 
         {facts.length > 1 && (

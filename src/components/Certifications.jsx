@@ -1,6 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
 import { siteData } from '../data/portfolio';
-import { Reveal } from './MotionPrimitives';
 
 export default function Certifications() {
   return (
@@ -13,7 +12,7 @@ export default function Certifications() {
       <div className="mx-auto max-w-6xl px-6 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
-            <Reveal>
+            <div>
               <h2
                 id="certifications-heading"
                 className="font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl"
@@ -23,11 +22,11 @@ export default function Certifications() {
               <p className="mt-4 text-sm leading-relaxed text-muted">
                 Completed foundational certifications across C programming, cloud architecture, artificial intelligence, and cybersecurity.
               </p>
-            </Reveal>
+            </div>
           </div>
 
           <div className="lg:col-span-8">
-            <Reveal delay={0.05}>
+            <div>
               <ul
                 role="list"
                 className="divide-y divide-line border-y border-line"
@@ -43,7 +42,7 @@ export default function Certifications() {
                       </h3>
                       <p className="mt-0.5 text-sm text-muted">
                         {cert.issuer}
-                        {cert.issuedDate ? ` · ${cert.issuedDate}` : ''}
+                        {cert.issuedDate ? `, ${cert.issuedDate}` : ''}
                       </p>
                     </div>
 
@@ -61,7 +60,7 @@ export default function Certifications() {
                   </li>
                 ))}
               </ul>
-            </Reveal>
+            </div>
           </div>
         </div>
       </div>
