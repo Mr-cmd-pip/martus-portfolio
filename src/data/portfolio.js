@@ -299,6 +299,17 @@ export const siteData = {
     },
   ],
 
+  footer: {
+    // TODO(copy): Replace or extend with your own short lines. These come only
+    // from facts already on this site (About section and projects).
+    facts: [
+      'Also runs Minecraft servers',
+      'Enjoys tinkering with developer tooling',
+      'Builds Discord bots on the side',
+      'Built a transit map for Cebu',
+    ],
+  },
+
   contact: {
     // TODO(copy): Heading is a slogan. Options built only from facts on this site:
     //   'Looking for UI/UX, project management, or developer internships'
