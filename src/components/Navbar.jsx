@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Menu, Search, X } from 'lucide-react';
 import { siteData } from '../data/portfolio';
+import ScrollProgress from './ScrollProgress';
 
 // Loaded on first open so it stays out of the initial bundle
 const loadPalette = () => import('./CommandPalette');
@@ -257,6 +258,8 @@ export default function Navbar() {
           </ul>
         </nav>
       )}
+
+      <ScrollProgress />
 
       {paletteOpen && (
         <Suspense fallback={null}>
