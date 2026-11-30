@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
 import { siteData } from '../data/portfolio';
 import { Reveal } from './MotionPrimitives';
@@ -28,12 +29,9 @@ export default function Contact() {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             <Reveal>
-              <p className="text-xs font-medium text-muted">
-                {contact.eyebrow}
-              </p>
               <h2
                 id="contact-heading"
-                className="mt-3 font-display text-3xl font-semibold leading-tight text-ink sm:text-5xl"
+                className="font-display text-3xl font-semibold leading-tight text-ink sm:text-5xl"
               >
                 {contact.heading}
               </h2>
@@ -44,7 +42,7 @@ export default function Contact() {
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
                   href={`mailto:${contact.email}`}
-                  className="inline-flex min-h-12 items-center gap-2.5 rounded-lg bg-ink px-5 py-3 text-sm font-semibold text-canvas transition-colors duration-150 hover:bg-accent active:scale-[0.98]"
+                  className="btn btn-primary"
                 >
                   <Mail className="h-4 w-4" aria-hidden="true" />
                   <span>{contact.email}</span>
@@ -53,19 +51,23 @@ export default function Contact() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex min-h-12 items-center gap-2 rounded-lg border border-strong bg-surface px-4 py-3 text-sm font-medium text-ink transition-colors hover:border-stronger"
+                  className="btn btn-secondary"
                 >
-                  {copied ? (
-                    <>
+                  {/* Feedback: the check pops in when the copy succeeds */}
+                  <motion.span
+                    key={copied ? 'copied' : 'copy'}
+                    initial={copied ? { opacity: 0, scale: 0.6 } : false}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                    className="inline-flex"
+                  >
+                    {copied ? (
                       <Check className="h-4 w-4 text-accent" aria-hidden="true" />
-                      <span>Copied</span>
-                    </>
-                  ) : (
-                    <>
+                    ) : (
                       <Copy className="h-4 w-4 text-muted" aria-hidden="true" />
-                      <span>Copy email</span>
-                    </>
-                  )}
+                    )}
+                  </motion.span>
+                  <span>{copied ? 'Copied' : 'Copy email'}</span>
                 </button>
               </div>
 
