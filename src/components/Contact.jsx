@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
 import { siteData } from '../data/portfolio';
-import { Magnetic, Reveal } from './MotionPrimitives';
+import { Magnetic } from './MotionPrimitives';
 
 export default function Contact() {
   const { contact } = siteData;
@@ -28,7 +28,7 @@ export default function Contact() {
       <div className="mx-auto max-w-6xl px-6 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
-            <Reveal>
+            <div>
               <h2
                 id="contact-heading"
                 className="font-display text-3xl font-semibold leading-tight text-ink sm:text-5xl"
@@ -77,11 +77,11 @@ export default function Contact() {
               <p className="sr-only" role="status" aria-live="polite">
                 {copied ? `Copied ${contact.email} to clipboard.` : ''}
               </p>
-            </Reveal>
+            </div>
           </div>
 
           <div className="lg:col-span-5 lg:pt-8">
-            <Reveal delay={0.08}>
+            <div>
               <h3 className="text-xs font-medium text-muted">
                 Elsewhere
               </h3>
@@ -101,7 +101,7 @@ export default function Contact() {
                         <span className="block text-sm font-medium text-ink transition-colors group-hover:text-accent">
                           {social.name}
                         </span>
-                        <span className="block font-mono text-xs text-muted">
+                        <span className="block text-sm text-muted">
                           {social.handle}
                         </span>
                       </div>
@@ -113,7 +113,7 @@ export default function Contact() {
                   </li>
                 ))}
               </ul>
-            </Reveal>
+            </div>
           </div>
         </div>
       </div>
