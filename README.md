@@ -1,4 +1,4 @@
-# Matthew Martus — Portfolio
+# Matthew Rimar Martus — Portfolio
 
 Personal portfolio website for **Matthew Rimar Martus**, built with **React (JavaScript + JSX)**, **Vite**, **Tailwind CSS**, and **Framer Motion**.
 
