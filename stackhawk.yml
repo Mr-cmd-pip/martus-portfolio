@@ -1,0 +1,34 @@
+# HawkScan config for martus-portfolio.
+#
+# Surface: one client-rendered SPA (React + Vite, prerendered index.html). There is no
+# backend, API, form or login in this repo, so this is a frontend-only scan (hawkscan
+# skill, SPA Scenario C): it checks security headers, clickjacking, CORS and mixed
+# content. It cannot find injection, auth bypass or IDOR, because there is no server code.
+#
+# Target: the local production build served by `vite preview` (http://localhost:4173).
+# To scan the live site instead:
+#   APP_HOST=https://martus-portfolio.vercel.app hawk scan
+#
+# Expected surface (from dist/): "/" (sections are #anchors on one page), /robots.txt,
+# /favicon.svg, 3 images under /images/projects/, and hashed JS/CSS/font files under /assets/.
+app:
+  applicationId: ${APP_ID:afe46acb-dca9-45fa-8a3e-7c28bc62ce80}
+  env: ${APP_ENV:Production}
+  host: ${APP_HOST:http://localhost:4173}
+
+hawk:
+  spider:
+    # SPA: the Ajax Spider runs the JavaScript so client-rendered content is crawled
+    ajax: true
+    maxDurationMinutes: 2
+
+tags:
+  - name: _STACKHAWK_AGENT
+    value: ${HAWK_AGENT:none}
+  # No StackHawk attack-surface repo matched; breadcrumb for later automapping
+  - name: git_origin
+    value: mr-cmd-pip/martus-portfolio
+  - name: _STACKHAWK_GIT_COMMIT_SHA
+    value: ${COMMIT_SHA:none}
+  - name: _STACKHAWK_GIT_BRANCH
+    value: ${BRANCH_NAME:none}
