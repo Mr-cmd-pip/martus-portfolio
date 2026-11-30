@@ -84,6 +84,13 @@
   h4 {
     font-family: var(--font-display);
     letter-spacing: -0.025em;
+    /* No single-word orphans on headings */
+    text-wrap: balance;
+  }
+
+  p,
+  dd {
+    text-wrap: pretty;
   }
 
   /* Accessible keyboard focus indicator (WCAG 2.4.7 & 1.4.11 >= 3:1 contrast) */
@@ -97,6 +104,36 @@
     :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
       outline: 2px solid Highlight;
     }
+  }
+}
+
+/*
+ * Shared controls: one height, radius, padding and hover/press treatment
+ * for every button and chip on the page.
+ */
+@layer components {
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-5 text-sm font-medium transition-[color,background-color,border-color,transform] duration-150 active:scale-[0.98];
+  }
+
+  .btn-sm {
+    @apply min-h-11 px-4;
+  }
+
+  .btn-primary {
+    @apply bg-ink font-semibold text-canvas hover:bg-accent;
+  }
+
+  .btn-secondary {
+    @apply border border-strong bg-surface text-ink hover:border-stronger;
+  }
+
+  .btn-icon {
+    @apply inline-flex h-11 w-11 items-center justify-center rounded-lg border border-control bg-surface text-muted transition-[color,border-color,transform] duration-150 hover:border-stronger hover:text-ink active:scale-[0.96];
+  }
+
+  .chip {
+    @apply rounded-md border border-chip bg-surface-raised px-2.5 py-1 text-xs font-medium text-ink-soft;
   }
 }
 

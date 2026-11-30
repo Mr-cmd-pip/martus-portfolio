@@ -15,12 +15,9 @@ export default function About() {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <Reveal>
-              <p className="text-xs font-medium text-muted">
-                {about.eyebrow}
-              </p>
               <h2
                 id="about-heading"
-                className="mt-3 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl"
+                className="font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl"
               >
                 {about.heading}
               </h2>
