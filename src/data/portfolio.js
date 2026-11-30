@@ -83,6 +83,9 @@ export const siteData = {
         },
       ],
       screenshot: '/images/projects/waypointr.png',
+      // Optional: which part of the screenshot to keep if it has to be cropped
+      // (any CSS object-position, e.g. 'top', 'left top', 'center'). Defaults to 'top'.
+      screenshotPosition: 'left top',
       screenshotAlt: 'WayPointr map of Cebu transit routes with the route list sidebar',
       liveLinks: [
         {
