@@ -3,12 +3,12 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import { MotionConfig } from 'framer-motion';
 import App from './App.jsx';
 import './index.css';
-import '@fontsource/inter/latin-400.css';
-import '@fontsource/inter/latin-500.css';
-import '@fontsource/inter/latin-600.css';
-import '@fontsource/manrope/latin-500.css';
-import '@fontsource/manrope/latin-600.css';
-import '@fontsource/jetbrains-mono/latin-400.css';
+// Route map type: Overpass (road-sign lettering) for display, Atkinson Hyperlegible Next for reading
+import '@fontsource/overpass/latin-600.css';
+import '@fontsource/overpass/latin-800.css';
+import '@fontsource/atkinson-hyperlegible-next/latin-400.css';
+import '@fontsource/atkinson-hyperlegible-next/latin-500.css';
+import '@fontsource/atkinson-hyperlegible-next/latin-700.css';
 
 const rootElement = document.getElementById('root');
 const app = (

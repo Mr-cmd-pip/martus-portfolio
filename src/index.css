@@ -1,9 +1,8 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-display: "Manrope", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: "Atkinson Hyperlegible Next", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Overpass", "Atkinson Hyperlegible Next", -apple-system, BlinkMacSystemFont, sans-serif;
 
   --color-canvas: var(--bg-canvas);
   --color-surface: var(--bg-surface);
@@ -19,6 +18,9 @@
   --color-action: var(--text-action);
   --color-on-accent: var(--text-on-accent);
   --color-accent: var(--accent);
+  --color-amber: var(--route-amber);
+  --color-plate: var(--plate);
+  --color-on-plate: var(--text-on-plate);
   --color-line: var(--border-line);
   --color-line-soft: var(--border-line-soft);
   --color-card: var(--border-card);
@@ -31,28 +33,32 @@
 
 :root {
   color-scheme: dark;
-  --bg-canvas: #0A0A0A;
-  --bg-surface: #111111;
-  --bg-media: #0D0D0D;
-  --bg-surface-soft: #121212;
-  --bg-surface-active: #141414;
-  --bg-surface-raised: #161616;
-  --bg-surface-elevated: #171717;
-  --border-line: #1A1A1A;
-  --border-line-soft: #1B1B1B;
-  --border-card: #1E1E1E;
-  --border-control: #1F1F1F;
-  --border-chip: #222222;
-  --border-control-strong: #242424;
-  --border-strong: #262626;
-  --border-stronger: #333333;
-  --text-ink: #F5F5F5;
-  --text-ink-soft: #D4D4D4;
-  --text-muted: #929292;
-  --text-muted-soft: rgb(146 146 146 / 90%);
-  --accent: #647BFF;
-  --text-action: #0A0A0A;
-  --text-on-accent: #0A0A0A;
+  /* Route map palette: a night map of Cebu, signboard white, two route colours */
+  --bg-canvas: #0E141B; /* night map */
+  --bg-surface: #121A23;
+  --bg-media: #0B1016;
+  --bg-surface-soft: #141D27;
+  --bg-surface-active: #18222E;
+  --bg-surface-raised: #1A2430;
+  --bg-surface-elevated: #1C2632; /* road */
+  --border-line: #1C2632;
+  --border-line-soft: #1E2935;
+  --border-card: #223040;
+  --border-control: #26364A;
+  --border-chip: #26364A;
+  --border-control-strong: #2B3C50;
+  --border-strong: #2E3F54;
+  --border-stronger: #3A4D64;
+  --text-ink: #F2EDE4; /* signboard */
+  --text-ink-soft: #D9D3C8;
+  --text-muted: #8D99A6;
+  --text-muted-soft: #8592A0;
+  --accent: #647BFF; /* route blue: team projects, links, focus */
+  --route-amber: #F2A541; /* jeepney amber: solo projects */
+  --plate: #F2EDE4;
+  --text-on-plate: #0E141B;
+  --text-action: #0E141B;
+  --text-on-accent: #0E141B;
 }
 
 @layer base {
@@ -74,6 +80,7 @@
     min-height: 100dvh;
     background-color: var(--bg-canvas);
     color: var(--text-ink);
+    font-size: 1.0625rem;
     line-height: 1.6;
     overflow-x: clip;
   }
@@ -83,7 +90,8 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.025em;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
     /* No single-word orphans on headings */
     text-wrap: balance;
   }
@@ -155,8 +163,25 @@
 
 .kinetic-letter {
   display: inline-block;
-  color: color-mix(in oklab, var(--accent) calc(var(--near, 0) * 100%), var(--text-ink));
+  color: color-mix(in oklab, var(--accent) calc(var(--near, 0) * 100%), var(--kinetic-ink, var(--text-ink)));
   transition: color 160ms ease-out;
+}
+
+/*
+ * Signboard plate: the hero's one loud element, after Cebu jeepney route boards.
+ * Outer radius 16, padding 8, so the inset frame is 8.
+ */
+.signboard {
+  --kinetic-ink: var(--text-on-plate);
+  background-color: var(--plate);
+  color: var(--text-on-plate);
+  border-radius: 16px;
+  padding: 8px;
+}
+
+.signboard-frame {
+  border: 2px solid color-mix(in srgb, var(--text-on-plate) 85%, transparent);
+  border-radius: 8px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -164,10 +189,6 @@
     animation: letter-in 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
     animation-delay: calc(var(--i) * 12ms);
   }
-}
-
-.kinetic-dot {
-  color: var(--accent);
 }
 
 @keyframes letter-in {

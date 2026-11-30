@@ -18,7 +18,7 @@ export default function KineticName({ text, id, className = '' }) {
     if (!heading || prefersReducedMotion) return undefined;
     if (!window.matchMedia('(pointer: fine)').matches) return undefined;
 
-    const letters = [...heading.querySelectorAll('.kinetic-letter:not(.kinetic-dot)')];
+    const letters = [...heading.querySelectorAll('.kinetic-letter')];
     let frame = 0;
     let pointer = null;
 
@@ -78,11 +78,6 @@ export default function KineticName({ text, id, className = '' }) {
                   </span>
                 );
               })}
-              {wordIndex === words.length - 1 && (
-                <span className="kinetic-letter kinetic-dot" style={{ '--i': letterIndex }}>
-                  .
-                </span>
-              )}
             </span>
             {wordIndex < words.length - 1 && ' '}
           </span>
