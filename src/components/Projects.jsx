@@ -104,7 +104,7 @@ function StackCard({
       }}
       className="absolute inset-0"
     >
-      <div className="grid h-full overflow-hidden rounded-2xl border border-card bg-surface shadow-2xl lg:grid-cols-[7fr_5fr]">
+      <div className="grid h-full overflow-hidden rounded-2xl border border-card bg-surface shadow-2xl lg:grid-cols-[3fr_2fr]">
         <ProjectCover project={project} />
 
         <div className="flex min-h-0 flex-col p-5 sm:p-6 lg:p-7">
@@ -173,6 +173,7 @@ function ProjectCover({ project }) {
           loading="lazy"
           draggable="false"
           onError={() => setImageFailed(true)}
+          style={{ objectPosition: project.screenshotPosition ?? 'top' }}
           className="h-full w-full object-cover"
         />
       ) : (
@@ -373,8 +374,9 @@ export default function Projects() {
             onKeyDown={handleCarouselKeyDown}
             className="rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
           >
-            <div className="projects-carousel-stage relative h-[36rem] overflow-hidden sm:h-[40rem] lg:h-[33rem]">
-              <div className="relative mx-auto h-full w-full max-w-[720px] sm:max-w-[560px] lg:max-w-[720px]">
+            {/* Desktop card is 960x360: the image column is 576x360, the same 16:10 shape as the screenshots */}
+            <div className="projects-carousel-stage relative h-[36rem] overflow-hidden sm:h-[40rem] lg:h-[24rem]">
+              <div className="relative mx-auto h-full w-full max-w-[720px] sm:max-w-[560px] lg:mt-2 lg:h-[22.5rem] lg:max-w-[960px]">
                 {projects.map((project, projectIndex) => (
                   <StackCard
                     key={project.id}

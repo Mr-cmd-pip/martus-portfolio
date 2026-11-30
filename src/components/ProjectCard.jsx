@@ -9,24 +9,35 @@ export default function ProjectCard({ project, index, headingId, framed = true }
   return (
     // Unframed inside the details dialog, so the dialog's corners aren't doubled by a second card
     <article
-      className={`grid overflow-hidden lg:grid-cols-12 ${
-        framed ? 'rounded-2xl border border-card bg-surface transition-colors duration-150 hover:border-stronger' : ''
+      className={`grid overflow-hidden ${
+        framed
+          ? 'rounded-2xl border border-card bg-surface transition-colors duration-150 hover:border-stronger lg:grid-cols-12'
+          : ''
       }`}
     >
-      {/* Screenshot slot (16:10) */}
+      {/* Screenshot slot. In the dialog it spans the full width at 16:10, uncropped */}
       {project.screenshot && (
-        <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-card bg-media lg:col-span-7 lg:aspect-auto lg:min-h-[380px] lg:border-r lg:border-b-0">
+        <div
+          className={`relative aspect-[16/10] w-full overflow-hidden border-b border-card bg-media ${
+            framed ? 'lg:col-span-7 lg:aspect-auto lg:min-h-[22rem] lg:border-r lg:border-b-0' : ''
+          }`}
+        >
           <img
             src={project.screenshot}
             alt={project.screenshotAlt}
             loading="lazy"
-            className="h-full w-full object-cover"
+            style={{ objectPosition: project.screenshotPosition ?? 'top' }}
+            className="absolute inset-0 h-full w-full object-cover"
           />
         </div>
       )}
 
       {/* Card body */}
-      <div className={`flex flex-col p-6 sm:p-8 lg:p-9 ${project.screenshot ? 'lg:col-span-5' : 'lg:col-span-12'}`}>
+      <div
+        className={`flex flex-col p-6 sm:p-8 lg:p-9 ${
+          framed ? (project.screenshot ? 'lg:col-span-5' : 'lg:col-span-12') : ''
+        }`}
+      >
         <div className="flex items-center gap-2.5">
           <span className="font-mono text-xs text-muted">
             {formattedIndex}
