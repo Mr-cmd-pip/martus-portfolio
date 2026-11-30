@@ -1,4 +1,4 @@
-import { ArrowDownRight, ArrowUpRight, FileText } from 'lucide-react';
+import { ArrowUpRight, FileText } from 'lucide-react';
 import { siteData } from '../data/portfolio';
 import { HeroReveal, Magnetic } from './MotionPrimitives';
 import KineticName from './KineticName';
@@ -14,14 +14,18 @@ export default function Hero() {
       className="relative border-b border-line pt-20 pb-24 sm:pt-28 sm:pb-32 lg:pt-36 lg:pb-36"
     >
       <div className="mx-auto max-w-6xl px-6 sm:px-8">
-        <KineticName
-          id="hero-heading"
-          text={hero.heading}
-          className="font-display text-[clamp(2.85rem,8vw,6rem)] font-medium leading-[0.98] tracking-[-0.035em] text-ink"
-        />
+        <div className="signboard w-fit max-w-full">
+          <div className="signboard-frame px-5 py-4 sm:px-8 sm:py-6">
+            <KineticName
+              id="hero-heading"
+              text={hero.heading}
+              className="font-display text-[clamp(2.25rem,7vw,5.25rem)] font-extrabold uppercase leading-[0.95] tracking-[0.01em]"
+            />
+          </div>
+        </div>
 
         <HeroReveal delay={0.05}>
-          <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl sm:leading-relaxed">
+          <p className="mt-10 max-w-[60ch] text-lg leading-relaxed text-ink-soft sm:text-xl sm:leading-relaxed">
             {hero.subtitle}
           </p>
           <CebuTime className="mt-4" />
@@ -34,8 +38,7 @@ export default function Hero() {
                 href={hero.primaryCta.href}
                 className="btn btn-primary"
               >
-                <span>{hero.primaryCta.label}</span>
-                <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
+                {hero.primaryCta.label}
               </a>
             </Magnetic>
 

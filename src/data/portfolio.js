@@ -9,7 +9,6 @@
 export const siteData = {
   brand: {
     name: 'Matthew Rimar Martus',
-    mark: 'Matthew Rimar Martus.',
     fullName: 'Matthew Rimar Martus',
     location: 'Cebu City, Philippines',
     university: 'Cebu Institute of Technology – University',
@@ -25,7 +24,7 @@ export const siteData = {
   ],
 
   hero: {
-    heading: 'Matthew Rimar Martus.',
+    heading: 'Matthew Rimar Martus',
     subtitle:
       'Fourth-year BS Information Technology student at Cebu Institute of Technology – University. I build web apps and Discord bots, and I am open to UI/UX Design, Project Management, or Software Developer internships.',
     // TODO: Add 2–3 true, verifiable proof points as { label, value } entries.

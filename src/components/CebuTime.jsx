@@ -41,15 +41,14 @@ export default function CebuTime({ className = '' }) {
       Cebu, PH
       {now ? (
         <>
-          <span aria-hidden="true"> · </span>
+          <span aria-hidden="true">, </span>
           <time dateTime={now.toISOString()}>{formatter.format(now)}</time>
           <span className="sr-only"> local time</span>
         </>
       ) : (
         // Reserves the width of the time so nothing shifts when it appears
         <span aria-hidden="true" className="invisible">
-          {' '}
-          · 12:00 PM
+          , 12:00 PM
         </span>
       )}
     </p>

@@ -141,9 +141,6 @@ export default function Navbar() {
           className="inline-flex min-h-11 items-center font-display text-base font-semibold tracking-tight text-ink transition-colors hover:text-accent"
         >
           {siteData.brand.name}
-          <span className="text-accent" aria-hidden="true">
-            .
-          </span>
         </a>
 
         {/* Desktop navigation */}
