@@ -132,6 +132,12 @@
     @apply inline-flex h-11 w-11 items-center justify-center rounded-lg border border-control bg-surface text-muted transition-[color,border-color,transform] duration-150 hover:border-stronger hover:text-ink active:scale-[0.96];
   }
 
+  /* Keycaps: the site's signature detail, used for keyboard shortcuts only */
+  .kbd {
+    @apply inline-flex h-6 min-w-6 items-center justify-center rounded-md border border-strong bg-surface-raised px-1.5 font-sans text-xs font-medium text-muted;
+    box-shadow: inset 0 -1px 0 var(--border-stronger);
+  }
+
   .chip {
     @apply rounded-md border border-chip bg-surface-raised px-2.5 py-1 text-xs font-medium text-ink-soft;
   }
