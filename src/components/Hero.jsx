@@ -2,6 +2,7 @@ import { ArrowDownRight, ArrowUpRight, FileText } from 'lucide-react';
 import { siteData } from '../data/portfolio';
 import { HeroReveal } from './MotionPrimitives';
 import KineticName from './KineticName';
+import CebuTime from './CebuTime';
 
 export default function Hero() {
   const { hero } = siteData;
@@ -23,6 +24,7 @@ export default function Hero() {
           <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl sm:leading-relaxed">
             {hero.subtitle}
           </p>
+          <CebuTime className="mt-4" />
         </HeroReveal>
 
         <HeroReveal delay={0.1}>
