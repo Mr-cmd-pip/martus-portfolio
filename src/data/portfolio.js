@@ -8,8 +8,8 @@
 
 export const siteData = {
   brand: {
-    name: 'Matthew Martus',
-    mark: 'Matthew Martus.',
+    name: 'Matthew Rimar Martus',
+    mark: 'Matthew Rimar Martus.',
     fullName: 'Matthew Rimar Martus',
     location: 'Cebu City, Philippines',
     university: 'Cebu Institute of Technology – University',
@@ -25,7 +25,7 @@ export const siteData = {
   ],
 
   hero: {
-    heading: 'Matthew Martus.',
+    heading: 'Matthew Rimar Martus.',
     subtitle:
       'Fourth-year BS Information Technology student at Cebu Institute of Technology – University. I build web apps and Discord bots, and I am open to UI/UX Design, Project Management, or Software Developer internships.',
     // TODO: Add 2–3 true, verifiable proof points as { label, value } entries.
@@ -68,6 +68,29 @@ export const siteData = {
   },
 
   projects: [
+    {
+      id: 'waypointr',
+      title: 'WayPointr',
+      role: 'Solo Project',
+      roleNote: 'Map, route browser, trip planner, and OpenStreetMap data pipeline',
+      description:
+        'Map-first explorer for jeepney, bus, and ferry routes in and around Cebu, with a trip planner. Runs on static OpenStreetMap data and installs as an offline-ready PWA.',
+      stack: ['React', 'MapLibre GL', 'Tailwind CSS', 'Vitest', 'OpenStreetMap'],
+      repos: [
+        {
+          label: 'GitHub',
+          url: 'https://github.com/Mr-cmd-pip/waypointr',
+        },
+      ],
+      screenshot: '/images/projects/waypointr.png',
+      screenshotAlt: 'WayPointr map of Cebu transit routes with the route list sidebar',
+      liveLinks: [
+        {
+          label: 'Live Demo',
+          url: 'https://mr-cmd-pip.github.io/waypointr/',
+        },
+      ],
+    },
     {
       id: 'mentalease',
       title: 'MentalEase',
@@ -275,6 +298,17 @@ export const siteData = {
         'https://www.credly.com/badges/ab38ba39-53f3-4472-b031-18eb32a74a91/public_url',
     },
   ],
+
+  footer: {
+    // TODO(copy): Replace or extend with your own short lines. These come only
+    // from facts already on this site (About section and projects).
+    facts: [
+      'Also runs Minecraft servers',
+      'Enjoys tinkering with developer tooling',
+      'Builds Discord bots on the side',
+      'Built a transit map for Cebu',
+    ],
+  },
 
   contact: {
     // TODO(copy): Heading is a slogan. Options built only from facts on this site:

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
 import { siteData } from '../data/portfolio';
-import { Reveal } from './MotionPrimitives';
+import { Magnetic, Reveal } from './MotionPrimitives';
 
 export default function Contact() {
   const { contact } = siteData;
@@ -40,13 +40,15 @@ export default function Contact() {
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
-                <a
-                  href={`mailto:${contact.email}`}
-                  className="btn btn-primary"
-                >
-                  <Mail className="h-4 w-4" aria-hidden="true" />
-                  <span>{contact.email}</span>
-                </a>
+                <Magnetic className="max-w-full">
+                  <a
+                    href={`mailto:${contact.email}`}
+                    className="btn btn-primary max-w-full"
+                  >
+                    <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span className="truncate">{contact.email}</span>
+                  </a>
+                </Magnetic>
 
                 <button
                   type="button"
