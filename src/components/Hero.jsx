@@ -19,7 +19,7 @@ export default function Hero() {
             <KineticName
               id="hero-heading"
               text={hero.heading}
-              className="font-display text-[clamp(2.25rem,7vw,5.25rem)] font-extrabold uppercase leading-[0.95] tracking-[0.01em]"
+              className="font-display text-[clamp(2.25rem,6vw,4.25rem)] font-extrabold uppercase leading-[0.95] tracking-[0.01em]"
             />
           </div>
         </div>

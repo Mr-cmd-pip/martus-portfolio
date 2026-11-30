@@ -279,31 +279,3 @@
     display: grid;
   }
 }
-
-.projects-carousel-enhanced {
-  display: none;
-}
-
-.projects-carousel-ready .projects-carousel-enhanced {
-  display: block;
-}
-
-.projects-carousel-ready .projects-list-fallback {
-  display: none;
-}
-
-.projects-carousel-stage {
-  touch-action: pan-y;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .projects-carousel-enhanced {
-    display: none !important;
-  }
-
-  .projects-list-fallback,
-  .projects-carousel-ready .projects-list-fallback {
-    display: flex !important;
-  }
-}
-
