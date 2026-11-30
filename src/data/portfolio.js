@@ -25,7 +25,6 @@ export const siteData = {
   ],
 
   hero: {
-    availability: 'Open to internships & web collaborations',
     heading: 'Matthew Martus.',
     subtitle:
       'Fourth-year BS Information Technology student at Cebu Institute of Technology – University. I build web apps and Discord bots, and I am open to UI/UX Design, Project Management, or Software Developer internships.',
@@ -44,7 +43,9 @@ export const siteData = {
   },
 
   about: {
-    eyebrow: 'About',
+    // TODO(copy): Heading is generic. Options built only from facts on this site:
+    //   'IT student in Cebu building web apps and Discord bots'
+    //   'Web apps, Discord bots, and the sprints behind them'
     heading: 'Building software, coordinating teams, and staying curious.',
     paragraphs: [
       'I am a fourth-year BS Information Technology student at Cebu Institute of Technology – University in Cebu City, Philippines. Across academic and personal builds, I work on web applications and Discord bots.',
@@ -276,7 +277,9 @@ export const siteData = {
   ],
 
   contact: {
-    eyebrow: 'Contact',
+    // TODO(copy): Heading is a slogan. Options built only from facts on this site:
+    //   'Looking for UI/UX, project management, or developer internships'
+    //   'Open to internships and web collaborations'
     heading: "Let's build something thoughtful.",
     description:
       'Open to UI/UX Design, Project Management, or Software Developer internships, and happy to collaborate on web projects.',

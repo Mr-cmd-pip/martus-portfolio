@@ -108,10 +108,10 @@ function StackCard({
         <ProjectCover project={project} />
 
         <div className="flex min-h-0 flex-col p-5 sm:p-6 lg:p-7">
-          <span className="w-fit max-w-full truncate rounded-full border border-chip bg-surface-raised px-3 py-1 text-xs font-medium text-muted">
+          <span className="max-w-full truncate text-xs font-medium text-muted">
             {project.role}
           </span>
-          <h3 className="mt-4 font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+          <h3 className="mt-2 font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
             {project.title}
           </h3>
           <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-muted sm:text-[0.9375rem]">
@@ -125,10 +125,7 @@ function StackCard({
               className="mt-5 flex flex-wrap gap-2"
             >
               {project.stack.slice(0, 3).map((technology) => (
-                <li
-                  key={technology}
-                  className="rounded-md border border-chip bg-surface-raised px-2.5 py-1 font-mono text-xs text-ink-soft"
-                >
+                <li key={technology} className="chip">
                   {technology}
                 </li>
               ))}
@@ -141,13 +138,13 @@ function StackCard({
                 type="button"
                 onPointerDown={(event) => event.stopPropagation()}
                 onClick={(event) => onOpenDetails(project, index, event.currentTarget)}
-                className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-control bg-surface px-4 text-sm font-medium text-ink transition-colors hover:border-stronger hover:text-accent"
+                className="btn btn-sm btn-secondary"
               >
                 View details
                 <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
               </button>
             ) : (
-              <span aria-hidden="true" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink">
+              <span aria-hidden="true" className="btn btn-sm btn-secondary">
                 View details
                 <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
               </span>
@@ -165,9 +162,7 @@ function ProjectCover({ project }) {
 
   return (
     <div
-      className={`relative aspect-[16/10] w-full overflow-hidden border-b border-card bg-media lg:aspect-auto lg:h-full lg:border-b-0 lg:border-r ${
-        hasImage ? '' : 'bg-gradient-to-br from-surface-raised via-surface to-accent/20'
-      }`}
+      className="relative aspect-[16/10] w-full overflow-hidden border-b border-card bg-media lg:aspect-auto lg:h-full lg:border-b-0 lg:border-r"
       role={hasImage ? undefined : 'img'}
       aria-label={hasImage ? undefined : `${project.title} project cover`}
     >
@@ -181,8 +176,9 @@ function ProjectCover({ project }) {
           className="h-full w-full object-cover"
         />
       ) : (
+        // TODO(asset): No screenshot yet. Add one in public/images/projects/ (see src/data/portfolio.js).
         <div className="absolute inset-0 flex items-end p-6 sm:p-8">
-          <span className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+          <span className="font-display text-3xl font-semibold tracking-tight text-muted-soft sm:text-4xl">
             {project.title}
           </span>
         </div>
@@ -239,18 +235,17 @@ function ProjectDetailsDialog({ selectedProject, onClose, dialogRef, closeButton
               type="button"
               onClick={onClose}
               aria-label="Close project details"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-control bg-surface text-muted transition-colors hover:border-stronger hover:text-ink"
+              className="btn-icon"
             >
               <X aria-hidden="true" className="h-5 w-5" />
             </button>
           </div>
-          <div className="p-4 sm:p-6">
-            <ProjectCard
-              project={selectedProject.project}
-              index={selectedProject.index}
-              headingId="project-details-title"
-            />
-          </div>
+          <ProjectCard
+            project={selectedProject.project}
+            index={selectedProject.index}
+            headingId="project-details-title"
+            framed={false}
+          />
         </>
       )}
     </dialog>
@@ -354,10 +349,9 @@ export default function Projects() {
         <Reveal>
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-xs font-medium text-muted">Selected work</p>
               <h2
                 id="projects-heading"
-                className="mt-3 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl"
+                className="font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl"
               >
                 Projects
               </h2>
@@ -406,7 +400,7 @@ export default function Projects() {
                 type="button"
                 onClick={prev}
                 aria-label="Previous project"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-control bg-surface text-muted transition-colors hover:border-stronger hover:text-ink"
+                className="btn-icon"
               >
                 <ChevronLeft aria-hidden="true" className="h-5 w-5" />
               </button>
@@ -414,11 +408,11 @@ export default function Projects() {
                 type="button"
                 onClick={next}
                 aria-label="Next project"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-control bg-surface text-muted transition-colors hover:border-stronger hover:text-ink"
+                className="btn-icon"
               >
                 <ChevronRight aria-hidden="true" className="h-5 w-5" />
               </button>
-              <span className="ml-1 font-mono text-sm text-muted">
+              <span className="ml-1 font-mono text-sm tabular-nums text-muted">
                 {String(index + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
               </span>
             </div>
@@ -435,7 +429,7 @@ export default function Projects() {
                 >
                   <span
                     className={`block h-3 rounded-full transition-[width,background-color] ${
-                      projectIndex === index ? 'w-6 bg-accent' : 'w-3 bg-stronger hover:bg-muted'
+                      projectIndex === index ? 'w-6 bg-accent' : 'w-3 bg-muted/70 hover:bg-muted'
                     }`}
                   />
                 </button>

@@ -1,13 +1,18 @@
 import { ArrowUpRight } from 'lucide-react';
 
-export default function ProjectCard({ project, index, headingId }) {
+export default function ProjectCard({ project, index, headingId, framed = true }) {
   const formattedIndex = String(index + 1).padStart(2, '0');
   const repos = project.repos ?? [];
   const liveLinks = project.liveLinks ?? [];
   const hasLinks = repos.length > 0 || liveLinks.length > 0;
 
   return (
-    <article className="group grid overflow-hidden rounded-2xl border border-card bg-surface transition-colors duration-150 hover:border-stronger lg:grid-cols-12">
+    // Unframed inside the details dialog, so the dialog's corners aren't doubled by a second card
+    <article
+      className={`grid overflow-hidden lg:grid-cols-12 ${
+        framed ? 'rounded-2xl border border-card bg-surface transition-colors duration-150 hover:border-stronger' : ''
+      }`}
+    >
       {/* Screenshot slot (16:10) */}
       {project.screenshot && (
         <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-card bg-media lg:col-span-7 lg:aspect-auto lg:min-h-[380px] lg:border-r lg:border-b-0">
@@ -23,7 +28,7 @@ export default function ProjectCard({ project, index, headingId }) {
       {/* Card body */}
       <div className={`flex flex-col p-6 sm:p-8 lg:p-9 ${project.screenshot ? 'lg:col-span-5' : 'lg:col-span-12'}`}>
         <div className="flex items-center gap-2.5">
-          <span className="font-mono text-xs text-accent">
+          <span className="font-mono text-xs text-muted">
             {formattedIndex}
           </span>
           <span className="text-xs font-medium text-muted">
@@ -56,10 +61,7 @@ export default function ProjectCard({ project, index, headingId }) {
             className="mt-6 flex flex-wrap gap-2"
           >
             {project.stack.map((tech) => (
-              <li
-                key={tech}
-                className="rounded-md border border-chip bg-surface-raised px-2.5 py-1 font-mono text-xs text-ink-soft"
-              >
+              <li key={tech} className="chip">
                 {tech}
               </li>
             ))}
