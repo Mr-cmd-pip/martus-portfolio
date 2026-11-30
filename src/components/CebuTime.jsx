@@ -37,18 +37,18 @@ export default function CebuTime({ className = '' }) {
   }, []);
 
   return (
-    <p className={`text-sm tabular-nums text-muted ${className}`}>
-      Cebu, PH
+    // Read like a departure board: place, then the time
+    <p className={`flex items-baseline gap-3 tabular-nums ${className}`}>
+      <span className="text-sm text-muted">Cebu</span>
       {now ? (
-        <>
-          <span aria-hidden="true">, </span>
-          <time dateTime={now.toISOString()}>{formatter.format(now)}</time>
+        <time dateTime={now.toISOString()} className="font-display text-lg font-semibold text-ink">
+          {formatter.format(now)}
           <span className="sr-only"> local time</span>
-        </>
+        </time>
       ) : (
         // Reserves the width of the time so nothing shifts when it appears
-        <span aria-hidden="true" className="invisible">
-          , 12:00 PM
+        <span aria-hidden="true" className="invisible font-display text-lg font-semibold">
+          12:00 PM
         </span>
       )}
     </p>
