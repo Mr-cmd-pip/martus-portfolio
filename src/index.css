@@ -137,6 +137,40 @@
   }
 }
 
+/*
+ * Kinetic hero name. The entrance is CSS so it plays from the prerendered
+ * HTML before hydration and still ends fully visible if JS never loads.
+ * --near (0..1) is set by the pointer handler to tint letters toward the accent.
+ */
+.kinetic-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.kinetic-letter {
+  display: inline-block;
+  color: color-mix(in oklab, var(--accent) calc(var(--near, 0) * 100%), var(--text-ink));
+  transition: color 160ms ease-out;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kinetic-letter {
+    animation: letter-in 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--i) * 12ms);
+  }
+}
+
+.kinetic-dot {
+  color: var(--accent);
+}
+
+@keyframes letter-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
 /* Skip link: visually hidden until keyboard focus */
 .skip-link {
   position: fixed;
