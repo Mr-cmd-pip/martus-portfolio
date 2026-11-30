@@ -138,7 +138,7 @@ export default function Navbar() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 sm:px-8">
         <a
           href="#top"
-          className="font-display text-base font-semibold tracking-tight text-ink transition-colors hover:text-accent"
+          className="inline-flex min-h-11 items-center font-display text-base font-semibold tracking-tight text-ink transition-colors hover:text-accent"
         >
           {siteData.brand.name}
           <span className="text-accent" aria-hidden="true">
