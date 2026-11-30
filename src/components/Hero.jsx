@@ -1,6 +1,6 @@
 import { ArrowDownRight, ArrowUpRight, FileText } from 'lucide-react';
 import { siteData } from '../data/portfolio';
-import { HeroReveal } from './MotionPrimitives';
+import { HeroReveal, Magnetic } from './MotionPrimitives';
 import KineticName from './KineticName';
 import CebuTime from './CebuTime';
 
@@ -29,13 +29,15 @@ export default function Hero() {
 
         <HeroReveal delay={0.1}>
           <div className="mt-10 flex flex-wrap items-center gap-4">
-            <a
-              href={hero.primaryCta.href}
-              className="btn btn-primary"
-            >
-              <span>{hero.primaryCta.label}</span>
-              <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
-            </a>
+            <Magnetic>
+              <a
+                href={hero.primaryCta.href}
+                className="btn btn-primary"
+              >
+                <span>{hero.primaryCta.label}</span>
+                <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </Magnetic>
 
             <a
               href={hero.secondaryCta.href}
