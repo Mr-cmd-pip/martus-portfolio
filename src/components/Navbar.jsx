@@ -1,6 +1,17 @@
-import { useEffect, useRef, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { Menu, Search, X } from 'lucide-react';
 import { siteData } from '../data/portfolio';
+
+// Loaded on first open so it stays out of the initial bundle
+const loadPalette = () => import('./CommandPalette');
+const CommandPalette = lazy(loadPalette);
+
+function isEditable(element) {
+  return (
+    element instanceof HTMLElement &&
+    (element.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(element.tagName))
+  );
+}
 
 /** Sticky navigation with IntersectionObserver-based scrollspy. */
 export default function Navbar() {
@@ -9,6 +20,55 @@ export default function Navbar() {
   const toggleBtnRef = useRef(null);
   const firstMobileLinkRef = useRef(null);
   const mobileNavRef = useRef(null);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  // SSR renders ⌘; switched to Ctrl after mount on non-Apple platforms
+  const [isApple, setIsApple] = useState(true);
+  const paletteOpenerRef = useRef(null);
+
+  const openPalette = () => {
+    paletteOpenerRef.current = document.activeElement;
+    setPaletteOpen(true);
+  };
+
+  const closePalette = ({ returnFocus = true } = {}) => {
+    setPaletteOpen(false);
+    if (!returnFocus) return;
+    window.requestAnimationFrame(() => {
+      const opener = paletteOpenerRef.current;
+      if (opener?.isConnected && opener !== document.body) opener.focus();
+    });
+  };
+
+  useEffect(() => {
+    const platform = navigator.userAgentData?.platform ?? navigator.platform ?? '';
+    setIsApple(/mac|iphone|ipad|ipod/i.test(platform));
+  }, []);
+
+  useEffect(() => {
+    const handleShortcut = (event) => {
+      const isModK = (event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === 'k';
+      const isSlash =
+        event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey && !isEditable(event.target);
+      if (!isModK && !isSlash) return;
+
+      // Don't stack on top of another open dialog (e.g. project details)
+      const otherDialogOpen = [...document.querySelectorAll('dialog[open]')].some(
+        (dialog) => dialog.getAttribute('aria-label') !== 'Command menu'
+      );
+      if (otherDialogOpen) return;
+
+      event.preventDefault();
+      if (isModK && paletteOpen) {
+        closePalette();
+      } else if (!paletteOpen) {
+        setMenuOpen(false);
+        openPalette();
+      }
+    };
+
+    document.addEventListener('keydown', handleShortcut);
+    return () => document.removeEventListener('keydown', handleShortcut);
+  }, [paletteOpen]);
 
   useEffect(() => {
     const sectionIds = siteData.navLinks.map((item) => item.id);
@@ -114,6 +174,20 @@ export default function Navbar() {
                 </li>
               );
             })}
+            <li className="hidden lg:block">
+              <button
+                type="button"
+                onClick={openPalette}
+                onPointerEnter={loadPalette}
+                onFocus={loadPalette}
+                aria-label="Open command menu"
+                aria-keyshortcuts={isApple ? 'Meta+K /' : 'Control+K /'}
+                className="inline-flex h-11 w-[4.5rem] items-center justify-center gap-1 rounded-lg transition-colors hover:bg-surface-soft"
+              >
+                <kbd className="kbd">{isApple ? '⌘' : 'Ctrl'}</kbd>
+                <kbd className="kbd">K</kbd>
+              </button>
+            </li>
           </ul>
         </nav>
 
@@ -166,8 +240,28 @@ export default function Navbar() {
                 </li>
               );
             })}
+            <li>
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  paletteOpenerRef.current = toggleBtnRef.current;
+                  setPaletteOpen(true);
+                }}
+                className="flex min-h-11 w-full items-center gap-2 rounded-lg px-3 py-2 text-base font-medium text-muted transition-colors hover:bg-surface-soft hover:text-ink"
+              >
+                <Search className="h-4 w-4" aria-hidden="true" />
+                <span>Search</span>
+              </button>
+            </li>
           </ul>
         </nav>
+      )}
+
+      {paletteOpen && (
+        <Suspense fallback={null}>
+          <CommandPalette onClose={closePalette} />
+        </Suspense>
       )}
     </header>
   );
