@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Code2, GitBranch, Network, Pause, Play, Sparkles, Workflow } from 'lucide-react';
+import { Code2, GitBranch, Network, Pause, Play, Workflow } from 'lucide-react';
 import {
   SiC,
   SiClaude,
@@ -56,7 +56,7 @@ const skillIcons = {
   Agile: GitBranch,
   Scrum: Workflow,
   Claude: SiClaude,
-  Antigravity: Sparkles,
+  Antigravity: Code2,
   'GitHub Copilot': SiGithubcopilot,
 };
 
@@ -71,8 +71,9 @@ function SkillChip({ item }) {
 
   return (
     <li className="mx-2 shrink-0 sm:mx-3">
-      <div className="group flex items-center gap-3 rounded-xl border border-card bg-surface py-2 pl-2 pr-4 transition-colors">
-        <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-surface-raised text-muted transition-colors group-hover:bg-accent/10 group-hover:text-accent">
+      {/* Inner radius 8 = outer 16 − padding 8 */}
+      <div className="flex items-center gap-3 rounded-2xl border border-card bg-surface py-2 pl-2 pr-4">
+        <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-surface-raised text-muted">
           <Icon
             aria-hidden="true"
             focusable="false"
@@ -80,7 +81,7 @@ function SkillChip({ item }) {
             color="currentColor"
           />
         </span>
-        <span className="font-display text-lg font-semibold text-muted transition-colors group-hover:text-accent sm:text-xl">
+        <span className="font-display text-lg font-semibold text-muted sm:text-xl">
           {name}
         </span>
       </div>
@@ -104,12 +105,9 @@ export default function Skills() {
       <div className="mx-auto max-w-6xl px-6 sm:px-8">
         <Reveal>
           <div className="max-w-xl">
-            <p className="text-xs font-medium text-muted">
-              Toolkit
-            </p>
             <h2
               id="skills-heading"
-              className="mt-3 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl"
+              className="font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl"
             >
               Skills &amp; Practices
             </h2>
@@ -125,7 +123,7 @@ export default function Skills() {
             onClick={() => setIsPaused((paused) => !paused)}
             aria-label={isPaused ? 'Play skills animation' : 'Pause skills animation'}
             aria-pressed={isPaused}
-            className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-control bg-surface px-4 text-sm font-medium text-muted transition-colors hover:border-stronger hover:text-ink"
+            className="btn btn-sm btn-secondary text-muted hover:text-ink"
           >
             {isPaused ? (
               <Play aria-hidden="true" className="h-4 w-4" />
@@ -177,10 +175,7 @@ export default function Skills() {
                 {group.items.map((item) => {
                   const { name } = getSkillDetails(item);
                   return (
-                    <li
-                      key={name}
-                      className="rounded-md border border-chip bg-surface-raised px-2.5 py-1 text-xs font-medium text-ink-soft"
-                    >
+                    <li key={name} className="chip">
                       {name}
                     </li>
                   );

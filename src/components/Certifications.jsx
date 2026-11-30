@@ -1,4 +1,4 @@
-import { ArrowUpRight, Award } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { siteData } from '../data/portfolio';
 import { Reveal } from './MotionPrimitives';
 
@@ -14,12 +14,9 @@ export default function Certifications() {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
             <Reveal>
-              <p className="text-xs font-medium text-muted">
-                Learning
-              </p>
               <h2
                 id="certifications-heading"
-                className="mt-3 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl"
+                className="font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl"
               >
                 Certifications
               </h2>
@@ -40,19 +37,14 @@ export default function Certifications() {
                     key={cert.title}
                     className="flex flex-col gap-3 py-5 sm:flex-row sm:items-center sm:justify-between"
                   >
-                    <div className="flex items-start gap-3.5">
-                      <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-control bg-surface-soft text-muted">
-                        <Award className="h-4 w-4" aria-hidden="true" />
-                      </span>
-                      <div>
-                        <h3 className="font-display text-base font-medium text-ink sm:text-lg">
-                          {cert.title}
-                        </h3>
-                        <p className="mt-0.5 text-sm text-muted">
-                          {cert.issuer}
-                          {cert.issuedDate ? ` · ${cert.issuedDate}` : ''}
-                        </p>
-                      </div>
+                    <div>
+                      <h3 className="font-display text-base font-medium text-ink sm:text-lg">
+                        {cert.title}
+                      </h3>
+                      <p className="mt-0.5 text-sm text-muted">
+                        {cert.issuer}
+                        {cert.issuedDate ? ` · ${cert.issuedDate}` : ''}
+                      </p>
                     </div>
 
                     {cert.credentialUrl && (
