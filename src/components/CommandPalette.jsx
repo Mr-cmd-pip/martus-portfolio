@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { goToSection } from '../lib/sectionNav';
 import { ArrowUpRight, Check, Copy, FileText, Hash, Search } from 'lucide-react';
 import { siteData } from '../data/portfolio';
 
@@ -121,10 +122,7 @@ export default function CommandPalette({ onClose }) {
     window.requestAnimationFrame(() => {
       const section = document.getElementById(run.target);
       if (!section) return;
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      section.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-      section.focus({ preventScroll: true });
-      window.history.pushState(null, '', run.href);
+      goToSection(section);
     });
   };
 
