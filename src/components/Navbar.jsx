@@ -2,7 +2,6 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Menu, Search, X } from 'lucide-react';
 import { siteData } from '../data/portfolio';
 import ScrollProgress from './ScrollProgress';
-import { installSectionLinks } from '../lib/sectionNav';
 
 // Loaded on first open so it stays out of the initial bundle
 const loadPalette = () => import('./CommandPalette');
@@ -72,8 +71,6 @@ export default function Navbar() {
     return () => document.removeEventListener('keydown', handleShortcut);
   }, [paletteOpen]);
 
-  useEffect(() => installSectionLinks(), []);
-
   useEffect(() => {
     const sectionIds = siteData.navLinks.map((item) => item.id);
     const sections = sectionIds
@@ -133,7 +130,7 @@ export default function Navbar() {
   };
 
   return (
-    <header className="site-header sticky top-0 z-40 border-b border-line bg-canvas/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-line bg-canvas/90 backdrop-blur-md">
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
