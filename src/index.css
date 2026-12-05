@@ -225,3 +225,21 @@
     animation: none !important;
   }
 }
+
+/* Section links (lib/sectionNav.js): the page slides like a deck. Down the page the old view lifts
+   away and the new one rises in; up the page, the reverse. The header stays put. */
+.site-header { view-transition-name: site-header; }
+::view-transition-group(site-header) { z-index: 100; }
+::view-transition { pointer-events: none; }
+:root { --slide: 72px; }
+@media (width < 640px) { :root { --slide: 36px; } }
+@keyframes slide-out-up { to { opacity: 0; translate: 0 calc(-1 * var(--slide)); } }
+@keyframes slide-in-up { from { opacity: 0; translate: 0 var(--slide); } }
+@keyframes slide-out-down { to { opacity: 0; translate: 0 var(--slide); } }
+@keyframes slide-in-down { from { opacity: 0; translate: 0 calc(-1 * var(--slide)); } }
+@media (prefers-reduced-motion: no-preference) {
+  html[data-nav='down']::view-transition-old(root) { animation: slide-out-up 420ms cubic-bezier(0.4, 0, 1, 1) both; }
+  html[data-nav='down']::view-transition-new(root) { animation: slide-in-up 760ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  html[data-nav='up']::view-transition-old(root) { animation: slide-out-down 420ms cubic-bezier(0.4, 0, 1, 1) both; }
+  html[data-nav='up']::view-transition-new(root) { animation: slide-in-down 760ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+}
