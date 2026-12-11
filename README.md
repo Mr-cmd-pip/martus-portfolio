@@ -11,7 +11,7 @@ npm run build     # dist/ (prerendered pages + sitemap.xml)
 npm run preview   # http://localhost:4173, serves the real security headers from vercel.json
 ```
 
-Check CSP and theme behavior with `build` + `preview`, not `dev`. `/api/contact` only runs on Vercel (or `vercel dev`).
+Check CSP and theme behavior with `build` + `preview`, not `dev`.
 
 ## Edit content
 
@@ -32,15 +32,9 @@ Components never hold copy. Edit these files in `src/data/`:
 
 **Images:** run `node scripts/optimize-images.mjs path/to/image.png` (makes a 1200px WebP), put it in `public/images/projects/`, point the project at it, delete the original. Resume: replace `public/Matthew-Martus-Resume.pdf`. Link preview: replace `public/og-preview.png` (1200×630).
 
-## Contact form
+## Contact
 
-`api/contact.js` validates on the server, drops honeypot and too-fast submissions, allows 3 messages per 10 minutes per IP (best effort, in memory), and sends through Resend. Set in Vercel → Settings → Environment Variables:
-
-- `RESEND_API_KEY`
-- `CONTACT_TO` — inbox that receives messages
-- `CONTACT_FROM` — a sender verified in Resend, e.g. `Portfolio <contact@yourdomain>`
-
-Without them the form tells visitors to email directly. The CSP already allows the form (`connect-src 'self'`); the provider call is server-side.
+No form: visitors copy the email or open their mail app (`src/data/profile.js` → `contact.email`).
 
 ## Interactions
 

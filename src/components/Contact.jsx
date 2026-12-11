@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { siteData } from '../data/portfolio';
 import Button from './Button';
-import ContactForm from './ContactForm';
 import Section from './Section';
 import StatusBadge from './StatusBadge';
 
@@ -20,7 +19,7 @@ export default function Contact() {
   return (
     <Section id="contact" num="09 — Contact" title="Contact">
       <div className="grid-12 gap-y-12">
-        <div className="col-span-4 flex flex-col gap-8 sm:col-span-12 md:col-span-5">
+        <div className="col-span-4 flex flex-col gap-8 sm:col-span-12 md:col-span-7 lg:col-span-6">
           <StatusBadge>Open to internships</StatusBadge>
           <h3 className="t-h2">{contact.heading}</h3>
           <p className="t-lg text-muted">{contact.description}</p>
@@ -46,9 +45,6 @@ export default function Contact() {
               </a>
             </li>
           </ul>
-        </div>
-        <div className="col-span-4 sm:col-span-12 md:col-span-6 md:col-start-7">
-          <ContactForm />
         </div>
       </div>
     </Section>
