@@ -123,6 +123,28 @@ export const siteData = {
       ],
     },
     {
+      id: 'mentalease',
+      accent: '#4FD1A5', // card glow and highlights
+      tags: ['Web'], // filter chips on the Projects section
+      title: 'MentalEase',
+      role: 'Scrum Master',
+      roleNote: 'Sprint planning, Agile, task coordination',
+      description:
+        'Student mental health web app with mood tracking, journaling, anonymous community posts, and wellness resources.',
+      stack: ['Django', 'Supabase'],
+      repos: [
+        {
+          label: 'GitHub',
+          url: 'https://github.com/Arvs013/CSIT327-G2-MentalEase',
+        },
+      ],
+      // TODO: Add screenshot in public/images/projects/mentalease.png and set path below
+      screenshot: null,
+      screenshotAlt: 'MentalEase web application screenshot',
+      // TODO: Add live demo URL(s) if deployed
+      liveLinks: [],
+    },
+    {
       id: 'japlearn-2',
       accent: '#A855F7', // card glow and highlights
       tags: ['Web'], // filter chips on the Projects section
@@ -218,6 +240,31 @@ export const siteData = {
       screenshot: null,
       screenshotAlt: 'DigiHealth clinic appointment system screenshot',
       // TODO: Add live demo URL if deployed
+      liveLinks: [],
+    },
+    {
+      id: 'discord-bots',
+      accent: '#8B9BFF', // card glow and highlights
+      tags: ['Bots'], // filter chips on the Projects section
+      title: 'Discord Bots',
+      role: 'Solo Project',
+      roleNote: 'Modular utility bot & AFK voice bot',
+      description:
+        'A modular bot (music, moderation, welcome, general commands) and an AFK voice bot with independent connections per server.',
+      stack: ['Python', 'discord.py', 'Docker', 'Railway', 'Node.js', 'discord.js'],
+      repos: [
+        {
+          label: 'discord-bot',
+          url: 'https://github.com/Mr-cmd-pip/discord-bot',
+        },
+        {
+          label: 'afk-bot',
+          url: 'https://github.com/Mr-cmd-pip/afk-bot',
+        },
+      ],
+      // TODO: Add screenshot in public/images/projects/discord-bots.png and set path below
+      screenshot: null,
+      screenshotAlt: 'Discord Bots showcase screenshot',
       liveLinks: [],
     },
   ],
