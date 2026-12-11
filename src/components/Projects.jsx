@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
-import { X } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { siteData } from '../data/portfolio';
-import ProjectCard from './ProjectCard';
 
 const isSolo = (project) => project.role === 'Solo Project';
 
@@ -16,46 +14,145 @@ const FILTERS = [
   })),
 ].filter((filter) => siteData.projects.some(filter.match));
 
-function ProjectModal({ project, onClose }) {
-  const dialogRef = useRef(null);
+const pad = (n) => String(n).padStart(2, '0');
+const hostOf = (url) => new URL(url).host.replace(/^www\./, '');
 
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    dialog.showModal();
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, []);
+function ProjectCard({ project, index, total }) {
+  const live = project.liveLinks?.[0];
+  const links = [
+    ...(project.liveLinks ?? []).map((link) => ({ ...link, kind: 'live' })),
+    ...(project.repos ?? []).map((link) => ({ ...link, kind: 'repo' })),
+  ];
+
+  const browser = (
+    <div className="browser">
+      <div className="browser-bar">
+        <span className="dots" aria-hidden="true"><i /><i /><i /></span>
+        <span className="url">{live ? hostOf(live.url) : 'screenshot coming soon'}</span>
+        {live && <span className="live-dot">LIVE</span>}
+      </div>
+      <div className="browser-view">
+        {project.screenshot ? (
+          <img
+            src={project.screenshot}
+            alt={project.screenshotAlt}
+            loading="lazy"
+            style={{ objectPosition: project.screenshotPosition ?? 'top' }}
+          />
+        ) : (
+          <span aria-hidden="true" className="browser-glyph">{project.title[0]}</span>
+        )}
+      </div>
+    </div>
+  );
 
   return (
-    <dialog
-      ref={dialogRef}
-      aria-labelledby="project-dialog-title"
-      onClose={onClose}
-      // A click on the backdrop lands on the dialog element itself
-      onClick={(event) => event.target === dialogRef.current && dialogRef.current.close()}
-      className="m-auto max-h-[92dvh] w-[min(64rem,94vw)] overflow-y-auto rounded-2xl border border-card bg-surface p-0 text-ink backdrop:bg-black/60"
-    >
-      <div className="relative">
-        <button
-          type="button"
-          onClick={() => dialogRef.current.close()}
-          aria-label="Close project details"
-          className="btn-icon absolute right-3 top-3 z-10 bg-surface/90"
-        >
-          <X className="h-4 w-4" aria-hidden="true" />
-        </button>
-        <ProjectCard project={project} headingId="project-dialog-title" />
-      </div>
-    </dialog>
+    <li className="pcard" style={{ '--i': index, '--ac': project.accent ?? '#7C8CFF' }}>
+      <article className="pcard-inner" aria-labelledby={`project-${project.id}`}>
+        <div className="pcard-glow" aria-hidden="true" />
+        <div className="pcard-info">
+          <div className="pcard-top">
+            <span className="pnum" aria-hidden="true">
+              {pad(index + 1)}
+              <small>/{pad(total)}</small>
+            </span>
+            <span className="pkicker">{project.role}</span>
+          </div>
+          <h3 id={`project-${project.id}`}>{project.title}</h3>
+          {project.roleNote && <p className="prole">{project.roleNote}</p>}
+          <p className="pdesc">{project.description}</p>
+          {project.stack?.length > 0 && (
+            <ul role="list" aria-label={`${project.title} technologies`} className="ptags">
+              {project.stack.map((tech) => (
+                <li key={tech}>{tech}</li>
+              ))}
+            </ul>
+          )}
+          {links.length > 0 && (
+            <div className="plinks">
+              {links.map((link, i) => (
+                <a
+                  key={link.url}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`plink ${i === 0 ? 'primary' : ''}`}
+                  aria-label={`${project.title}: ${link.label} (opens in a new tab)`}
+                >
+                  {link.label}
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {live ? (
+          // The preview is a second route to the first link, so keep it out of the tab order
+          <a
+            href={live.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            tabIndex={-1}
+            aria-hidden="true"
+            className="pcard-media"
+          >
+            {browser}
+          </a>
+        ) : (
+          <div className="pcard-media">{browser}</div>
+        )}
+      </article>
+    </li>
   );
 }
 
 export default function Projects() {
   const [filter, setFilter] = useState(FILTERS[0]);
-  const [open, setOpen] = useState(null);
+  const listRef = useRef(null);
   const visible = siteData.projects.filter(filter.match);
+
+  // Each card shrinks and dims as the next one slides over it. --p goes 0 to 1.
+  useEffect(() => {
+    const list = listRef.current;
+    const wide = window.matchMedia('(min-width: 1024px)');
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const cards = [...list.children];
+    let frame = 0;
+
+    const reset = () => cards.forEach((card) => card.style.removeProperty('--p'));
+
+    const paint = () => {
+      frame = 0;
+      if (!wide.matches || calm.matches) return reset();
+      cards.forEach((card, i) => {
+        const next = cards[i + 1];
+        if (!next) return card.style.setProperty('--p', '0');
+        const stuck = parseFloat(getComputedStyle(card).top);
+        const height = card.offsetHeight;
+        const p = (stuck + height - next.getBoundingClientRect().top) / height;
+        card.style.setProperty('--p', Math.min(1, Math.max(0, p)).toFixed(3));
+      });
+    };
+
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(paint);
+    };
+
+    paint();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    wide.addEventListener('change', schedule);
+    calm.addEventListener('change', schedule);
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      wide.removeEventListener('change', schedule);
+      calm.removeEventListener('change', schedule);
+      if (frame) cancelAnimationFrame(frame);
+      reset();
+    };
+  }, [filter]);
 
   return (
     <section
@@ -65,7 +162,9 @@ export default function Projects() {
       className="border-b border-line py-24 sm:py-32"
     >
       <div className="mx-auto max-w-6xl px-6 sm:px-8">
-        <p className="mb-4 font-mono text-xs uppercase tracking-widest text-muted">Selected work</p>
+        <p className="mb-4 font-mono text-xs uppercase tracking-widest text-muted">
+          Selected work · {siteData.projects.length} projects
+        </p>
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <h2 id="projects-heading" className="font-display text-4xl text-ink sm:text-5xl">
             Things I&apos;ve shipped
@@ -94,55 +193,12 @@ export default function Projects() {
           Showing {visible.length} of {siteData.projects.length} projects
         </p>
 
-        <ul role="list" className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {visible.map((project) => (
-            <motion.li
-              key={project.id}
-              layout
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.2 }}
-            >
-              <button
-                type="button"
-                onClick={() => setOpen(project)}
-                aria-haspopup="dialog"
-                className="group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-card bg-surface text-left transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-stronger"
-              >
-                <span className="relative block aspect-[16/10] w-full overflow-hidden border-b border-card bg-media">
-                  {project.screenshot ? (
-                    <img
-                      src={project.screenshot}
-                      alt=""
-                      loading="lazy"
-                      style={{ objectPosition: project.screenshotPosition ?? 'top' }}
-                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                  ) : (
-                    <span aria-hidden="true" className="absolute inset-0 flex items-end p-5 font-display text-7xl leading-none text-muted-soft/50">
-                      {project.title[0]}
-                    </span>
-                  )}
-                </span>
-                <span className="flex flex-1 flex-col p-5">
-                  <span className="font-mono text-xs text-muted">{project.role}</span>
-                  <span className="mt-1 font-display text-2xl text-ink">{project.title}</span>
-                  <span className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">{project.description}</span>
-                  <span className="mt-auto flex flex-wrap gap-1.5 pt-4">
-                    {project.stack?.slice(0, 3).map((tech) => (
-                      <span key={tech} className="chip">
-                        {tech}
-                      </span>
-                    ))}
-                  </span>
-                </span>
-              </button>
-            </motion.li>
+        <ul ref={listRef} role="list" className="mt-12 flex flex-col gap-8">
+          {visible.map((project, i) => (
+            <ProjectCard key={project.id} project={project} index={i} total={visible.length} />
           ))}
         </ul>
       </div>
-
-      {open && <ProjectModal project={open} onClose={() => setOpen(null)} />}
     </section>
   );
 }

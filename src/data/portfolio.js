@@ -74,6 +74,7 @@ export const siteData = {
   projects: [
     {
       id: 'memora',
+      accent: '#7C8CFF', // card glow and highlights
       tags: ['Web', 'UI/UX'], // filter chips on the Projects section
       title: 'Memora',
       role: 'Designer & Developer',
@@ -88,6 +89,7 @@ export const siteData = {
     },
     {
       id: 'waypointr',
+      accent: '#FF6B6B', // card glow and highlights
       tags: ['Web', 'UI/UX'], // filter chips on the Projects section
       title: 'WayPointr',
       role: 'Solo Project',
@@ -115,6 +117,7 @@ export const siteData = {
     },
     {
       id: 'mentalease',
+      accent: '#4FD1A5', // card glow and highlights
       tags: ['Web'], // filter chips on the Projects section
       title: 'MentalEase',
       role: 'Scrum Master',
@@ -136,6 +139,7 @@ export const siteData = {
     },
     {
       id: 'japlearn-2',
+      accent: '#A855F7', // card glow and highlights
       tags: ['Web'], // filter chips on the Projects section
       title: 'Japlearn 2.0',
       role: 'Project Manager',
@@ -160,6 +164,7 @@ export const siteData = {
     },
     {
       id: 'klase',
+      accent: '#38BDF8', // card glow and highlights
       tags: ['Web', 'UI/UX'], // filter chips on the Projects section
       title: 'Klase',
       role: 'Documentation Lead & UI/UX Designer',
@@ -185,6 +190,7 @@ export const siteData = {
     },
     {
       id: 'readkomi',
+      accent: '#FF5FA2', // card glow and highlights
       tags: ['Web'], // filter chips on the Projects section
       title: 'ReadKomi',
       role: 'Solo Project',
@@ -209,6 +215,7 @@ export const siteData = {
     },
     {
       id: 'digihealth',
+      accent: '#34D399', // card glow and highlights
       tags: ['Web', 'Mobile'], // filter chips on the Projects section
       title: 'DigiHealth',
       role: 'Developer',
@@ -230,6 +237,7 @@ export const siteData = {
     },
     {
       id: 'discord-bots',
+      accent: '#8B9BFF', // card glow and highlights
       tags: ['Bots'], // filter chips on the Projects section
       title: 'Discord Bots',
       role: 'Solo Project',
