@@ -20,7 +20,7 @@ Components never hold copy. Edit these files in `src/data/`:
 | File | What |
 | --- | --- |
 | `hero.js` | headline, rotating roles, subtitle, flashcards, resume path |
-| `about.js` | photo, heading, paragraphs, facts, optional `now: { building, learning }` |
+| `about.js` | heading, paragraphs, facts, optional `now: { building, learning }` |
 | `projects.js` | projects (see below) |
 | `skills.js` | skill groups, optional `learning` list |
 | `leadership.js`, `certifications.js` | tables in Credentials |

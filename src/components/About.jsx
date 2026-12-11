@@ -20,20 +20,7 @@ export default function About() {
     <Section id="about" num="03 — About" title="About">
       <div className="flex flex-col gap-16 md:gap-24">
         <div className="grid-12 gap-y-10">
-          <div className="col-span-4 sm:col-span-12 md:col-span-5">
-            <div className="aspect-[4/5] overflow-hidden border border-line bg-surface">
-              <img
-                src={about.photo.src}
-                alt={about.photo.alt}
-                width={about.photo.width}
-                height={about.photo.height}
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full object-cover object-top"
-              />
-            </div>
-          </div>
-          <div className="col-span-4 flex flex-col gap-8 sm:col-span-12 md:col-span-7">
+          <div className="col-span-4 flex flex-col gap-8 sm:col-span-12 md:col-span-9 lg:col-span-8">
             <h3 className="t-h1">{about.heading}</h3>
             {about.paragraphs.map((t, i) => (
               <p key={t} className={`t-lg ${i ? 'text-muted' : ''}`}>{t}</p>

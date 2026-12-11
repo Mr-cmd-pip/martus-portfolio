@@ -1,6 +1,5 @@
 // Edit content here. Components never hold copy.
 export const about = {
-  photo: { src: '/images/matthew.webp', width: 658, height: 720, alt: 'Matthew Martus in a navy suit and tie' },
   // Optional "now" widget. Shown only when at least one is filled in (true facts only).
   now: { building: null, learning: null },
   // TODO(copy): Heading is generic. Options built only from facts on this site:
