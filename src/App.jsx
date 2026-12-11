@@ -14,8 +14,8 @@ export default function App() {
 
       <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
         <Hero />
-        <About />
         <Projects />
+        <About />
         <Skills />
         <Certifications />
         <Contact />

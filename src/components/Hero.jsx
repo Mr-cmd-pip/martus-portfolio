@@ -14,15 +14,16 @@ export default function Hero() {
       className="relative border-b border-line pt-20 pb-24 sm:pt-28 sm:pb-32 lg:pt-36 lg:pb-36"
     >
       <div className="mx-auto max-w-6xl px-6 sm:px-8">
-        <div className="signboard w-fit max-w-full">
-          <div className="signboard-frame px-5 py-4 sm:px-8 sm:py-6">
-            <KineticName
-              id="hero-heading"
-              text={hero.heading}
-              className="font-display text-[clamp(2.25rem,6vw,4.25rem)] font-extrabold uppercase leading-[0.95] tracking-[0.01em]"
-            />
-          </div>
-        </div>
+        <p className="inline-flex items-center gap-2 rounded-full border border-control bg-surface px-3 py-1 font-mono text-xs text-ink-soft">
+          <span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent" />
+          {hero.status}
+        </p>
+
+        <KineticName
+          id="hero-heading"
+          text={hero.heading}
+          className="mt-8 font-display text-[clamp(3.5rem,13vw,9rem)] leading-[0.92] tracking-[-0.03em]"
+        />
 
         <HeroReveal delay={0.05}>
           <p className="mt-10 max-w-[60ch] text-lg leading-relaxed text-ink-soft sm:text-xl sm:leading-relaxed">

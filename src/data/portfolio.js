@@ -16,17 +16,18 @@ export const siteData = {
   },
 
   navLinks: [
-    { id: 'about', label: 'About', href: '#about' },
     { id: 'projects', label: 'Projects', href: '#projects' },
+    { id: 'about', label: 'About', href: '#about' },
     { id: 'skills', label: 'Skills', href: '#skills' },
-    { id: 'certifications', label: 'Certifications', href: '#certifications' },
+    { id: 'certifications', label: 'Credentials', href: '#certifications' },
     { id: 'contact', label: 'Contact', href: '#contact' },
   ],
 
   hero: {
-    heading: 'Matthew Rimar Martus',
+    heading: 'Matthew Martus.',
+    status: 'Open to internships and freelance work',
     subtitle:
-      'Fourth-year BS Information Technology student at Cebu Institute of Technology – University. I build web apps and Discord bots, and I am open to UI/UX Design, Project Management, or Software Developer internships.',
+      'Fourth-year BS Information Technology student at Cebu Institute of Technology – University. I ship web apps and Discord bots across the stack, and I lead teams as a Scrum Master and Project Manager.',
     // TODO: Add 2–3 true, verifiable proof points as { label, value } entries.
     highlights: [],
     primaryCta: {
@@ -37,23 +38,27 @@ export const siteData = {
       label: 'Get in touch',
       href: '#contact',
     },
-    // TODO: Add the resume PDF path when it is available.
-    resumeUrl: null,
+    resumeUrl: '/Matthew-Martus-Resume.pdf',
   },
 
   about: {
+    photo: { src: '/images/matthew.png', alt: 'Portrait of Matthew Martus in a navy suit and tie' },
     // TODO(copy): Heading is generic. Options built only from facts on this site:
     //   'IT student in Cebu building web apps and Discord bots'
     //   'Web apps, Discord bots, and the sprints behind them'
-    heading: 'Building software, coordinating teams, and staying curious.',
+    heading: 'I design it, build it, and run the sprint.',
     paragraphs: [
-      'I am a fourth-year BS Information Technology student at Cebu Institute of Technology – University in Cebu City, Philippines. Across academic and personal builds, I work on web applications and Discord bots.',
-      'My interests span web development, software development, project management, and game development. Outside coursework, I run Minecraft servers and enjoy tinkering with developer tooling.',
+      'I am a fourth-year BS Information Technology student at Cebu Institute of Technology – University in Cebu City. I design interfaces in Figma and build them in React and Django, from Memora\'s flashcard study flow to the Figma screens for Klase.',
+      'On team projects I take the coordination roles: Scrum Master on MentalEase, Project Manager on Japlearn 2.0, and Documentation Lead on Klase. Outside coursework, I run Minecraft servers and tinker with developer tooling.',
     ],
     focusItems: [
       {
         label: 'Open to internships',
         value: 'UI/UX Design, Project Management, Software Developer',
+      },
+      {
+        label: 'Expected graduation',
+        value: 'June 2027',
       },
       {
         label: 'Open to collaborating',
@@ -68,7 +73,22 @@ export const siteData = {
 
   projects: [
     {
+      id: 'memora',
+      tags: ['Web', 'UI/UX'], // filter chips on the Projects section
+      title: 'Memora',
+      role: 'Designer & Developer',
+      roleNote: 'Flashcard study flow, keyboard shortcuts',
+      description:
+        'AI-powered study workspace that turns notes and uploaded files into drafted flashcards and quizzes, with spaced-repetition review.',
+      stack: ['TypeScript', 'JavaScript', 'CSS'],
+      repos: [{ label: 'GitHub', url: 'https://github.com/Mr-cmd-pip/memora' }],
+      screenshot: null, // TODO: add public/images/projects/memora.png
+      screenshotAlt: 'Memora flashcard study screen',
+      liveLinks: [{ label: 'Live Demo', url: 'https://memora-knowledge.vercel.app/' }],
+    },
+    {
       id: 'waypointr',
+      tags: ['Web', 'UI/UX'], // filter chips on the Projects section
       title: 'WayPointr',
       role: 'Solo Project',
       roleNote: 'Map, route browser, trip planner, and OpenStreetMap data pipeline',
@@ -95,6 +115,7 @@ export const siteData = {
     },
     {
       id: 'mentalease',
+      tags: ['Web'], // filter chips on the Projects section
       title: 'MentalEase',
       role: 'Scrum Master',
       roleNote: 'Sprint planning, Agile, task coordination',
@@ -115,6 +136,7 @@ export const siteData = {
     },
     {
       id: 'japlearn-2',
+      tags: ['Web'], // filter chips on the Projects section
       title: 'Japlearn 2.0',
       role: 'Project Manager',
       roleNote: 'SRS/SDD documentation, background study',
@@ -138,6 +160,7 @@ export const siteData = {
     },
     {
       id: 'klase',
+      tags: ['Web', 'UI/UX'], // filter chips on the Projects section
       title: 'Klase',
       role: 'Documentation Lead & UI/UX Designer',
       roleNote: 'Requirements, ERD, Gantt chart, Figma UI/UX design',
@@ -153,11 +176,16 @@ export const siteData = {
       // TODO: Add screenshot in public/images/projects/klase.png and set path below
       screenshot: null,
       screenshotAlt: 'Klase learning management system screenshot',
-      // TODO: Add Figma prototype or live URL if available
-      liveLinks: [],
+      liveLinks: [
+        {
+          label: 'Figma',
+          url: 'https://www.figma.com/design/Ckwwg8ZgcVIjSnhG7iSwuW/Klase?node-id=0-1&t=yebd5jwTU9uoyFcP-1',
+        },
+      ],
     },
     {
       id: 'mangadex-reader',
+      tags: ['Web'], // filter chips on the Projects section
       title: 'mangadex-reader',
       role: 'Solo Project',
       roleNote: 'Home, series, and chapter-reader pages',
@@ -181,6 +209,7 @@ export const siteData = {
     },
     {
       id: 'digihealth',
+      tags: ['Web', 'Mobile'], // filter chips on the Projects section
       title: 'DigiHealth',
       role: 'Developer',
       roleNote: 'Patient Android app & staff web dashboard',
@@ -201,6 +230,7 @@ export const siteData = {
     },
     {
       id: 'discord-bots',
+      tags: ['Bots'], // filter chips on the Projects section
       title: 'Discord Bots',
       role: 'Solo Project',
       roleNote: 'Modular utility bot & AFK voice bot',
@@ -225,6 +255,10 @@ export const siteData = {
   ],
 
   skills: [
+    {
+      category: 'UI/UX Design',
+      items: ['Wireframing', 'User Flows', 'Layout & Visual Hierarchy', 'Typography & Color Systems', 'Responsive Layouts'],
+    },
     {
       category: 'Languages',
       items: ['JavaScript', 'Python', 'Java', 'PHP', 'C', 'C++', 'HTML5', 'CSS3'],
@@ -255,6 +289,18 @@ export const siteData = {
     {
       category: 'Practices',
       items: ['Agile', 'Scrum'],
+    },
+  ],
+
+  // Roles come from the project entries above and the resume. Add dates only when true.
+  leadership: [
+    { role: 'Scrum Master', project: 'MentalEase', detail: 'Sprint planning, Agile, task coordination', dates: null },
+    { role: 'Project Manager', project: 'Japlearn 2.0', detail: 'SRS/SDD documentation, background study', dates: null },
+    {
+      role: 'Documentation Lead & UI/UX Designer',
+      project: 'Klase',
+      detail: 'Requirements, ERD, 11-task plan, Figma screens for five modules',
+      dates: 'Sep – Dec 2024',
     },
   ],
 
@@ -316,9 +362,9 @@ export const siteData = {
     // TODO(copy): Heading is a slogan. Options built only from facts on this site:
     //   'Looking for UI/UX, project management, or developer internships'
     //   'Open to internships and web collaborations'
-    heading: "Let's build something thoughtful.",
+    heading: 'Open to internships and freelance work.',
     description:
-      'Open to UI/UX Design, Project Management, or Software Developer internships, and happy to collaborate on web projects.',
+      'Looking for a UI/UX Design, Project Management, or Software Developer internship, and taking on freelance web projects. Email is the fastest way to reach me.',
     email: 'matthewrimar1102@gmail.com',
     socials: [
       {

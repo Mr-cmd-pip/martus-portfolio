@@ -15,17 +15,32 @@ export default function Certifications() {
             <div>
               <h2
                 id="certifications-heading"
-                className="font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl"
+                className="font-display text-4xl leading-tight text-ink sm:text-5xl"
               >
-                Certifications
+                Leadership &amp; certifications
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-muted">
-                Completed foundational certifications across C programming, cloud architecture, artificial intelligence, and cybersecurity.
+                Team roles from my projects, plus foundational certifications in C, cloud, AI, and cybersecurity.
               </p>
             </div>
           </div>
 
           <div className="lg:col-span-8">
+            <h3 className="mb-4 font-mono text-xs uppercase tracking-widest text-muted">Leadership</h3>
+            <ul role="list" className="mb-12 divide-y divide-line border-y border-line">
+              {siteData.leadership.map((item) => (
+                <li key={item.project} className="py-5">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                    <p className="font-display text-2xl text-ink">{item.role}</p>
+                    {item.dates && <p className="font-mono text-xs text-muted">{item.dates}</p>}
+                  </div>
+                  <p className="mt-0.5 text-sm text-muted">
+                    {item.project}. {item.detail}
+                  </p>
+                </li>
+              ))}
+            </ul>
+            <h3 className="mb-4 font-mono text-xs uppercase tracking-widest text-muted">Certifications</h3>
             <div>
               <ul
                 role="list"
@@ -37,7 +52,7 @@ export default function Certifications() {
                     className="flex flex-col gap-3 py-5 sm:flex-row sm:items-center sm:justify-between"
                   >
                     <div>
-                      <h3 className="font-display text-base font-medium text-ink sm:text-lg">
+                      <h3 className="font-display text-xl text-ink">
                         {cert.title}
                       </h3>
                       <p className="mt-0.5 text-sm text-muted">

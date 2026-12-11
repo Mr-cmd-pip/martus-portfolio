@@ -11,7 +11,8 @@ export default function Skills() {
     >
       <div className="mx-auto max-w-6xl px-6 sm:px-8">
         <div className="max-w-xl">
-          <h2 id="skills-heading" className="font-display text-3xl font-semibold text-ink sm:text-4xl">
+          <p className="mb-4 font-mono text-xs uppercase tracking-widest text-muted">Skills</p>
+              <h2 id="skills-heading" className="font-display text-4xl text-ink sm:text-5xl">
             Skills &amp; Practices
           </h2>
           <p className="mt-4 text-muted">
@@ -26,7 +27,7 @@ export default function Skills() {
               key={group.category}
               className="grid gap-2 border-b border-line py-5 sm:grid-cols-[12rem_1fr] sm:gap-8"
             >
-              <dt className="font-display font-semibold text-ink">{group.category}</dt>
+              <dt className="font-display text-xl text-ink">{group.category}</dt>
               <dd>
                 <ul role="list" className="flex flex-wrap gap-x-6 gap-y-1 text-ink-soft">
                   {group.items.map((item) => (
