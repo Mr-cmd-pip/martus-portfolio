@@ -22,10 +22,10 @@ export default function ThemeToggle() {
     <button
       type="button"
       onClick={cycle}
-      aria-label="Change theme"
       className="inline-flex h-11 items-center gap-2 border-2 border-ink bg-surface px-3 font-display text-sm text-ink transition-colors hover:bg-ink hover:text-canvas"
     >
       <Palette className="h-4 w-4" aria-hidden="true" />
+      <span className="sr-only">Theme: </span>
       {THEMES.map((name) => (
         <span key={name} className={`theme-label theme-label-${name}`}>
           {name}

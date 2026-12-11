@@ -213,7 +213,7 @@
  */
 @layer components {
   .btn {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-5 text-sm font-medium transition-[color,background-color,border-color,transform] duration-150 active:scale-[0.98];
+    @apply inline-flex min-h-12 items-center justify-center gap-2 border-2 px-5 font-display text-base transition-[color,background-color,border-color,transform] duration-150 active:translate-y-px;
   }
 
   .btn-sm {
@@ -221,57 +221,50 @@
   }
 
   .btn-primary {
-    @apply bg-ink font-semibold text-canvas hover:bg-accent;
+    @apply border-ink bg-ink text-canvas hover:border-accent hover:bg-accent hover:text-on-accent;
   }
 
   .btn-secondary {
-    @apply border border-strong bg-surface text-ink hover:border-stronger;
+    @apply border-ink bg-surface text-ink hover:bg-ink hover:text-canvas;
   }
 
   .btn-icon {
-    @apply inline-flex h-11 w-11 items-center justify-center rounded-lg border border-control bg-surface text-muted transition-[color,border-color,transform] duration-150 hover:border-stronger hover:text-ink active:scale-[0.96];
+    @apply inline-flex h-11 w-11 items-center justify-center border-2 border-ink bg-surface text-muted transition-[color,border-color,transform] duration-150 hover:border-stronger hover:text-ink active:scale-[0.96];
   }
 
   /* Keycaps: the site's signature detail, used for keyboard shortcuts only */
   .kbd {
-    @apply inline-flex h-6 min-w-6 items-center justify-center rounded-md border border-strong bg-surface-raised px-1.5 font-sans text-xs font-medium text-muted;
+    @apply inline-flex h-6 min-w-6 items-center justify-center border border-strong bg-surface-raised px-1.5 font-sans text-xs font-medium text-muted;
     box-shadow: inset 0 -1px 0 var(--border-stronger);
   }
 
   .chip {
-    @apply rounded-md border border-chip bg-surface-raised px-2.5 py-1 text-xs font-medium text-ink-soft;
+    @apply border border-chip bg-surface-raised px-2.5 py-1 text-xs font-medium text-ink-soft;
   }
 }
 
-/*
- * Kinetic hero name. The entrance is CSS so it plays from the prerendered
- * HTML before hydration and still ends fully visible if JS never loads.
- * --near (0..1) is set by the pointer handler to tint letters toward the accent.
- */
-.kinetic-word {
-  display: inline-block;
-  white-space: nowrap;
+/* Boot: cover the page from first paint until the boot sequence finishes. Failsafe if JS never loads. */
+html[data-boot] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--bg-canvas);
+  animation: boot-failsafe 0s 5s forwards;
 }
+@keyframes boot-failsafe { to { visibility: hidden; } }
 
-.kinetic-letter {
+.boot-cursor {
   display: inline-block;
-  color: color-mix(in oklab, var(--accent) calc(var(--near, 0) * 100%), var(--kinetic-ink, var(--text-ink)));
-  transition: color 160ms ease-out;
+  width: 0.6em;
+  height: 1.05em;
+  vertical-align: text-bottom;
+  background: currentColor;
 }
-
 @media (prefers-reduced-motion: no-preference) {
-  .kinetic-letter {
-    animation: letter-in 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    animation-delay: calc(var(--i) * 12ms);
-  }
+  .boot-cursor, .blink { animation: blink 1s steps(2, start) infinite; }
 }
-
-@keyframes letter-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-}
+@keyframes blink { to { visibility: hidden; } }
 
 /* Skip link: visually hidden until keyboard focus */
 .skip-link {

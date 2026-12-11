@@ -3,8 +3,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import { MotionConfig } from 'framer-motion';
 import App from './App.jsx';
 import './index.css';
-// Instrument Serif for the name, Inter for everything else, Geist Mono for the clock and browser mockups
-import '@fontsource/instrument-serif/latin-400.css';
+// Pixelify Sans for headings and chrome, Inter for everything else, Geist Mono for the clock and browser mockups
 import '@fontsource/pixelify-sans/latin-400.css';
 import '@fontsource/pixelify-sans/latin-600.css';
 import '@fontsource/inter/latin-400.css';

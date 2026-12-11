@@ -45,6 +45,7 @@ export const siteData = {
       label: 'Get in touch',
       href: '#contact',
     },
+    avatar: { src: '/images/matthew-pixel.png', alt: 'Pixel-art portrait of Matthew Martus' },
     resumeUrl: '/Matthew-Martus-Resume.pdf',
   },
 

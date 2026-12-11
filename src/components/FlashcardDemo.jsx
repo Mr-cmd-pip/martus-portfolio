@@ -30,24 +30,24 @@ export default function FlashcardDemo() {
         type="button"
         onClick={() => setFlipped((f) => !f)}
         aria-keyshortcuts="Space"
-        className="flip block w-full rounded-2xl text-left"
+        className="flip block w-full text-left"
         data-flipped={flipped}
       >
         <span className="flip-inner block">
           <span
             aria-hidden={flipped}
-            className="flip-face block min-h-56 rounded-2xl border border-control bg-surface p-7 shadow-sm"
+            className="flip-face block min-h-56 border-2 border-ink bg-surface p-6 shadow-[4px_4px_0_var(--border-stronger)]"
           >
             <span className="text-sm text-muted">Question</span>
-            <span className="mt-3 block font-display text-2xl leading-snug text-ink">{card.q}</span>
+            <span className="mt-3 block font-display text-xl leading-snug text-ink sm:text-2xl">{card.q}</span>
             <span className="mt-8 block text-sm text-muted">Tap or press Space to flip</span>
           </span>
           <span
             aria-hidden={!flipped}
-            className="flip-face flip-back block rounded-2xl bg-ink p-7 text-canvas"
+            className="flip-face flip-back block border-2 border-ink bg-ink p-6 text-canvas"
           >
             <span className="text-sm opacity-70">Answer</span>
-            <span className="mt-3 block font-display text-2xl leading-snug">{card.a}</span>
+            <span className="mt-3 block font-display text-xl leading-snug sm:text-2xl">{card.a}</span>
           </span>
         </span>
       </button>
@@ -61,7 +61,7 @@ export default function FlashcardDemo() {
               disabled={!flipped}
               onClick={rate}
               aria-keyshortcuts={String(i + 1)}
-              className="btn btn-sm border border-control bg-surface text-ink-soft hover:border-stronger disabled:opacity-40 disabled:hover:border-control"
+              className="btn btn-sm bg-surface text-ink-soft disabled:opacity-40 disabled:hover:bg-surface disabled:hover:text-ink-soft"
             >
               <span className="text-muted">{i + 1}</span> {label}
             </button>

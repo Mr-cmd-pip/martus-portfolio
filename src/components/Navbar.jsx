@@ -173,12 +173,12 @@ export default function Navbar() {
                 onClick={openPalette}
                 onPointerEnter={loadPalette}
                 onFocus={loadPalette}
-                aria-label="Open command menu"
                 aria-keyshortcuts={isApple ? 'Meta+K /' : 'Control+K /'}
-                className="inline-flex h-11 w-[4.5rem] items-center justify-center gap-1 rounded-lg transition-colors hover:bg-surface-soft"
+                className="inline-flex h-11 w-[4.5rem] items-center justify-center gap-1 transition-colors hover:bg-surface-soft"
               >
                 <kbd className="kbd">{isApple ? '⌘' : 'Ctrl'}</kbd>
                 <kbd className="kbd">K</kbd>
+                <span className="sr-only">Open command menu</span>
               </button>
             </li>
           </ul>

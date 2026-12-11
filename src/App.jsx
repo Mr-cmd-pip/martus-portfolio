@@ -1,3 +1,4 @@
+import Boot from './components/Boot';
 import Navbar from './components/Navbar';
 import Window from './components/Window';
 import Hero from './components/Hero';
@@ -38,6 +39,7 @@ export default function App() {
 
       <Footer />
       <Navbar />
+      <Boot />
     </div>
   );
 }
