@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Menu, Search, X } from 'lucide-react';
 import { siteData } from '../data/portfolio';
 import ScrollProgress from './ScrollProgress';
+import ThemeToggle from './ThemeToggle';
 
 // Loaded on first open so it stays out of the initial bundle
 const loadPalette = () => import('./CommandPalette');
@@ -189,6 +190,8 @@ export default function Navbar() {
           </ul>
         </nav>
 
+        <div className="flex items-center gap-2">
+        <ThemeToggle />
         {/* Mobile menu toggle (min 44x44 target) */}
         <button
           ref={toggleBtnRef}
@@ -201,6 +204,7 @@ export default function Navbar() {
         >
           {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
         </button>
+        </div>
       </div>
 
       {/* Mobile navigation drawer */}

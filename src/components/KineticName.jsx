@@ -10,7 +10,7 @@ const REACH = 80; // px from a letter's centre at which the tint starts
 export default function KineticName({ text, id, className = '' }) {
   const headingRef = useRef(null);
   const prefersReducedMotion = useReducedMotion();
-  const words = text.replace(/\.$/, '').split(' ');
+  const words = text.split(' ');
   let letterIndex = 0;
 
   useEffect(() => {
@@ -65,7 +65,7 @@ export default function KineticName({ text, id, className = '' }) {
 
   return (
     <h1 ref={headingRef} id={id} className={className}>
-      <span className="sr-only">{text.replace(/\.$/, '')}</span>
+      <span className="sr-only">{text}</span>
       <span aria-hidden="true">
         {words.map((word, wordIndex) => (
           <span key={`${word}-${wordIndex}`}>

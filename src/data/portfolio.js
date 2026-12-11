@@ -24,9 +24,10 @@ export const siteData = {
   ],
 
   hero: {
-    heading: 'Matthew Rimar Martus',
+    heading: 'Matthew Martus.',
+    status: 'Open to internships and freelance work',
     subtitle:
-      'Fourth-year BS Information Technology student at Cebu Institute of Technology – University. I build web apps and Discord bots, and I am open to UI/UX Design, Project Management, or Software Developer internships.',
+      'Fourth-year BS Information Technology student at Cebu Institute of Technology – University. I ship web apps and Discord bots across the stack, and I lead teams as a Scrum Master and Project Manager.',
     // TODO: Add 2–3 true, verifiable proof points as { label, value } entries.
     highlights: [],
     primaryCta: {
@@ -37,11 +38,11 @@ export const siteData = {
       label: 'Get in touch',
       href: '#contact',
     },
-    // TODO: Add the resume PDF path when it is available.
-    resumeUrl: null,
+    resumeUrl: '/Matthew-Martus-Resume.pdf',
   },
 
   about: {
+    photo: { src: '/images/matthew.png', alt: 'Portrait of Matthew Martus in a navy suit and tie' },
     // TODO(copy): Heading is generic. Options built only from facts on this site:
     //   'IT student in Cebu building web apps and Discord bots'
     //   'Web apps, Discord bots, and the sprints behind them'
@@ -56,6 +57,10 @@ export const siteData = {
         value: 'UI/UX Design, Project Management, Software Developer',
       },
       {
+        label: 'Expected graduation',
+        value: 'June 2027',
+      },
+      {
         label: 'Open to collaborating',
         value: 'Web projects and student or community builds',
       },
@@ -67,6 +72,19 @@ export const siteData = {
   },
 
   projects: [
+    {
+      id: 'memora',
+      title: 'Memora',
+      role: 'Designer & Developer',
+      roleNote: 'Flashcard study flow, keyboard shortcuts',
+      description:
+        'AI-powered study workspace that turns notes and uploaded files into drafted flashcards and quizzes, with spaced-repetition review.',
+      stack: ['TypeScript', 'JavaScript', 'CSS'],
+      repos: [{ label: 'GitHub', url: 'https://github.com/Mr-cmd-pip/memora' }],
+      screenshot: null, // TODO: add public/images/projects/memora.png
+      screenshotAlt: 'Memora flashcard study screen',
+      liveLinks: [{ label: 'Live Demo', url: 'https://memora-knowledge.vercel.app/' }],
+    },
     {
       id: 'waypointr',
       title: 'WayPointr',
@@ -153,8 +171,12 @@ export const siteData = {
       // TODO: Add screenshot in public/images/projects/klase.png and set path below
       screenshot: null,
       screenshotAlt: 'Klase learning management system screenshot',
-      // TODO: Add Figma prototype or live URL if available
-      liveLinks: [],
+      liveLinks: [
+        {
+          label: 'Figma',
+          url: 'https://www.figma.com/design/Ckwwg8ZgcVIjSnhG7iSwuW/Klase?node-id=0-1&t=yebd5jwTU9uoyFcP-1',
+        },
+      ],
     },
     {
       id: 'mangadex-reader',

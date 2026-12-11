@@ -13,6 +13,17 @@ export default function About() {
       <div className="mx-auto max-w-6xl px-6 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
+            {about.photo && (
+              <img
+                src={about.photo.src}
+                alt={about.photo.alt}
+                width="720"
+                height="788"
+                loading="lazy"
+                decoding="async"
+                className="mb-8 w-48 rounded-2xl bg-media sm:w-60"
+              />
+            )}
             <div>
               <h2
                 id="about-heading"
