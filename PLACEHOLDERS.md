@@ -1,6 +1,6 @@
 # Still placeholder or unverified
 
-- **Screenshots:** Memora, MentalEase, Klase, DigiHealth, Discord Bots (cards show an initial instead).
+- **Screenshots:** Memora, Klase, DigiHealth (cards show an initial instead).
 - **`og-preview.png`:** `index.html` points to `/og-preview.png` for link previews, but the file does not exist. Add a 1200x630 image to `public/`.
 - **Project results:** no project has a measurable result (users, grades, etc.). Add only true ones.
 - **Certification dates:** `issuedDate` is empty for all five.
