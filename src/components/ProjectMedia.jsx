@@ -1,0 +1,21 @@
+/** 16:10 screenshot slot. Fixed aspect ratio so images never shift layout. */
+export default function ProjectMedia({ project, className = '', eager = false }) {
+  return (
+    <div className={`relative aspect-[16/10] overflow-hidden border border-line bg-surface ${className}`}>
+      {project.screenshot ? (
+        <img
+          src={project.screenshot}
+          alt={project.screenshotAlt}
+          width="1200"
+          height="750"
+          loading={eager ? 'eager' : 'lazy'}
+          decoding="async"
+          className="h-full w-full object-cover"
+          style={{ objectPosition: project.screenshotPosition ?? 'top' }}
+        />
+      ) : (
+        <div className="t-label-sm grid h-full place-items-center text-muted">Screenshot coming soon</div>
+      )}
+    </div>
+  );
+}

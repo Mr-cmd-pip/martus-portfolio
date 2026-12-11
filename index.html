@@ -4,56 +4,50 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#F3F4F1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)" />
     <!-- External file: the CSP blocks inline scripts. Sets data-theme before first paint. -->
     <script src="/theme-init.js"></script>
-    <title>Matthew Martus — Full-Stack Developer &amp; Project Manager</title>
-    <meta
-      name="description"
-      content="Portfolio of Matthew Rimar Martus, a fourth-year BS Information Technology student at Cebu Institute of Technology – University. Open to internships and freelance work."
-    />
     <meta name="author" content="Matthew Rimar Martus" />
-
-    <link rel="canonical" href="https://martus-portfolio.vercel.app/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Matthew Rimar Martus" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:title" content="Matthew Martus — Full-Stack Developer &amp; Project Manager" />
-    <meta
-      property="og:description"
-      content="Fourth-year BSIT student at CIT-U building web apps. Open to UI/UX Design, Project Management, or Software Developer internships."
-    />
-    <meta property="og:url" content="https://martus-portfolio.vercel.app/" />
-    <meta property="og:image" content="https://martus-portfolio.vercel.app/og-preview.png" />
-    <meta property="og:image:alt" content="Matthew Rimar Martus portfolio preview" />
 
-    <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Matthew Martus — Full-Stack Developer &amp; Project Manager" />
-    <meta
-      name="twitter:description"
-      content="Fourth-year BSIT student at CIT-U building web apps. Open to internships and web project collaborations."
-    />
-    <meta name="twitter:image" content="https://martus-portfolio.vercel.app/og-preview.png" />
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Matthew Rimar Martus",
-        "url": "https://martus-portfolio.vercel.app/",
-        "jobTitle": "IT Student",
-        "alumniOf": {
-          "@type": "EducationalOrganization",
-          "name": "Cebu Institute of Technology – University"
-        }
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://martus-portfolio.vercel.app/#person",
+            "name": "Matthew Rimar Martus",
+            "url": "https://martus-portfolio.vercel.app/",
+            "image": "https://martus-portfolio.vercel.app/images/matthew.webp",
+            "jobTitle": "Information Technology student",
+            "address": { "@type": "PostalAddress", "addressLocality": "Cebu City", "addressCountry": "PH" },
+            "alumniOf": { "@type": "EducationalOrganization", "name": "Cebu Institute of Technology – University" },
+            "knowsAbout": ["UI/UX design", "Front-end development", "React", "Django", "Project management"],
+            "sameAs": [
+              "https://github.com/Mr-cmd-pip",
+              "https://www.linkedin.com/in/matthew-rimar-martus-m0203/",
+              "https://www.instagram.com/_mateohere/"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "name": "Matthew Martus — Portfolio",
+            "url": "https://martus-portfolio.vercel.app/",
+            "author": { "@id": "https://martus-portfolio.vercel.app/#person" }
+          }
+        ]
       }
     </script>
   </head>
-  <body class="bg-canvas text-ink antialiased selection:bg-accent/30 selection:text-ink">
+  <body class="bg-bg text-ink antialiased">
     <div id="root"></div>
     <noscript>
       <section>

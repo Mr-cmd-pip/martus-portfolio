@@ -1,262 +1,101 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { Menu, Search, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { siteData } from '../data/portfolio';
-import ScrollProgress from './ScrollProgress';
+import NavAnchor from './NavAnchor';
 import ThemeToggle from './ThemeToggle';
-import CebuTime from './CebuTime';
 
-// Loaded on first open so it stays out of the initial bundle
-const loadPalette = () => import('./CommandPalette');
-const CommandPalette = lazy(loadPalette);
-
-function isEditable(element) {
-  return (
-    element instanceof HTMLElement &&
-    (element.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(element.tagName))
-  );
-}
-
-/** Sticky navigation with IntersectionObserver-based scrollspy. */
+/** Sticky bar with scroll-spy underline; below 1024px the links move into a full-height sheet. */
 export default function Navbar() {
   const [activeId, setActiveId] = useState('');
-  const [menuOpen, setMenuOpen] = useState(false);
-  const toggleBtnRef = useRef(null);
-  const firstMobileLinkRef = useRef(null);
-  const mobileNavRef = useRef(null);
-  const [paletteOpen, setPaletteOpen] = useState(false);
-  // SSR renders ⌘; switched to Ctrl after mount on non-Apple platforms
-  const [isApple, setIsApple] = useState(true);
-  const paletteOpenerRef = useRef(null);
-
-  const openPalette = () => {
-    paletteOpenerRef.current = document.activeElement;
-    setPaletteOpen(true);
-  };
-
-  const closePalette = ({ returnFocus = true } = {}) => {
-    setPaletteOpen(false);
-    if (!returnFocus) return;
-    window.requestAnimationFrame(() => {
-      const opener = paletteOpenerRef.current;
-      if (opener?.isConnected && opener !== document.body) opener.focus();
-    });
-  };
+  const [open, setOpen] = useState(false);
+  const buttonRef = useRef(null);
+  const sheetRef = useRef(null);
+  const links = siteData.navLinks;
+  const isHome = useLocation().pathname === '/';
 
   useEffect(() => {
-    const platform = navigator.userAgentData?.platform ?? navigator.platform ?? '';
-    setIsApple(/mac|iphone|ipad|ipod/i.test(platform));
-  }, []);
-
-  useEffect(() => {
-    const handleShortcut = (event) => {
-      const isModK = (event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === 'k';
-      const isSlash =
-        event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey && !isEditable(event.target);
-      if (!isModK && !isSlash) return;
-
-      // Don't stack on top of another open dialog (e.g. project details)
-      const otherDialogOpen = [...document.querySelectorAll('dialog[open]')].some(
-        (dialog) => dialog.getAttribute('aria-label') !== 'Command menu'
-      );
-      if (otherDialogOpen) return;
-
-      event.preventDefault();
-      if (isModK && paletteOpen) {
-        closePalette();
-      } else if (!paletteOpen) {
-        setMenuOpen(false);
-        openPalette();
-      }
-    };
-
-    document.addEventListener('keydown', handleShortcut);
-    return () => document.removeEventListener('keydown', handleShortcut);
-  }, [paletteOpen]);
-
-  useEffect(() => {
-    const sectionIds = siteData.navLinks.map((item) => item.id);
-    const sections = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter(Boolean);
-
-    if (sections.length === 0) return;
-
+    if (!isHome) {
+      setActiveId('');
+      return undefined;
+    }
+    const targets = links.map((l) => document.getElementById(l.id)).filter(Boolean);
+    if (!targets.length || !('IntersectionObserver' in window)) return undefined;
     const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveId(entry.target.id);
-          }
-        }
-      },
-      { rootMargin: '-40% 0px -50% 0px', threshold: 0 }
+      (entries) => entries.forEach((e) => e.isIntersecting && setActiveId(e.target.id)),
+      { rootMargin: '-40% 0px -55% 0px' }
     );
-
-    sections.forEach((section) => observer.observe(section));
+    targets.forEach((t) => observer.observe(t));
     return () => observer.disconnect();
-  }, []);
+  }, [links, isHome]);
 
   useEffect(() => {
-    if (!menuOpen) return;
-
-    const handleKeyDown = (event) => {
+    if (!open) return undefined;
+    document.body.style.overflow = 'hidden';
+    sheetRef.current?.querySelector('a')?.focus();
+    const onKey = (event) => {
       if (event.key === 'Escape') {
-        setMenuOpen(false);
-        toggleBtnRef.current?.focus();
+        setOpen(false);
+        buttonRef.current?.focus();
       }
     };
-
-    const handlePointerDown = (event) => {
-      if (
-        mobileNavRef.current?.contains(event.target) ||
-        toggleBtnRef.current?.contains(event.target)
-      ) {
-        return;
-      }
-
-      setMenuOpen(false);
-    };
-
-    document.addEventListener('keydown', handleKeyDown);
-    document.addEventListener('pointerdown', handlePointerDown);
-    firstMobileLinkRef.current?.focus();
-
+    window.addEventListener('keydown', onKey);
     return () => {
-      document.removeEventListener('keydown', handleKeyDown);
-      document.removeEventListener('pointerdown', handlePointerDown);
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
     };
-  }, [menuOpen]);
-
-  const handleMobileClose = () => {
-    setMenuOpen(false);
-  };
+  }, [open]);
 
   return (
-    <header className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-ink bg-canvas">
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6 sm:px-8">
-        <a
-          href="#top"
-          className="inline-flex min-h-11 items-center border-2 border-ink bg-ink px-3 font-display text-base text-canvas transition-colors hover:border-accent hover:bg-accent hover:text-on-accent"
-        >
-          <span className="sm:hidden" aria-hidden="true">MRM</span>
-          <span className="sr-only sm:not-sr-only">{siteData.brand.name}</span>
-        </a>
-
-        {/* Desktop navigation */}
+    <header className="sticky top-0 z-50 border-b border-line bg-bg">
+      <div className="page flex h-16 items-center justify-between gap-6">
+        <NavAnchor href="#top" className="font-display text-base font-medium tracking-tight">
+          {siteData.brand.name.replace(' Rimar', '')}
+        </NavAnchor>
         <nav aria-label="Primary" className="hidden md:block">
-          <ul className="flex items-center gap-2">
-            {siteData.navLinks.map((link) => {
-              const isCurrent = activeId === link.id;
-              return (
-                <li key={link.id}>
-                  <a
-                    href={link.href}
-                    aria-current={isCurrent ? 'true' : undefined}
-                    className={`inline-flex min-h-11 items-center border-2 px-3 font-display text-sm transition-colors ${
-                      isCurrent
-                        ? 'border-ink bg-surface-active text-ink'
-                        : 'border-transparent text-muted hover:border-ink hover:text-ink'
-                    }`}
-                  >
-                    <span>{link.label}</span>
-                  </a>
-                </li>
-              );
-            })}
-            <li className="hidden lg:block">
-              <button
-                type="button"
-                onClick={openPalette}
-                onPointerEnter={loadPalette}
-                onFocus={loadPalette}
-                aria-keyshortcuts={isApple ? 'Meta+K /' : 'Control+K /'}
-                className="inline-flex h-11 w-[4.5rem] items-center justify-center gap-1 transition-colors hover:bg-surface-soft"
-              >
-                <kbd className="kbd">{isApple ? '⌘' : 'Ctrl'}</kbd>
-                <kbd className="kbd">K</kbd>
-                <span className="sr-only">Open command menu</span>
-              </button>
-            </li>
+          <ul className="flex gap-8">
+            {links.map((l) => (
+              <li key={l.id}>
+                <NavAnchor
+                  href={l.href}
+                  aria-current={activeId === l.id ? 'true' : undefined}
+                  className={`inline-flex min-h-11 items-center text-base hover:text-ink ${activeId === l.id ? 'text-ink' : 'text-muted'}`}
+                >
+                  <span className={`link-u ${activeId === l.id ? 'is-active' : ''}`}>{l.label}</span>
+                </NavAnchor>
+              </li>
+            ))}
           </ul>
         </nav>
-
         <div className="flex items-center gap-3">
-        <CebuTime className="hidden lg:flex" />
-        <ThemeToggle />
-        {/* Mobile menu toggle (min 44x44 target) */}
-        <button
-          ref={toggleBtnRef}
-          type="button"
-          onClick={() => setMenuOpen((prev) => !prev)}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-navigation"
-          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="inline-flex min-h-11 min-w-11 items-center justify-center border-2 border-ink bg-surface text-ink transition-colors hover:border-accent/60 md:hidden"
-        >
-          {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
-        </button>
+          <button type="button" onClick={() => window.dispatchEvent(new Event('open-palette'))} aria-label="Open command palette" className="t-label-sm hidden min-h-11 items-center gap-2 border border-control px-3 transition-colors duration-150 hover:bg-surface lg:inline-flex">
+            Search <span className="text-muted">⌘K</span>
+          </button>
+          <ThemeToggle />
+          <button
+            ref={buttonRef}
+            type="button"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            onClick={() => setOpen((v) => !v)}
+            className="t-label-sm inline-flex min-h-11 items-center border border-control px-4 md:hidden"
+          >
+            {open ? 'Close' : 'Menu'}
+          </button>
         </div>
       </div>
-
-      {/* Mobile navigation drawer */}
-      {menuOpen && (
-        <nav
-          ref={mobileNavRef}
-          id="mobile-navigation"
-          aria-label="Mobile"
-          className="absolute inset-x-0 bottom-full border-t-2 border-ink bg-canvas px-6 py-4 md:hidden"
-        >
-          <ul className="flex flex-col gap-1">
-            {siteData.navLinks.map((link, index) => {
-              const isCurrent = activeId === link.id;
-              return (
-                <li key={link.id}>
-                  <a
-                    ref={index === 0 ? firstMobileLinkRef : undefined}
-                    href={link.href}
-                    onClick={handleMobileClose}
-                    aria-current={isCurrent ? 'true' : undefined}
-                    className={`flex min-h-11 items-center justify-between rounded-lg px-3 py-2 text-base font-medium transition-colors ${
-                      isCurrent
-                        ? 'bg-surface-active text-ink'
-                        : 'text-muted hover:bg-surface-soft hover:text-ink'
-                    }`}
-                  >
-                    <span>{link.label}</span>
-                    {isCurrent && (
-                      <span
-                        aria-hidden="true"
-                        className="h-1.5 w-1.5 rounded-full bg-accent"
-                      />
-                    )}
-                  </a>
-                </li>
-              );
-            })}
-            <li>
-              <button
-                type="button"
-                onClick={() => {
-                  setMenuOpen(false);
-                  paletteOpenerRef.current = toggleBtnRef.current;
-                  setPaletteOpen(true);
-                }}
-                className="flex min-h-11 w-full items-center gap-2 rounded-lg px-3 py-2 text-base font-medium text-muted transition-colors hover:bg-surface-soft hover:text-ink"
-              >
-                <Search className="h-4 w-4" aria-hidden="true" />
-                <span>Search</span>
-              </button>
-            </li>
+      {open && (
+        <div id="mobile-nav" ref={sheetRef} className="fixed inset-x-0 bottom-0 top-16 overflow-auto border-t border-line bg-bg md:hidden">
+          <ul className="page flex flex-col gap-4 py-8">
+            {links.map((l) => (
+              <li key={l.id}>
+                <NavAnchor href={l.href} onClick={() => setOpen(false)} className="t-h1 block py-1">
+                  {l.label}
+                </NavAnchor>
+              </li>
+            ))}
           </ul>
-        </nav>
-      )}
-
-      <ScrollProgress />
-
-      {paletteOpen && (
-        <Suspense fallback={null}>
-          <CommandPalette onClose={closePalette} />
-        </Suspense>
+          <p className="page t-label-sm pb-8 text-muted">{siteData.hero.status}</p>
+        </div>
       )}
     </header>
   );

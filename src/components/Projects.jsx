@@ -1,217 +1,141 @@
-import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, X } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { siteData } from '../data/portfolio';
+import Chip from './Chip';
+import FeaturedProject from './FeaturedProject';
+import ProjectCard from './ProjectCard';
+import Section from './Section';
 
-const isSolo = (project) => project.role === 'Solo Project';
-
+const isSolo = (p) => p.role === 'Solo Project';
 const FILTERS = [
   { label: 'All', match: () => true },
   { label: 'Solo', match: isSolo },
-  { label: 'Team', match: (project) => !isSolo(project) },
-  ...['UI/UX', 'Web'].map((tag) => ({
-    label: tag,
-    match: (project) => project.tags?.includes(tag),
-  })),
-].filter((filter) => siteData.projects.some(filter.match));
+  { label: 'Team', match: (p) => !isSolo(p) },
+  ...['UI/UX', 'Web', 'Bots'].map((tag) => ({ label: tag, match: (p) => p.tags?.includes(tag) })),
+].filter((f) => siteData.projects.some(f.match));
 
-const hostOf = (url) => new URL(url).host.replace(/^www\./, '');
+const SORTS = {
+  featured: { label: 'Featured first', fn: (a, b) => Number(!!b.featured) - Number(!!a.featured) },
+  az: { label: 'Title A–Z', fn: (a, b) => a.title.localeCompare(b.title) },
+  role: { label: 'Solo first', fn: (a, b) => Number(isSolo(b)) - Number(isSolo(a)) },
+};
 
-function Shot({ project, className }) {
-  return project.screenshot ? (
-    <img
-      src={project.screenshot}
-      alt={project.screenshotAlt}
-      loading="lazy"
-      decoding="async"
-      style={{ objectPosition: project.screenshotPosition ?? 'top' }}
-    />
-  ) : (
-    <span aria-hidden="true" className={className}>{project.title[0]}</span>
-  );
-}
-
-function Cartridge({ project, onOpen }) {
-  return (
-    <li style={{ '--ac': project.accent ?? '#7C8CFF' }}>
-      <button type="button" className="cart" onClick={(event) => onOpen(project, event.currentTarget)}>
-        <span className="cart-grip" aria-hidden="true" />
-        <span className="cart-label">
-          <span className="cart-title">{project.title}</span>
-          <span className="cart-shot">
-            {project.screenshot ? <Shot project={project} /> : <Shot project={project} className="cart-glyph" />}
-          </span>
-        </span>
-        <span className="cart-meta">
-          <b>{project.role}</b>
-          {project.roleNote}
-          <span className="sr-only">. Open project details</span>
-        </span>
-      </button>
-    </li>
-  );
-}
-
-function ProjectDialog({ project, onClose, dialogRef }) {
-  const links = [
-    ...(project.liveLinks ?? []).map((link) => ({ ...link, kind: 'live' })),
-    ...(project.repos ?? []).map((link) => ({ ...link, kind: 'repo' })),
-  ];
-  const live = project.liveLinks?.[0];
-
-  return (
-    <dialog
-      ref={dialogRef}
-      className="pdialog"
-      aria-labelledby="project-dialog-title"
-      style={{ '--ac': project.accent ?? '#7C8CFF' }}
-      onClose={onClose}
-      onClick={(event) => event.target === event.currentTarget && event.currentTarget.close()}
-    >
-      <div className="win-bar">
-        <span aria-hidden="true">{project.id}.exe</span>
-        <button type="button" className="pdialog-close" onClick={() => dialogRef.current?.close()}>
-          <X className="h-4 w-4" aria-hidden="true" />
-          <span className="sr-only">Close</span>
-        </button>
-      </div>
-
-      <div className="grid gap-6 p-5 sm:p-7 md:grid-cols-[1.1fr_1fr]">
-        <div className="min-w-0">
-          <div className="pdialog-shot">
-            {project.screenshot ? <Shot project={project} /> : <Shot project={project} className="cart-glyph" />}
-          </div>
-          <p className="mt-2 font-display text-sm text-muted">
-            {live ? hostOf(live.url) : 'Screenshot coming soon'}
-          </p>
-        </div>
-
-        <div className="min-w-0">
-          <h3 id="project-dialog-title" className="font-display text-3xl text-ink">{project.title}</h3>
-          <p className="mt-2 inline-block bg-ink px-2 font-display text-sm text-canvas">{project.role}</p>
-          {project.roleNote && <p className="mt-3 text-sm text-muted">{project.roleNote}</p>}
-          <p className="mt-4 text-ink-soft">{project.description}</p>
-          {project.stack?.length > 0 && (
-            <ul role="list" aria-label={`${project.title} technologies`} className="mt-5 flex flex-wrap gap-2">
-              {project.stack.map((tech) => (
-                <li key={tech} className="chip">{tech}</li>
-              ))}
-            </ul>
-          )}
-          {links.length > 0 && (
-            <div className="mt-6 flex flex-wrap gap-3">
-              {links.map((link, i) => (
-                <a
-                  key={link.url}
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`btn btn-sm ${i === 0 ? 'btn-primary' : 'btn-secondary'}`}
-                >
-                  {link.label}
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
-    </dialog>
-  );
-}
+// Tech chips: most-used first, then A–Z
+const TECH = (() => {
+  const count = {};
+  siteData.projects.forEach((p) => p.stack.forEach((s) => (count[s] = (count[s] ?? 0) + 1)));
+  return Object.keys(count).sort((a, b) => count[b] - count[a] || a.localeCompare(b));
+})();
+const TECH_SHOWN = 8;
 
 export default function Projects() {
-  const [filter, setFilter] = useState(FILTERS[0]);
-  const [selected, setSelected] = useState(null);
-  const shelfRef = useRef(null);
-  const dialogRef = useRef(null);
-  const openerRef = useRef(null);
-  const visible = siteData.projects.filter(filter.match);
-
+  const { projects } = siteData;
+  const [filter, setFilter] = useState('All');
+  const [sort, setSort] = useState('featured');
+  const [tech, setTech] = useState([]);
+  const [allTech, setAllTech] = useState(false);
+  const trackRef = useRef(null);
+  const [edge, setEdge] = useState({ start: true, end: false });
+  // "Skills in action" tiles send their stack names here
   useEffect(() => {
-    if (selected) dialogRef.current?.showModal();
-  }, [selected]);
-
-  // The command menu can open a project: filter to All first so it is on the shelf
-  useEffect(() => {
-    const onOpenProject = (event) => {
-      const project = siteData.projects.find((item) => item.id === event.detail);
-      if (!project) return;
-      setFilter(FILTERS[0]);
-      openerRef.current = document.getElementById('projects');
-      setSelected(project);
+    const onFilter = (e) => {
+      setFilter('All');
+      setTech(e.detail.tech);
+      if (e.detail.tech.some((t) => TECH.indexOf(t) >= TECH_SHOWN)) setAllTech(true);
     };
-    window.addEventListener('open-project', onOpenProject);
-    return () => window.removeEventListener('open-project', onOpenProject);
+    window.addEventListener('filter-tech', onFilter);
+    return () => window.removeEventListener('filter-tech', onFilter);
   }, []);
+  const featured = projects.find((p) => p.featured) ?? projects[0];
 
-  const open = (project, opener) => {
-    openerRef.current = opener;
-    setSelected(project);
-  };
+  const shown = useMemo(() => {
+    const f = FILTERS.find((x) => x.label === filter) ?? FILTERS[0];
+    return projects
+      .filter(f.match)
+      .filter((p) => !tech.length || p.stack.some((s) => tech.includes(s)))
+      .sort(SORTS[sort].fn);
+  }, [projects, filter, sort, tech]);
 
-  const close = () => {
-    setSelected(null);
-    openerRef.current?.focus();
+  const syncEdge = () => {
+    const el = trackRef.current;
+    if (el) setEdge({ start: el.scrollLeft < 4, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 4 });
   };
-
-  const nudge = (direction) => {
-    const shelf = shelfRef.current;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    shelf.scrollBy({ left: direction * (shelf.firstElementChild.offsetWidth + 28), behavior: reduced ? 'auto' : 'smooth' });
+  useEffect(syncEdge, [shown]);
+  const scrollBy = (dir) => {
+    const el = trackRef.current;
+    const card = el?.querySelector('li');
+    if (!el || !card) return;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollBy({ left: dir * (card.offsetWidth + 24), behavior: reduce ? 'auto' : 'smooth' });
   };
+  const clear = () => { setFilter('All'); setTech([]); };
+  const toggleTech = (t) => setTech((cur) => (cur.includes(t) ? cur.filter((x) => x !== t) : [...cur, t]));
+  const techShown = allTech ? TECH : TECH.slice(0, TECH_SHOWN);
 
   return (
-    <section id="projects" tabIndex={-1} aria-labelledby="projects-heading" className="border-b border-line py-24 sm:py-32">
-      <div className="mx-auto max-w-6xl px-6 sm:px-8">
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <h2 id="projects-heading" className="font-display text-4xl text-ink sm:text-5xl">
-            Things I&apos;ve built
-          </h2>
+    <Section id="projects" num="02 — Selected work" title="Projects" aside={`${projects.length} projects · scroll or use the arrows →`}>
+      <div className="flex flex-col gap-12 md:gap-16">
+        <FeaturedProject project={featured} />
 
-          <div role="group" aria-label="Filter projects" className="-mx-6 flex gap-2 overflow-x-auto px-6 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
-            {FILTERS.map((item) => (
-              <button
-                key={item.label}
-                type="button"
-                aria-pressed={filter === item}
-                onClick={() => setFilter(item)}
-                className={`btn btn-sm shrink-0 ${
-                  filter === item ? 'border-ink bg-ink text-canvas' : 'border-ink bg-surface text-ink hover:bg-surface-active'
-                }`}
+        <div className="flex flex-col gap-4 border-y border-line py-4">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-2">
+              {FILTERS.map((f) => (
+                <Chip key={f.label} pressed={filter === f.label} onClick={() => setFilter(f.label)}>{f.label}</Chip>
+              ))}
+            </div>
+            <label className="t-label-sm flex items-center gap-2">
+              Sort
+              <select
+                value={sort}
+                onChange={(e) => setSort(e.target.value)}
+                className="t-label-sm min-h-11 border border-control bg-bg px-3 text-ink"
               >
-                {item.label}
+                {Object.entries(SORTS).map(([k, s]) => <option key={k} value={k}>{s.label}</option>)}
+              </select>
+            </label>
+          </div>
+          <div role="group" aria-label="Filter by technology (any selected)" className="flex flex-wrap items-center gap-2">
+            <span className="t-label-sm text-muted">Tech</span>
+            {techShown.map((t) => <Chip key={t} pressed={tech.includes(t)} onClick={() => toggleTech(t)}>{t}</Chip>)}
+            {TECH.length > TECH_SHOWN && (
+              <button type="button" onClick={() => setAllTech((v) => !v)} className="t-label-sm min-h-11 px-2 text-muted">
+                <span className="link-u">{allTech ? 'Show fewer' : `+${TECH.length - TECH_SHOWN} more`}</span>
               </button>
-            ))}
+            )}
           </div>
         </div>
 
-        <p className="sr-only" role="status">
-          Showing {visible.length} of {siteData.projects.length} projects
-        </p>
-
-        <ul ref={shelfRef} role="list" tabIndex={0} aria-label="Project cartridges, scroll sideways" className="shelf mt-10">
-          {visible.map((project) => (
-            <Cartridge key={project.id} project={project} onOpen={open} />
-          ))}
-        </ul>
-
-        <div className="mt-2 flex items-center justify-between gap-4">
-          <p className="font-display text-sm text-muted">Pick a cartridge to open it.</p>
-          <div className="flex gap-2">
-            <button type="button" onClick={() => nudge(-1)} className="btn-icon">
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              <span className="sr-only">Scroll projects left</span>
-            </button>
-            <button type="button" onClick={() => nudge(1)} className="btn-icon">
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              <span className="sr-only">Scroll projects right</span>
-            </button>
+        <p role="status" className="sr-only">Showing {shown.length} of {projects.length} projects</p>
+        {shown.length === 0 ? (
+          <div className="flex flex-col items-start gap-4 border border-line p-8">
+            <p className="t-lg">No projects match those filters.</p>
+            <button type="button" onClick={clear} className="t-label min-h-11 border border-ink px-4">Clear filters</button>
           </div>
-        </div>
+        ) : (
+          <div className="flex flex-col gap-6">
+            <ul
+              ref={trackRef}
+              onScroll={syncEdge}
+              tabIndex={0}
+              aria-label="Projects gallery, scrolls horizontally"
+              className="scroll-thin -mx-4 flex snap-x snap-mandatory gap-6 overflow-x-auto px-4 pb-4 scroll-px-4 sm:-mx-8 sm:px-8 sm:scroll-px-8 md:-mx-12 md:px-12 md:scroll-px-12"
+            >
+              {shown.map((p, i) => (
+                <li key={p.id} className="w-[18.75rem] shrink-0 snap-start sm:w-[21.25rem] md:w-[26.25rem]">
+                  <ProjectCard project={p} index={projects.indexOf(p)} />
+                </li>
+              ))}
+            </ul>
+            <div className="flex items-center justify-between">
+              <p className="t-label text-muted">{shown.length} of {projects.length}</p>
+              <div className="flex gap-2">
+                <button type="button" onClick={() => scrollBy(-1)} disabled={edge.start} aria-label="Previous projects" className="t-label min-h-12 min-w-12 border border-ink disabled:opacity-40">←</button>
+                <button type="button" onClick={() => scrollBy(1)} disabled={edge.end} aria-label="Next projects" className="t-label min-h-12 min-w-12 border border-ink disabled:opacity-40">→</button>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
-
-      {selected && <ProjectDialog project={selected} onClose={close} dialogRef={dialogRef} />}
-    </section>
+    </Section>
   );
 }

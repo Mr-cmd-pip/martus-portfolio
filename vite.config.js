@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { vitePrerenderPlugin } from 'vite-prerender-plugin';
 
@@ -14,9 +14,21 @@ const siteHeaders = Object.fromEntries(
   )
 );
 
+// sitemap.xml is built from the project ids in src/data/projects.js, so it never needs hand-editing
+const sitemap = () => ({
+  name: 'sitemap',
+  apply: 'build',
+  closeBundle() {
+    const ids = [...readFileSync(new URL('./src/data/projects.js', import.meta.url), 'utf8').matchAll(/^\s+id: '([^']+)'/gm)].map((m) => m[1]);
+    const urls = ['/', ...ids.map((id) => `/work/${id}`)].map((u) => `  <url><loc>https://martus-portfolio.vercel.app${u}</loc></url>`);
+    writeFileSync(new URL('./dist/sitemap.xml', import.meta.url), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
+  },
+});
+
 export default defineConfig({
   plugins: [
     react(),
+    sitemap(),
     vitePrerenderPlugin({
       renderTarget: '#root',
       prerenderScript: fileURLToPath(new URL('./src/prerender.js', import.meta.url)),
