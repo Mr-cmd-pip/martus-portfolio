@@ -101,7 +101,7 @@ export const siteData = {
           url: 'https://github.com/Mr-cmd-pip/waypointr',
         },
       ],
-      screenshot: '/images/projects/waypointr.png',
+      screenshot: '/images/projects/waypointr.jpg',
       // Optional: which part of the screenshot to keep if it has to be cropped
       // (any CSS object-position, e.g. 'top', 'left top', 'center'). Defaults to 'top'.
       screenshotPosition: 'left top',
@@ -145,7 +145,7 @@ export const siteData = {
       stack: ['SRS / SDD', 'Project Management'],
       // TODO: Add GitHub repository URL if public
       repos: [],
-      screenshot: '/images/projects/japlearn.png',
+      screenshot: '/images/projects/japlearn.jpg',
       screenshotAlt: 'Japlearn 2.0 platform screenshot',
       liveLinks: [
         {
@@ -184,9 +184,9 @@ export const siteData = {
       ],
     },
     {
-      id: 'mangadex-reader',
+      id: 'readkomi',
       tags: ['Web'], // filter chips on the Projects section
-      title: 'mangadex-reader',
+      title: 'ReadKomi',
       role: 'Solo Project',
       roleNote: 'Home, series, and chapter-reader pages',
       description:
@@ -198,8 +198,8 @@ export const siteData = {
           url: 'https://github.com/Mr-cmd-pip/mangadex-reader',
         },
       ],
-      screenshot: '/images/projects/mangadex-reader.png',
-      screenshotAlt: 'mangadex-reader application screenshot',
+      screenshot: '/images/projects/readkomi.jpg',
+      screenshotAlt: 'ReadKomi application screenshot',
       liveLinks: [
         {
           label: 'Live Demo',
