@@ -133,10 +133,6 @@ export default function Navbar() {
 
   return (
     <header className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-ink bg-canvas">
-      <a href="#main-content" className="skip-link">
-        Skip to content
-      </a>
-
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6 sm:px-8">
         <a
           href="#top"

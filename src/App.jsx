@@ -41,6 +41,9 @@ export default function App() {
 
   return (
     <div className="app-shell flex min-h-screen flex-col pb-14">
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
       <main
         id="main-content"
         tabIndex={-1}

@@ -1,6 +1,6 @@
 # Matthew Martus — Portfolio
 
-Light editorial portfolio (dark mode included). React 18 + Vite 6 + Tailwind 4 + Framer Motion, prerendered to static HTML, deployed on Vercel.
+MARTUS-OS: a retro pixel-desktop portfolio. Each section is a window, the nav is a taskbar, and ⌘K opens a terminal. React 18 + Vite 6 + Tailwind 4 + Framer Motion, prerendered to static HTML, deployed on Vercel. Four themes: light, dark, phosphor green, amber.
 
 ## Run
 
@@ -17,10 +17,19 @@ Check CSP and theme behavior with `build` + `preview`, not `dev`: dev does not s
 
 All copy lives in **`src/data/portfolio.js`**: hero, about, projects, skills, leadership, certifications, contact, footer facts. Components do not need touching.
 
-- **Project:** add an object to `projects`. `role` of `'Solo Project'` puts it under the Solo filter, any other role under Team. `tags` (`'Web'`, `'UI/UX'`, `'Bots'`, `'Mobile'`) drive the other filter chips. A `screenshot` is optional; without one the card shows a large initial.
+- **Project:** add an object to `projects`. `role` of `'Solo Project'` puts it under the Solo filter, any other role under Team. `tags` (`'Web'`, `'UI/UX'`, ...) drive the other filter chips. `accent` colors that project's cartridge. A `screenshot` is optional; without one the cartridge shows a pixel initial.
 - **Screenshots:** save to `public/images/projects/` (JPEG, about 1200px wide) and set the path in the project.
-- **Photo / resume:** `public/images/matthew.png` and `public/Matthew-Martus-Resume.pdf`. Replace the files, keep the names.
-- **Colors / fonts:** CSS variables at the top of `src/index.css` (`:root` is light, `:root[data-theme="dark"]` is dark). Fonts are self-hosted through `@fontsource` and imported in `src/main.jsx`.
+- **Photo / avatar / resume:** `public/images/matthew.png` (About), `public/images/matthew-pixel.png` (hero), `public/Matthew-Martus-Resume.pdf`. Replace the files, keep the names. The pixel avatar was generated from the photo (a 72x79 canvas, 6 levels per channel, Bayer dither, transparent background).
+- **Link preview:** `public/og-preview.png` is a 1200x630 capture of the hero.
+- **Themes:** CSS variables at the top of `src/index.css` (`:root` is light; `:root[data-theme="dark" | "green" | "amber"]` override it). Add a name to `THEMES` in `src/components/ThemeToggle.jsx` and a `.theme-label-<name>` rule to add another. Fonts (Pixelify Sans, Inter) are self-hosted through `@fontsource` and imported in `src/main.jsx`.
+
+## Interactions
+
+- **Boot sequence:** once per browser session (`sessionStorage.booted`), skipped by any key/click and by reduced motion. A CSS cover from `theme-init.js` hides the page until it ends, with a 5 s failsafe.
+- **Terminal (⌘K, Ctrl+K, `/`):** commands are built in `buildItems()` in `CommandPalette.jsx` from the data file: `goto <section>`, `open <project>`, `theme <name>`, `play snake`, `copy email`, `open <social>`.
+- **Easter egg:** Konami code or `play snake`. The game is lazy-loaded (`Snake.jsx`).
+- **Hero shader:** `ShaderBackground.jsx`, raw WebGL at 1/6 resolution, 768px and wider, never under reduced motion, paused off screen.
+- **Pixel cursor:** `PixelCursor.jsx`, fine pointers only, never under reduced motion.
 
 ## Deploy (Vercel)
 

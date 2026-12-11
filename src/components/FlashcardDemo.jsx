@@ -53,7 +53,7 @@ export default function FlashcardDemo() {
       </button>
 
       <div className="mt-4 flex items-center justify-between gap-3">
-        <div role="group" aria-label="How well did you know it?" className="flex gap-2">
+        <div role="group" aria-label="How well did you know it?" className="flex flex-wrap gap-2">
           {RATINGS.map((label, i) => (
             <button
               key={label}

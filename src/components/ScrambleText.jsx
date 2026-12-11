@@ -48,8 +48,9 @@ export default function ScrambleText({ text, id, className = '' }) {
   return (
     <h1 id={id} aria-label={text} onPointerEnter={run} className={className}>
       {shown.split(' ').map((word, i) => (
-        <span key={i} aria-hidden="true" className="mr-[0.3em] inline-block whitespace-nowrap last:mr-0">
-          {word}
+        <span key={i} aria-hidden="true">
+          {i > 0 && ' '}
+          <span className="inline-block whitespace-nowrap">{word}</span>
         </span>
       ))}
     </h1>
