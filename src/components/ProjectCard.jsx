@@ -4,15 +4,14 @@ import { ArrowUpRight } from 'lucide-react';
  * One project's details. The top edge carries its route colour so the panel
  * reads as the stop selected on the map above.
  */
-export default function ProjectCard({ project, headingId, lineColor, lineLabel }) {
+export default function ProjectCard({ project, headingId }) {
   const repos = project.repos ?? [];
   const liveLinks = project.liveLinks ?? [];
   const hasLinks = repos.length > 0 || liveLinks.length > 0;
 
   return (
     <article
-      className="grid overflow-hidden rounded-2xl border border-card bg-surface lg:grid-cols-12"
-      style={lineColor ? { borderTopColor: lineColor, borderTopWidth: 4 } : undefined}
+      className="grid overflow-hidden rounded-2xl bg-surface lg:grid-cols-12"
     >
       {/* Screenshot slot, 16:10 like the screenshots themselves */}
       <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-card bg-media lg:col-span-7 lg:aspect-auto lg:min-h-[24rem] lg:border-r lg:border-b-0">
@@ -27,8 +26,8 @@ export default function ProjectCard({ project, headingId, lineColor, lineLabel }
         ) : (
           // TODO(asset): No screenshot yet. Add one in public/images/projects/ (see src/data/portfolio.js).
           <div className="absolute inset-0 flex items-end p-6 sm:p-8" aria-hidden="true">
-            <span className="font-display text-3xl font-semibold text-muted-soft sm:text-4xl">
-              {project.title}
+            <span className="font-display text-9xl leading-none text-muted-soft/50">
+              {project.title[0]}
             </span>
           </div>
         )}
@@ -37,10 +36,9 @@ export default function ProjectCard({ project, headingId, lineColor, lineLabel }
       <div className="flex flex-col p-6 sm:p-8 lg:col-span-5">
         <p className="text-sm text-muted">
           {project.role}
-          {lineLabel && <span className="sr-only">, {lineLabel} line</span>}
         </p>
 
-        <h3 id={headingId} className="mt-2 font-display text-2xl font-semibold text-ink sm:text-3xl">
+        <h3 id={headingId} className="mt-2 font-display text-3xl text-ink sm:text-4xl">
           {project.title}
         </h3>
 

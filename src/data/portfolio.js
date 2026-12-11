@@ -74,6 +74,7 @@ export const siteData = {
   projects: [
     {
       id: 'memora',
+      tags: ['Web', 'UI/UX'], // filter chips on the Projects section
       title: 'Memora',
       role: 'Designer & Developer',
       roleNote: 'Flashcard study flow, keyboard shortcuts',
@@ -87,6 +88,7 @@ export const siteData = {
     },
     {
       id: 'waypointr',
+      tags: ['Web', 'UI/UX'], // filter chips on the Projects section
       title: 'WayPointr',
       role: 'Solo Project',
       roleNote: 'Map, route browser, trip planner, and OpenStreetMap data pipeline',
@@ -113,6 +115,7 @@ export const siteData = {
     },
     {
       id: 'mentalease',
+      tags: ['Web'], // filter chips on the Projects section
       title: 'MentalEase',
       role: 'Scrum Master',
       roleNote: 'Sprint planning, Agile, task coordination',
@@ -133,6 +136,7 @@ export const siteData = {
     },
     {
       id: 'japlearn-2',
+      tags: ['Web'], // filter chips on the Projects section
       title: 'Japlearn 2.0',
       role: 'Project Manager',
       roleNote: 'SRS/SDD documentation, background study',
@@ -156,6 +160,7 @@ export const siteData = {
     },
     {
       id: 'klase',
+      tags: ['Web', 'UI/UX'], // filter chips on the Projects section
       title: 'Klase',
       role: 'Documentation Lead & UI/UX Designer',
       roleNote: 'Requirements, ERD, Gantt chart, Figma UI/UX design',
@@ -180,6 +185,7 @@ export const siteData = {
     },
     {
       id: 'mangadex-reader',
+      tags: ['Web'], // filter chips on the Projects section
       title: 'mangadex-reader',
       role: 'Solo Project',
       roleNote: 'Home, series, and chapter-reader pages',
@@ -203,6 +209,7 @@ export const siteData = {
     },
     {
       id: 'digihealth',
+      tags: ['Web', 'Mobile'], // filter chips on the Projects section
       title: 'DigiHealth',
       role: 'Developer',
       roleNote: 'Patient Android app & staff web dashboard',
@@ -223,6 +230,7 @@ export const siteData = {
     },
     {
       id: 'discord-bots',
+      tags: ['Bots'], // filter chips on the Projects section
       title: 'Discord Bots',
       role: 'Solo Project',
       roleNote: 'Modular utility bot & AFK voice bot',
