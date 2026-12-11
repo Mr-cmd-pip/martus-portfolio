@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUpRight, Check, Copy, FileText, Hash, Search } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, FileText, Hash, Search, Sun } from 'lucide-react';
 import { siteData } from '../data/portfolio';
+import { setTheme } from './ThemeToggle';
 
 function buildItems() {
   const sections = siteData.navLinks.map((link) => ({
@@ -21,6 +22,14 @@ function buildItems() {
   }));
 
   const actions = [
+    {
+      id: 'action-theme',
+      label: 'Toggle theme',
+      hint: 'Light / dark',
+      kind: 'Action',
+      icon: Sun,
+      run: { type: 'theme' },
+    },
     {
       id: 'action-copy-email',
       label: 'Copy email',
@@ -107,6 +116,12 @@ export default function CommandPalette({ onClose }) {
       } catch {
         // Clipboard unavailable; the email is still shown in the Contact section
       }
+      return;
+    }
+
+    if (run.type === 'theme') {
+      setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+      onClose();
       return;
     }
 

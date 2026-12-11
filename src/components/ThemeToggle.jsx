@@ -1,24 +1,30 @@
 import { useEffect, useState } from 'react';
 import { Moon, Sun } from 'lucide-react';
 
+export function setTheme(next) {
+  document.documentElement.dataset.theme = next;
+  try {
+    localStorage.setItem('theme', next);
+  } catch {
+    /* storage blocked: theme still applies for this visit */
+  }
+}
+
 /** Light/dark switch. Icons swap in CSS so prerendered HTML matches whatever theme-init.js set. */
 export default function ThemeToggle() {
   const [dark, setDark] = useState(false);
 
+  // Also follows changes made elsewhere (the command menu)
   useEffect(() => {
-    setDark(document.documentElement.dataset.theme === 'dark');
+    const root = document.documentElement;
+    const sync = () => setDark(root.dataset.theme === 'dark');
+    sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    return () => observer.disconnect();
   }, []);
 
-  const toggle = () => {
-    const next = dark ? 'light' : 'dark';
-    document.documentElement.dataset.theme = next;
-    try {
-      localStorage.setItem('theme', next);
-    } catch {
-      /* storage blocked: theme still applies for this visit */
-    }
-    setDark(!dark);
-  };
+  const toggle = () => setTheme(dark ? 'light' : 'dark');
 
   return (
     <button
