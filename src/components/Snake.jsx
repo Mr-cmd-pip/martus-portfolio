@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, X } from 'lucide-react';
 
 const SIZE = 18; // grid cells per side
 const CELL = 18; // canvas pixels per cell
@@ -29,16 +28,16 @@ export default function Snake({ onClose }) {
   const draw = () => {
     const ctx = canvasRef.current.getContext('2d');
     const g = game.current;
-    ctx.fillStyle = color('--bg-canvas');
+    ctx.fillStyle = color('--c-surface');
     ctx.fillRect(0, 0, SIZE * CELL, SIZE * CELL);
-    ctx.fillStyle = color('--accent');
+    ctx.fillStyle = color('--c-ink');
     g.body.forEach(([x, y], i) => {
       ctx.globalAlpha = i === 0 ? 1 : 0.75;
       ctx.fillRect(x * CELL + 1, y * CELL + 1, CELL - 2, CELL - 2);
     });
     ctx.globalAlpha = 1;
     // Food is a tiny flashcard
-    ctx.strokeStyle = color('--text-ink');
+    ctx.strokeStyle = color('--c-ink');
     ctx.lineWidth = 2;
     ctx.strokeRect(g.food[0] * CELL + 3, g.food[1] * CELL + 3, CELL - 6, CELL - 6);
   };
@@ -111,52 +110,23 @@ export default function Snake({ onClose }) {
       onKeyDown={onKeyDown}
       onClose={onClose}
       onClick={(event) => event.target === event.currentTarget && event.currentTarget.close()}
-      className="pdialog w-auto"
+      className="fixed inset-0 m-auto w-[min(23rem,calc(100vw-2rem))] border border-ink bg-bg p-5 text-ink backdrop:bg-black/50"
     >
-      <div className="win-bar">
-        <span aria-hidden="true">snake.exe</span>
-        <button type="button" className="pdialog-close" onClick={() => dialogRef.current.close()}>
-          <X className="h-4 w-4" aria-hidden="true" />
-          <span className="sr-only">Close game</span>
-        </button>
+      <div className="mb-3 flex items-center justify-between">
+        <p className="t-label" aria-hidden="true">Snake · score {score}</p>
+        <button type="button" className="t-label min-h-11 px-2" onClick={() => dialogRef.current.close()}>Close</button>
       </div>
-      <div className="p-4 sm:p-5">
-        <p className="mb-3 font-display text-ink" aria-hidden="true">
-          score {score}
-        </p>
-        <canvas
-          ref={canvasRef}
-          width={SIZE * CELL}
-          height={SIZE * CELL}
-          aria-label="Snake play field"
-          className="mx-auto block h-auto w-full max-w-[324px] border-2 border-ink"
-        />
-        <p className="sr-only" role="status">
-          {over ? `Game over. Score ${score}.` : ''}
-        </p>
-
-        {over ? (
-          <button type="button" onClick={restart} className="btn btn-primary btn-sm mt-4 w-full">
-            Game over, score {score}. Play again
-          </button>
-        ) : (
-          <p className="mt-3 text-sm text-muted">Arrow keys or WASD. Esc to quit.</p>
-        )}
-
-        {/* Touch pad */}
-        <div className="mt-3 grid grid-cols-3 gap-2 sm:hidden">
-          {[
-            ['up', ArrowUp, 'col-start-2'],
-            ['left', ArrowLeft, 'col-start-1 row-start-2'],
-            ['down', ArrowDown, 'col-start-2 row-start-2'],
-            ['right', ArrowRight, 'col-start-3 row-start-2'],
-          ].map(([dir, Icon, place]) => (
-            <button key={dir} type="button" onClick={() => turn(dir)} className={`btn-icon w-full ${place}`}>
-              <Icon className="h-5 w-5" aria-hidden="true" />
-              <span className="sr-only">{dir}</span>
-            </button>
-          ))}
-        </div>
+      <canvas ref={canvasRef} width={SIZE * CELL} height={SIZE * CELL} aria-label="Snake play field" className="mx-auto block h-auto w-full max-w-[324px] border border-ink" />
+      <p className="sr-only" role="status">{over ? `Game over. Score ${score}.` : ''}</p>
+      {over ? (
+        <button type="button" onClick={restart} className="t-label mt-4 min-h-12 w-full border border-inverse bg-inverse text-on-inverse">Game over, score {score}. Play again</button>
+      ) : (
+        <p className="t-base mt-3 text-muted">Arrow keys or WASD. Esc to quit.</p>
+      )}
+      <div className="mt-3 grid grid-cols-3 gap-2 sm:hidden">
+        {[['up', '↑', 'col-start-2'], ['left', '←', 'col-start-1 row-start-2'], ['down', '↓', 'col-start-2 row-start-2'], ['right', '→', 'col-start-3 row-start-2']].map(([dir, glyph, place]) => (
+          <button key={dir} type="button" onClick={() => turn(dir)} aria-label={dir} className={`min-h-12 border border-ink ${place}`}>{glyph}</button>
+        ))}
       </div>
     </dialog>
   );

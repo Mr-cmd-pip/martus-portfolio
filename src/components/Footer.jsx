@@ -1,48 +1,36 @@
-import { useState } from 'react';
 import { siteData } from '../data/portfolio';
+import NavAnchor from './NavAnchor';
 
 export default function Footer() {
-  const facts = siteData.footer?.facts ?? [];
-  const [factIndex, setFactIndex] = useState(0);
-  const [announce, setAnnounce] = useState('');
-
-  const showNextFact = () => {
-    const next = (factIndex + 1) % facts.length;
-    setFactIndex(next);
-    setAnnounce(facts[next]);
-  };
-
+  const { brand, footer, navLinks } = siteData;
   return (
-    <footer className="py-8">
-      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
-        <p>
-          {siteData.brand.fullName}
-          <br />
-          {siteData.brand.location}
-        </p>
-
-        {facts.length > 1 && (
-          <>
-            <button
-              type="button"
-              onClick={showNextFact}
-              title="Another fact"
-              className="inline-flex min-h-10 items-center self-start text-left text-muted transition-colors hover:text-ink sm:self-auto"
-            >
-              {facts[factIndex]}
-            </button>
-            <p className="sr-only" role="status" aria-live="polite">
-              {announce}
-            </p>
-          </>
-        )}
-
-        <a
-          href="#top"
-          className="inline-flex min-h-10 items-center self-start font-display text-muted underline decoration-2 underline-offset-4 transition-colors hover:text-accent sm:self-auto"
-        >
-          Back to top
-        </a>
+    <footer className="border-t border-line py-12 md:py-16">
+      <div className="page flex flex-col gap-12">
+        <div className="grid-12 gap-y-10">
+          <div className="col-span-4 flex flex-col gap-3 sm:col-span-6 md:col-span-4">
+            <p className="t-h3">{brand.name}</p>
+            <p className="t-base text-muted">{brand.location}</p>
+            <ul className="t-base flex flex-col gap-1 text-muted">
+              {footer.facts.map((f) => (
+                <li key={f}>— {f}</li>
+              ))}
+            </ul>
+          </div>
+          <nav aria-label="Footer" className="col-span-4 sm:col-span-6 md:col-span-3">
+            <p className="t-label mb-3 text-muted">Sitemap</p>
+            <ul className="flex flex-col">
+              {navLinks.map((l) => (
+                <li key={l.id}>
+                  <NavAnchor href={l.href} className="inline-flex min-h-11 items-center"><span className="link-u">{l.label}</span></NavAnchor>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+        <div className="flex flex-col gap-2 border-t border-line pt-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+          <p className="t-label-sm text-muted">© {new Date().getFullYear()} {brand.name} · React, Vite, Tailwind</p>
+          <NavAnchor href="#top" className="inline-flex min-h-11 items-center font-medium"><span className="link-u">Back to top ↑</span></NavAnchor>
+        </div>
       </div>
     </footer>
   );

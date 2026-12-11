@@ -1,21 +1,25 @@
 import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { MotionConfig } from 'framer-motion';
+import { inject } from '@vercel/analytics';
+import { BrowserRouter } from 'react-router-dom';
 import App from './App.jsx';
 import './index.css';
-// Pixelify Sans for headings and chrome, Inter for everything else, Geist Mono for the clock and browser mockups
-import '@fontsource/pixelify-sans/latin-400.css';
-import '@fontsource/pixelify-sans/latin-600.css';
+// Geist for headings, Inter for body, IBM Plex Mono for labels and metadata
+import '@fontsource/geist/latin-500.css';
+import '@fontsource/geist/latin-600.css';
 import '@fontsource/inter/latin-400.css';
 import '@fontsource/inter/latin-500.css';
-import '@fontsource/inter/latin-600.css';
-import '@fontsource/geist-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
 
 const rootElement = document.getElementById('root');
 const app = (
   <StrictMode>
     <MotionConfig reducedMotion="user">
-      <App />
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
     </MotionConfig>
   </StrictMode>
 );
@@ -25,3 +29,6 @@ if (rootElement.hasChildNodes()) {
 } else {
   createRoot(rootElement).render(app);
 }
+
+// Page views only, no cookies. Turn on Analytics in the Vercel project to start collecting.
+inject();

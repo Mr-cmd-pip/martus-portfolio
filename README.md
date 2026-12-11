@@ -1,42 +1,59 @@
 # Matthew Martus — Portfolio
 
-MARTUS-OS: a retro pixel-desktop portfolio. Each section is a window, the nav is a taskbar, and ⌘K opens a terminal. React 18 + Vite 6 + Tailwind 4 + Framer Motion, prerendered to static HTML, deployed on Vercel. Four themes: light, dark, phosphor green, amber.
+Clean, grid-based portfolio. React 18 + Vite 6 + Tailwind 4 + Framer Motion + React Router, prerendered to static HTML (home and one page per project), deployed on Vercel. Light and dark themes.
 
 ## Run
 
 ```bash
 npm install
 npm run dev       # http://localhost:5173
-npm run build     # dist/ (prerendered)
+npm run build     # dist/ (prerendered pages + sitemap.xml)
 npm run preview   # http://localhost:4173, serves the real security headers from vercel.json
 ```
 
-Check CSP and theme behavior with `build` + `preview`, not `dev`: dev does not send the headers.
+Check CSP and theme behavior with `build` + `preview`, not `dev`. `/api/contact` only runs on Vercel (or `vercel dev`).
 
 ## Edit content
 
-All copy lives in **`src/data/portfolio.js`**: hero, about, projects, skills, leadership, certifications, contact, footer facts. Components do not need touching.
+Components never hold copy. Edit these files in `src/data/`:
 
-- **Project:** add an object to `projects`. `role` of `'Solo Project'` puts it under the Solo filter, any other role under Team. `tags` (`'Web'`, `'UI/UX'`, ...) drive the other filter chips. `accent` colors that project's cartridge. A `screenshot` is optional; without one the cartridge shows a pixel initial.
-- **Screenshots:** save to `public/images/projects/` (JPEG, about 1200px wide) and set the path in the project.
-- **Photo / avatar / resume:** `public/images/matthew.png` (About), `public/images/matthew-pixel.png` (hero), `public/Matthew-Martus-Resume.pdf`. Replace the files, keep the names. The pixel avatar was generated from the photo (a 72x79 canvas, 6 levels per channel, Bayer dither, transparent background).
-- **Link preview:** `public/og-preview.png` is a 1200x630 capture of the hero.
-- **Themes:** CSS variables at the top of `src/index.css` (`:root` is light; `:root[data-theme="dark" | "green" | "amber"]` override it). Add a name to `THEMES` in `src/components/ThemeToggle.jsx` and a `.theme-label-<name>` rule to add another. Fonts (Pixelify Sans, Inter) are self-hosted through `@fontsource` and imported in `src/main.jsx`.
+| File | What |
+| --- | --- |
+| `hero.js` | headline, rotating roles, subtitle, flashcards, resume path |
+| `about.js` | photo, heading, paragraphs, facts, optional `now: { building, learning }` |
+| `projects.js` | projects (see below) |
+| `skills.js` | skill groups, optional `learning` list |
+| `leadership.js`, `certifications.js` | tables in Credentials |
+| `experience.js`, `education.js`, `awards.js`, `volunteer.js` | tables in About. **Empty list = section hidden.** |
+| `profile.js` | name, location, email, socials, footer facts |
+| `nav.js` | nav links |
+
+**Add a project:** add an object to `projects.js` (`id` becomes the URL `/work/<id>`; a page and sitemap entry are generated at build). `role: 'Solo Project'` goes under the Solo filter, anything else under Team. Optional `problem`, `solution`, `result`, `team`, `timeline`, `screenshots: [{ src, alt }]` appear on the case-study page only when present. Never add numbers you can't back up.
+
+**Images:** run `node scripts/optimize-images.mjs path/to/image.png` (makes a 1200px WebP), put it in `public/images/projects/`, point the project at it, delete the original. Resume: replace `public/Matthew-Martus-Resume.pdf`. Link preview: replace `public/og-preview.png` (1200×630).
+
+## Contact form
+
+`api/contact.js` validates on the server, drops honeypot and too-fast submissions, allows 3 messages per 10 minutes per IP (best effort, in memory), and sends through Resend. Set in Vercel → Settings → Environment Variables:
+
+- `RESEND_API_KEY`
+- `CONTACT_TO` — inbox that receives messages
+- `CONTACT_FROM` — a sender verified in Resend, e.g. `Portfolio <contact@yourdomain>`
+
+Without them the form tells visitors to email directly. The CSP already allows the form (`connect-src 'self'`); the provider call is server-side.
 
 ## Interactions
 
-- **Boot sequence:** once per browser session (`sessionStorage.booted`), skipped by any key/click and by reduced motion. A CSS cover from `theme-init.js` hides the page until it ends, with a 5 s failsafe.
-- **Terminal (⌘K, Ctrl+K, `/`):** commands are built in `buildItems()` in `CommandPalette.jsx` from the data file: `goto <section>`, `open <project>`, `theme <name>`, `play snake`, `copy email`, `open <social>`.
-- **Easter egg:** Konami code or `play snake`. The game is lazy-loaded (`Snake.jsx`).
-- **Hero shader:** `ShaderBackground.jsx`, raw WebGL at 1/6 resolution, 768px and wider, never under reduced motion, paused off screen.
-- **Pixel cursor:** `PixelCursor.jsx`, fine pointers only, never under reduced motion.
+- **⌘K / Ctrl+K** palette; `g h` home, `g p` projects, `t` theme, `?` help (`Shortcuts.jsx`).
+- **Easter egg:** Konami code opens Snake.
+- Smooth scroll (Lenis) only on fine pointers without reduced motion. All motion is transform/opacity and off under `prefers-reduced-motion`.
 
 ## Deploy (Vercel)
 
-Import the repo; Vercel detects Vite (build `npm run build`, output `dist`). `vercel.json` sets the security headers. The CSP allows only same-origin scripts, styles, fonts, and images, so any new font, analytics script, or external image must be hosted in `public/` or the CSP must be widened deliberately. The contact section is `mailto` + copy-email for the same reason (`form-action 'self'`).
+Import the repo (Vite is detected: build `npm run build`, output `dist`). `vercel.json` sets security headers; the CSP allows same-origin resources only, so new fonts, scripts or images must live in `public/` or the CSP must be widened on purpose. Turn on **Analytics** in the project settings (`@vercel/analytics` is already wired).
 
 ## Notes
 
-- Theme is set before first paint by `public/theme-init.js` (an external file, because inline scripts are blocked by the CSP).
-- Motion respects `prefers-reduced-motion` (`MotionConfig reducedMotion="user"` plus CSS guards).
-- `stackhawk.yml` configures the HawkScan security scan: `hawk scan` against `npm run preview`.
+- Theme is set before first paint by `public/theme-init.js` (external file because the CSP blocks inline scripts).
+- Per-page title, description and canonical come from `src/seo.js`.
+- `stackhawk.yml` configures the HawkScan scan against `npm run preview`.
