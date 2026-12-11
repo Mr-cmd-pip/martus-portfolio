@@ -34,7 +34,7 @@ export const siteData = {
       { q: 'Is he available?', a: 'Yes. Open to internships and freelance work. Email is fastest.' },
     ],
     subtitle:
-      'Fourth-year BS Information Technology student at Cebu Institute of Technology – University. I ship web apps and Discord bots across the stack, and I lead teams as a Scrum Master and Project Manager.',
+      'Fourth-year BS Information Technology student at Cebu Institute of Technology – University. I ship web apps across the stack, and I lead teams as a Scrum Master and Project Manager.',
     // TODO: Add 2–3 true, verifiable proof points as { label, value } entries.
     highlights: [],
     primaryCta: {
@@ -51,8 +51,7 @@ export const siteData = {
   about: {
     photo: { src: '/images/matthew.png', alt: 'Portrait of Matthew Martus in a navy suit and tie' },
     // TODO(copy): Heading is generic. Options built only from facts on this site:
-    //   'IT student in Cebu building web apps and Discord bots'
-    //   'Web apps, Discord bots, and the sprints behind them'
+    //   'IT student in Cebu building web apps'
     heading: 'I design it, build it, and run the sprint.',
     paragraphs: [
       'I am a fourth-year BS Information Technology student at Cebu Institute of Technology – University in Cebu City. I design interfaces in Figma and build them in React and Django, from Memora\'s flashcard study flow to the Figma screens for Klase.',
@@ -321,7 +320,6 @@ export const siteData = {
     facts: [
       'Also runs Minecraft servers',
       'Enjoys tinkering with developer tooling',
-      'Builds Discord bots on the side',
       'Built a transit map for Cebu',
     ],
   },
