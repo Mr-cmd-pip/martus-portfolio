@@ -82,7 +82,7 @@ export const siteData = {
         'AI-powered study workspace that turns notes and uploaded files into drafted flashcards and quizzes, with spaced-repetition review.',
       stack: ['TypeScript', 'JavaScript', 'CSS'],
       repos: [{ label: 'GitHub', url: 'https://github.com/Mr-cmd-pip/memora' }],
-      screenshot: null, // TODO: add public/images/projects/memora.png
+      screenshot: '/images/projects/memora.jpg',
       screenshotAlt: 'Memora flashcard study screen',
       liveLinks: [{ label: 'Live Demo', url: 'https://memora-knowledge.vercel.app/' }],
     },
@@ -104,7 +104,7 @@ export const siteData = {
       screenshot: '/images/projects/waypointr.jpg',
       // Optional: which part of the screenshot to keep if it has to be cropped
       // (any CSS object-position, e.g. 'top', 'left top', 'center'). Defaults to 'top'.
-      screenshotPosition: 'left top',
+      screenshotPosition: 'top',
       screenshotAlt: 'WayPointr map of Cebu transit routes with the route list sidebar',
       liveLinks: [
         {
