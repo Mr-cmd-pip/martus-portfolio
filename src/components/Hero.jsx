@@ -71,16 +71,6 @@ export default function Hero() {
 
         <HeroReveal delay={0.2} className="lg:justify-self-end">
           <div className="flex flex-col items-start gap-6">
-            {hero.avatar && (
-              <img
-                src={hero.avatar.src}
-                alt={hero.avatar.alt}
-                width="72"
-                height="79"
-                decoding="async"
-                className="h-auto w-32 border-2 border-ink bg-surface-active [image-rendering:pixelated] shadow-[4px_4px_0_var(--border-stronger)] sm:w-40"
-              />
-            )}
             <FlashcardDemo />
           </div>
         </HeroReveal>

@@ -12,11 +12,11 @@ export default function About() {
             <img
               src={about.photo.src}
               alt={about.photo.alt}
-              width="720"
-              height="788"
+              width="72"
+              height="79"
               loading="lazy"
               decoding="async"
-              className="h-auto w-48 self-start border-2 border-ink bg-media shadow-[5px_5px_0_var(--border-stronger)] sm:w-60"
+              className="h-auto w-48 self-start border-2 border-ink bg-surface-active [image-rendering:pixelated] shadow-[5px_5px_0_var(--border-stronger)] sm:w-60"
             />
           )}
 

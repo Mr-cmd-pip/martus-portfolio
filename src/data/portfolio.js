@@ -45,12 +45,11 @@ export const siteData = {
       label: 'Get in touch',
       href: '#contact',
     },
-    avatar: { src: '/images/matthew-pixel.png', alt: 'Pixel-art portrait of Matthew Martus' },
     resumeUrl: '/Matthew-Martus-Resume.pdf',
   },
 
   about: {
-    photo: { src: '/images/matthew.png', alt: 'Portrait of Matthew Martus in a navy suit and tie' },
+    photo: { src: '/images/matthew-pixel.png', alt: 'Pixel-art portrait of Matthew Martus in a navy suit and tie' },
     // TODO(copy): Heading is generic. Options built only from facts on this site:
     //   'IT student in Cebu building web apps'
     heading: 'I design it, build it, and run the sprint.',
