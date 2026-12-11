@@ -14,10 +14,14 @@ void main(){
 const PIXEL = 6; // CSS pixels per shader pixel
 const FRAME_MS = 40; // about 25 fps
 
+// Resolve any CSS color (the minifier turns #FFFFFF into #fff) to 0..1 RGB via a 1px canvas
+const probe = typeof document === 'undefined' ? null : document.createElement('canvas').getContext('2d', { willReadFrequently: true });
 function readColor(name) {
-  const hex = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-  const n = parseInt(hex.slice(1), 16);
-  return [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+  probe.fillStyle = '#000';
+  probe.fillStyle = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  probe.fillRect(0, 0, 1, 1);
+  const [r, g, b] = probe.getImageData(0, 0, 1, 1).data;
+  return [r / 255, g / 255, b / 255];
 }
 
 /**

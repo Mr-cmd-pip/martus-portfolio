@@ -384,6 +384,17 @@ html[data-boot] body::before {
 .term { padding: 1.25rem; border: 2px solid var(--text-ink); background: var(--bg-canvas); }
 @media (min-width: 640px) { .term { padding: 2rem; } }
 
+/* Pixel cursor trail */
+.pixel-cursor { position: fixed; inset: 0; z-index: 80; pointer-events: none; opacity: 0; transition: opacity 150ms; }
+.pixel-cursor[data-on="1"] { opacity: 1; }
+.pixel-cursor i {
+  position: absolute; left: 0; top: 0; display: block;
+  width: calc(12px - var(--i) * 1.4px); height: calc(12px - var(--i) * 1.4px);
+  background: var(--accent); opacity: calc(0.75 - var(--i) * 0.11);
+  mix-blend-mode: normal; will-change: transform;
+}
+.pixel-cursor[data-hot="1"] i:first-child { width: 28px; height: 28px; background: transparent; border: 2px solid var(--accent); opacity: 1; }
+
 /* Project window (native dialog) */
 .pdialog {
   margin: auto;

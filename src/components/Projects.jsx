@@ -132,6 +132,19 @@ export default function Projects() {
     if (selected) dialogRef.current?.showModal();
   }, [selected]);
 
+  // The command menu can open a project: filter to All first so it is on the shelf
+  useEffect(() => {
+    const onOpenProject = (event) => {
+      const project = siteData.projects.find((item) => item.id === event.detail);
+      if (!project) return;
+      setFilter(FILTERS[0]);
+      openerRef.current = document.getElementById('projects');
+      setSelected(project);
+    };
+    window.addEventListener('open-project', onOpenProject);
+    return () => window.removeEventListener('open-project', onOpenProject);
+  }, []);
+
   const open = (project, opener) => {
     openerRef.current = opener;
     setSelected(project);

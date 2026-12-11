@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUpRight, Check, Copy, FileText, Hash, Search, Sun } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, FileText, Gamepad2, Hash, Palette, Rocket } from 'lucide-react';
 import { siteData } from '../data/portfolio';
-import { setTheme } from './ThemeToggle';
+import { setTheme, THEMES } from './ThemeToggle';
 
 function buildItems() {
   const sections = siteData.navLinks.map((link) => ({
     id: `section-${link.id}`,
-    label: link.label,
+    label: `goto ${link.label.toLowerCase()}`,
     kind: 'Section',
     icon: Hash,
     run: { type: 'section', target: link.id, href: link.href },
@@ -14,25 +14,43 @@ function buildItems() {
 
   const socials = siteData.contact.socials.map((social) => ({
     id: `link-${social.name.toLowerCase()}`,
-    label: social.name,
+    label: `open ${social.name.toLowerCase()}`,
     hint: social.handle,
     kind: 'Link',
     icon: ArrowUpRight,
     run: { type: 'external', url: social.url },
   }));
 
+  const themes = THEMES.map((name) => ({
+    id: `theme-${name}`,
+    label: `theme ${name}`,
+    hint: 'Switch the color theme',
+    kind: 'Theme',
+    icon: Palette,
+    run: { type: 'theme', value: name },
+  }));
+
+  const projects = siteData.projects.map((project) => ({
+    id: `project-${project.id}`,
+    label: `open ${project.id}`,
+    hint: project.title,
+    kind: 'Project',
+    icon: Rocket,
+    run: { type: 'project', target: 'projects', href: '#projects', projectId: project.id },
+  }));
+
   const actions = [
     {
-      id: 'action-theme',
-      label: 'Toggle theme',
-      hint: 'Light / dark',
-      kind: 'Action',
-      icon: Sun,
-      run: { type: 'theme' },
+      id: 'action-play',
+      label: 'play snake',
+      hint: 'Or try the Konami code',
+      kind: 'Game',
+      icon: Gamepad2,
+      run: { type: 'game' },
     },
     {
       id: 'action-copy-email',
-      label: 'Copy email',
+      label: 'copy email',
       hint: siteData.contact.email,
       kind: 'Action',
       icon: Copy,
@@ -44,14 +62,14 @@ function buildItems() {
   if (siteData.hero.resumeUrl) {
     actions.push({
       id: 'action-resume',
-      label: 'Resume',
+      label: 'open resume',
       kind: 'Link',
       icon: FileText,
       run: { type: 'external', url: siteData.hero.resumeUrl },
     });
   }
 
-  return [...sections, ...socials, ...actions];
+  return [...sections, ...projects, ...themes, ...actions, ...socials];
 }
 
 /**
@@ -120,8 +138,14 @@ export default function CommandPalette({ onClose }) {
     }
 
     if (run.type === 'theme') {
-      setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+      setTheme(run.value);
       onClose();
+      return;
+    }
+
+    if (run.type === 'game') {
+      onClose({ returnFocus: false });
+      window.requestAnimationFrame(() => window.dispatchEvent(new Event('play-snake')));
       return;
     }
 
@@ -131,9 +155,10 @@ export default function CommandPalette({ onClose }) {
       return;
     }
 
-    // Section: close, then move both scroll and focus to it
+    // Section (or project): close, then move both scroll and focus to it
     onClose({ returnFocus: false });
     window.requestAnimationFrame(() => {
+      if (run.projectId) window.dispatchEvent(new CustomEvent('open-project', { detail: run.projectId }));
       const section = document.getElementById(run.target);
       if (!section) return;
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -189,10 +214,18 @@ export default function CommandPalette({ onClose }) {
         if (event.target === event.currentTarget) onClose();
       }}
       onKeyDown={handleDialogKeyDown}
-      className="mx-auto mt-[12vh] w-[calc(100%-2rem)] max-w-xl overflow-hidden rounded-2xl border border-card bg-surface p-0 text-ink shadow-2xl backdrop:bg-black/70"
+      className="mx-auto mt-[10vh] w-[calc(100%-2rem)] max-w-xl overflow-hidden border-2 border-ink bg-surface p-0 text-ink shadow-[8px_8px_0_var(--border-stronger)] backdrop:bg-black/70"
     >
-      <div className="flex items-center gap-3 border-b border-line px-4">
-        <Search aria-hidden="true" className="h-4 w-4 shrink-0 text-muted" />
+      <div aria-hidden="true" className="win-bar">
+        <span>terminal</span>
+        <span className="win-ctrl">
+          <i />
+          <i />
+          <i />
+        </span>
+      </div>
+      <div className="flex items-center gap-3 border-b-2 border-ink px-4">
+        <span aria-hidden="true" className="font-display text-xl text-accent">$</span>
         <input
           ref={inputRef}
           type="text"
@@ -201,20 +234,20 @@ export default function CommandPalette({ onClose }) {
           aria-controls="command-menu-list"
           aria-activedescendant={activeItem?.id}
           aria-autocomplete="list"
-          aria-label="Search sections, links and actions"
-          placeholder="Search"
+          aria-label="Type a command: sections, projects, themes, links"
+          placeholder="type a command"
           autoComplete="off"
           spellCheck="false"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           onKeyDown={handleInputKeyDown}
-          className="h-14 min-w-0 flex-1 bg-transparent text-base text-ink outline-none placeholder:text-muted focus-visible:outline-none"
+          className="h-14 min-w-0 flex-1 bg-transparent font-display text-lg text-ink outline-none placeholder:text-muted focus-visible:outline-none"
         />
         <button
           type="button"
           onClick={() => onClose()}
           aria-label="Close command menu"
-          className="inline-flex h-11 min-w-11 items-center justify-center rounded-lg"
+          className="inline-flex h-11 min-w-11 items-center justify-center"
         >
           <kbd className="kbd">Esc</kbd>
         </button>
@@ -240,21 +273,21 @@ export default function CommandPalette({ onClose }) {
               onMouseDown={(event) => event.preventDefault()}
               onMouseMove={() => setActiveIndex(index)}
               onClick={() => runItem(item)}
-              className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors ${
-                isActive ? 'bg-surface-active text-ink' : 'text-ink-soft'
+              className={`flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm transition-colors ${
+                isActive ? 'bg-ink text-canvas' : 'text-ink-soft'
               }`}
             >
               <Icon
                 aria-hidden="true"
-                className={`h-4 w-4 shrink-0 ${isCopy && copied ? 'text-accent' : 'text-muted'}`}
+                className="h-4 w-4 shrink-0"
               />
-              <span className="shrink-0 whitespace-nowrap font-medium">
-                {isCopy && copied ? 'Copied email' : item.label}
+              <span className="shrink-0 whitespace-nowrap font-display text-base">
+                {isCopy && copied ? 'copied' : item.label}
               </span>
               {item.hint && (
-                <span className="min-w-0 truncate text-xs text-muted">{item.hint}</span>
+                <span className="min-w-0 truncate text-xs opacity-70">{item.hint}</span>
               )}
-              <span className="ml-auto shrink-0 text-xs text-muted">{item.kind}</span>
+              <span className="ml-auto shrink-0 text-xs opacity-70">{item.kind}</span>
             </li>
           );
         })}
