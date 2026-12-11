@@ -25,7 +25,6 @@ export default function About() {
               />
             )}
             <div>
-              <p className="mb-4 font-mono text-xs uppercase tracking-widest text-muted">About</p>
               <h2
                 id="about-heading"
                 className="font-display text-4xl leading-tight text-ink sm:text-5xl"

@@ -14,10 +14,9 @@ const FILTERS = [
   })),
 ].filter((filter) => siteData.projects.some(filter.match));
 
-const pad = (n) => String(n).padStart(2, '0');
 const hostOf = (url) => new URL(url).host.replace(/^www\./, '');
 
-function ProjectCard({ project, index, total }) {
+function ProjectCard({ project, index }) {
   const live = project.liveLinks?.[0];
   const links = [
     ...(project.liveLinks ?? []).map((link) => ({ ...link, kind: 'live' })),
@@ -47,15 +46,11 @@ function ProjectCard({ project, index, total }) {
   );
 
   return (
-    <li className="pcard" style={{ '--i': index, '--ac': project.accent ?? '#7C8CFF' }}>
+    <li className={`pcard ${index % 2 ? 'pcard-flip' : ''}`} style={{ '--i': index, '--ac': project.accent ?? '#7C8CFF' }}>
       <article className="pcard-inner" aria-labelledby={`project-${project.id}`}>
         <div className="pcard-glow" aria-hidden="true" />
         <div className="pcard-info">
           <div className="pcard-top">
-            <span className="pnum" aria-hidden="true">
-              {pad(index + 1)}
-              <small>/{pad(total)}</small>
-            </span>
             <span className="pkicker">{project.role}</span>
           </div>
           <h3 id={`project-${project.id}`}>{project.title}</h3>
@@ -162,12 +157,9 @@ export default function Projects() {
       className="border-b border-line py-24 sm:py-32"
     >
       <div className="mx-auto max-w-6xl px-6 sm:px-8">
-        <p className="mb-4 font-mono text-xs uppercase tracking-widest text-muted">
-          Selected work · {siteData.projects.length} projects
-        </p>
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <h2 id="projects-heading" className="font-display text-4xl text-ink sm:text-5xl">
-            Things I&apos;ve shipped
+            Things I&apos;ve built
           </h2>
 
           <div role="group" aria-label="Filter projects" className="-mx-6 flex gap-2 overflow-x-auto px-6 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
@@ -195,7 +187,7 @@ export default function Projects() {
 
         <ul ref={listRef} role="list" className="mt-12 flex flex-col gap-8">
           {visible.map((project, i) => (
-            <ProjectCard key={project.id} project={project} index={i} total={visible.length} />
+            <ProjectCard key={project.id} project={project} index={i} />
           ))}
         </ul>
       </div>

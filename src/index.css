@@ -2,7 +2,8 @@
 
 @theme inline {
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --color-canvas: var(--bg-canvas);
@@ -33,29 +34,29 @@
 :root {
   color-scheme: light;
   /* Light editorial: warm paper, ink text, one blue accent */
-  --bg-canvas: #FAF8F4;
+  --bg-canvas: #F3F4F1;
   --bg-surface: #FFFFFF;
-  --bg-media: #F0EDE6;
-  --bg-surface-soft: #F4F1EA;
-  --bg-surface-active: #ECE8DF;
-  --bg-surface-raised: #F4F1EA;
-  --bg-surface-elevated: #E4E0D8;
-  --border-line: #E4E0D8;
-  --border-line-soft: #ECE8DF;
-  --border-card: #DDD8CD;
-  --border-control: #D3CEC2;
-  --border-chip: #D3CEC2;
-  --border-control-strong: #C5BFB1;
-  --border-strong: #C5BFB1;
-  --border-stronger: #A8A294;
-  --text-ink: #141414;
-  --text-ink-soft: #2E2E2E;
-  --text-muted: #5C5C5C;
-  --text-muted-soft: #6B6B6B;
-  --accent: #3F55E0; /* AA on paper (about 5.9:1) */
-  --route-amber: #9A5B00; /* solo projects */
+  --bg-media: #E9EBE6;
+  --bg-surface-soft: #ECEEE9;
+  --bg-surface-active: #E2E5DF;
+  --bg-surface-raised: #ECEEE9;
+  --bg-surface-elevated: #DADDD6;
+  --border-line: #DADDD6;
+  --border-line-soft: #E2E5DF;
+  --border-card: #D2D6CE;
+  --border-control: #C8CCC3;
+  --border-chip: #C8CCC3;
+  --border-control-strong: #B6BBB1;
+  --border-strong: #B6BBB1;
+  --border-stronger: #939990;
+  --text-ink: #16181D;
+  --text-ink-soft: #2B2E35;
+  --text-muted: #555A63;
+  --text-muted-soft: #656A73;
+  --accent: #C2410C; /* signal orange, 4.7:1 on the page */
+  --route-amber: #8A5300; /* solo projects */
   --text-on-accent: #FFFFFF;
-  --text-action: #141414;
+  --text-action: #16181D;
 }
 
 /* Dark: the original palette (#0A0A0A, #F5F5F5, #929292, #647BFF) */
@@ -80,7 +81,7 @@
   --text-ink-soft: #D6D6D6;
   --text-muted: #929292;
   --text-muted-soft: #8A8A8A;
-  --accent: #647BFF;
+  --accent: #FF7A3D; /* orange on the original dark palette */
   --route-amber: #F2A541;
   --text-on-accent: #0A0A0A;
   --text-action: #0A0A0A;
@@ -110,7 +111,7 @@
     overflow-x: clip;
   }
 
-  .font-display {
+  .font-serif {
     font-synthesis-weight: none; /* Instrument Serif ships one weight; never fake bold */
   }
 
@@ -119,8 +120,8 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: -0.015em;
+    font-weight: 600;
+    letter-spacing: -0.025em;
     line-height: 1.1;
     /* No single-word orphans on headings */
     text-wrap: balance;
@@ -281,9 +282,7 @@
   opacity: 0.55;
 }
 .pcard-info { display: flex; flex-direction: column; }
-.pcard-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.pnum { font-family: var(--font-mono); font-size: 1rem; color: var(--ac); }
-.pnum small { color: rgba(255, 255, 255, 0.5); font-size: 0.8rem; }
+.pcard-top { display: flex; align-items: center; gap: 12px; }
 .pkicker {
   font-size: 0.78rem;
   font-weight: 500;
@@ -299,12 +298,11 @@
   line-height: 0.95;
   color: #fff;
 }
-.prole { margin-top: 10px; font-style: italic; font-family: var(--font-display); font-size: 1.2rem; color: color-mix(in srgb, var(--ac) 70%, #fff); }
+.prole { margin-top: 10px; font-family: var(--font-display); font-size: 1.2rem; color: color-mix(in srgb, var(--ac) 70%, #fff); }
 .pdesc { margin-top: 16px; max-width: 46ch; color: rgba(255, 255, 255, 0.78); line-height: 1.65; }
 .ptags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 24px 0 30px; padding: 0; }
 .ptags li {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   padding: 6px 10px;
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.07);
@@ -374,8 +372,7 @@
   inset: 0;
   display: grid;
   place-items: center;
-  font-family: var(--font-display);
-  font-style: italic;
+  font-family: var(--font-serif);
   font-size: 9rem;
   color: color-mix(in srgb, var(--ac) 45%, transparent);
 }
@@ -417,3 +414,23 @@
 /* Grid children default to min-width:auto, which let wide content push past the card on phones */
 .pcard-inner > * { min-width: 0; }
 .pcard-top { flex-wrap: wrap; }
+
+/* Flashcard in the hero: flips on click or Space */
+.flip { perspective: 1200px; }
+.flip-inner { position: relative; transform-style: preserve-3d; }
+.flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip-back { position: absolute; inset: 0; transform: rotateY(180deg); }
+.flip[data-flipped="true"] .flip-inner { transform: rotateY(180deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .flip-inner { transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+}
+
+@media (min-width: 1024px) {
+  .pcard-flip .pcard-inner { grid-template-columns: 1.25fr 0.9fr; }
+  .pcard-flip .pcard-media { order: -1; }
+  .pcard-flip .browser { transform-origin: 50% 50%; }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .pcard-flip .browser { transform: rotateY(9deg) rotateX(4deg); }
+  .pcard-flip:hover .browser { transform: rotateY(0) rotateX(0) scale(1.02); }
+}

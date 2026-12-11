@@ -3,6 +3,7 @@ import { siteData } from '../data/portfolio';
 import { HeroReveal, Magnetic } from './MotionPrimitives';
 import KineticName from './KineticName';
 import CebuTime from './CebuTime';
+import FlashcardDemo from './FlashcardDemo';
 
 export default function Hero() {
   const { hero } = siteData;
@@ -13,8 +14,9 @@ export default function Hero() {
       aria-labelledby="hero-heading"
       className="relative border-b border-line pt-20 pb-24 sm:pt-28 sm:pb-32 lg:pt-36 lg:pb-36"
     >
-      <div className="mx-auto max-w-6xl px-6 sm:px-8">
-        <p className="inline-flex items-center gap-2 rounded-full border border-control bg-surface px-3 py-1 font-mono text-xs text-ink-soft">
+      <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 sm:px-8 lg:grid-cols-[1.2fr_1fr] lg:gap-10">
+        <div>
+        <p className="inline-flex items-center gap-2 rounded-full border border-control bg-surface px-3 py-1 text-sm text-ink-soft">
           <span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent" />
           {hero.status}
         </p>
@@ -22,7 +24,7 @@ export default function Hero() {
         <KineticName
           id="hero-heading"
           text={hero.heading}
-          className="mt-8 font-display text-[clamp(3.5rem,13vw,9rem)] leading-[0.92] tracking-[-0.03em]"
+          className="mt-8 font-serif text-[clamp(3.5rem,9vw,7.5rem)] leading-[0.92] tracking-[-0.03em]"
         />
 
         <HeroReveal delay={0.05}>
@@ -63,6 +65,12 @@ export default function Hero() {
               </a>
             )}
           </div>
+        </HeroReveal>
+
+        </div>
+
+        <HeroReveal delay={0.2} className="lg:justify-self-end">
+          <FlashcardDemo />
         </HeroReveal>
 
         {hero.highlights?.length > 0 && (

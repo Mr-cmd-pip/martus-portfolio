@@ -11,7 +11,6 @@ export default function Skills() {
     >
       <div className="mx-auto max-w-6xl px-6 sm:px-8">
         <div className="max-w-xl">
-          <p className="mb-4 font-mono text-xs uppercase tracking-widest text-muted">Skills</p>
               <h2 id="skills-heading" className="font-display text-4xl text-ink sm:text-5xl">
             Skills &amp; Practices
           </h2>

@@ -26,13 +26,13 @@ export default function Certifications() {
           </div>
 
           <div className="lg:col-span-8">
-            <h3 className="mb-4 font-mono text-xs uppercase tracking-widest text-muted">Leadership</h3>
+            <h3 className="mb-3 text-sm font-semibold text-ink">Leadership</h3>
             <ul role="list" className="mb-12 divide-y divide-line border-y border-line">
               {siteData.leadership.map((item) => (
                 <li key={item.project} className="py-5">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                    <p className="font-display text-2xl text-ink">{item.role}</p>
-                    {item.dates && <p className="font-mono text-xs text-muted">{item.dates}</p>}
+                    <p className="font-display text-xl text-ink">{item.role}</p>
+                    {item.dates && <p className="text-sm text-muted">{item.dates}</p>}
                   </div>
                   <p className="mt-0.5 text-sm text-muted">
                     {item.project}. {item.detail}
@@ -40,7 +40,7 @@ export default function Certifications() {
                 </li>
               ))}
             </ul>
-            <h3 className="mb-4 font-mono text-xs uppercase tracking-widest text-muted">Certifications</h3>
+            <h3 className="mb-3 text-sm font-semibold text-ink">Certifications</h3>
             <div>
               <ul
                 role="list"
@@ -52,7 +52,7 @@ export default function Certifications() {
                     className="flex flex-col gap-3 py-5 sm:flex-row sm:items-center sm:justify-between"
                   >
                     <div>
-                      <h3 className="font-display text-xl text-ink">
+                      <h3 className="font-display text-lg text-ink">
                         {cert.title}
                       </h3>
                       <p className="mt-0.5 text-sm text-muted">

@@ -82,7 +82,7 @@ export default function Contact() {
 
           <div className="lg:col-span-5 lg:pt-8">
             <div>
-              <h3 className="font-mono text-xs uppercase tracking-widest text-muted">
+              <h3 className="text-sm font-semibold text-ink">
                 Elsewhere
               </h3>
               <ul
