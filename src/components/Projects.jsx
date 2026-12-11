@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, X } from 'lucide-react';
 import { siteData } from '../data/portfolio';
 
 const isSolo = (project) => project.role === 'Solo Project';
@@ -8,7 +8,7 @@ const FILTERS = [
   { label: 'All', match: () => true },
   { label: 'Solo', match: isSolo },
   { label: 'Team', match: (project) => !isSolo(project) },
-  ...['UI/UX', 'Web', 'Bots'].map((tag) => ({
+  ...['UI/UX', 'Web'].map((tag) => ({
     label: tag,
     match: (project) => project.tags?.includes(tag),
   })),
@@ -16,146 +16,140 @@ const FILTERS = [
 
 const hostOf = (url) => new URL(url).host.replace(/^www\./, '');
 
-function ProjectCard({ project, index }) {
-  const live = project.liveLinks?.[0];
+function Shot({ project, className }) {
+  return project.screenshot ? (
+    <img
+      src={project.screenshot}
+      alt={project.screenshotAlt}
+      loading="lazy"
+      decoding="async"
+      style={{ objectPosition: project.screenshotPosition ?? 'top' }}
+    />
+  ) : (
+    <span aria-hidden="true" className={className}>{project.title[0]}</span>
+  );
+}
+
+function Cartridge({ project, onOpen }) {
+  return (
+    <li style={{ '--ac': project.accent ?? '#7C8CFF' }}>
+      <button type="button" className="cart" onClick={(event) => onOpen(project, event.currentTarget)}>
+        <span className="cart-grip" aria-hidden="true" />
+        <span className="cart-label">
+          <span className="cart-title">{project.title}</span>
+          <span className="cart-shot">
+            {project.screenshot ? <Shot project={project} /> : <Shot project={project} className="cart-glyph" />}
+          </span>
+        </span>
+        <span className="cart-meta">
+          <b>{project.role}</b>
+          {project.roleNote}
+          <span className="sr-only">. Open project details</span>
+        </span>
+      </button>
+    </li>
+  );
+}
+
+function ProjectDialog({ project, onClose, dialogRef }) {
   const links = [
     ...(project.liveLinks ?? []).map((link) => ({ ...link, kind: 'live' })),
     ...(project.repos ?? []).map((link) => ({ ...link, kind: 'repo' })),
   ];
-
-  const browser = (
-    <div className="browser">
-      <div className="browser-bar">
-        <span className="dots" aria-hidden="true"><i /><i /><i /></span>
-        <span className="url">{live ? hostOf(live.url) : 'screenshot coming soon'}</span>
-        {live && <span className="live-dot">LIVE</span>}
-      </div>
-      <div className="browser-view">
-        {project.screenshot ? (
-          <img
-            src={project.screenshot}
-            alt={project.screenshotAlt}
-            loading="lazy"
-            style={{ objectPosition: project.screenshotPosition ?? 'top' }}
-          />
-        ) : (
-          <span aria-hidden="true" className="browser-glyph">{project.title[0]}</span>
-        )}
-      </div>
-    </div>
-  );
+  const live = project.liveLinks?.[0];
 
   return (
-    <li className={`pcard ${index % 2 ? 'pcard-flip' : ''}`} style={{ '--i': index, '--ac': project.accent ?? '#7C8CFF' }}>
-      <article className="pcard-inner" aria-labelledby={`project-${project.id}`}>
-        <div className="pcard-glow" aria-hidden="true" />
-        <div className="pcard-info">
-          <div className="pcard-top">
-            <span className="pkicker">{project.role}</span>
+    <dialog
+      ref={dialogRef}
+      className="pdialog"
+      aria-labelledby="project-dialog-title"
+      style={{ '--ac': project.accent ?? '#7C8CFF' }}
+      onClose={onClose}
+      onClick={(event) => event.target === event.currentTarget && event.currentTarget.close()}
+    >
+      <div className="win-bar">
+        <span aria-hidden="true">{project.id}.exe</span>
+        <button type="button" className="pdialog-close" onClick={() => dialogRef.current?.close()}>
+          <X className="h-4 w-4" aria-hidden="true" />
+          <span className="sr-only">Close</span>
+        </button>
+      </div>
+
+      <div className="grid gap-6 p-5 sm:p-7 md:grid-cols-[1.1fr_1fr]">
+        <div className="min-w-0">
+          <div className="pdialog-shot">
+            {project.screenshot ? <Shot project={project} /> : <Shot project={project} className="cart-glyph" />}
           </div>
-          <h3 id={`project-${project.id}`}>{project.title}</h3>
-          {project.roleNote && <p className="prole">{project.roleNote}</p>}
-          <p className="pdesc">{project.description}</p>
+          <p className="mt-2 font-display text-sm text-muted">
+            {live ? hostOf(live.url) : 'Screenshot coming soon'}
+          </p>
+        </div>
+
+        <div className="min-w-0">
+          <h3 id="project-dialog-title" className="font-display text-3xl text-ink">{project.title}</h3>
+          <p className="mt-2 inline-block bg-ink px-2 font-display text-sm text-canvas">{project.role}</p>
+          {project.roleNote && <p className="mt-3 text-sm text-muted">{project.roleNote}</p>}
+          <p className="mt-4 text-ink-soft">{project.description}</p>
           {project.stack?.length > 0 && (
-            <ul role="list" aria-label={`${project.title} technologies`} className="ptags">
+            <ul role="list" aria-label={`${project.title} technologies`} className="mt-5 flex flex-wrap gap-2">
               {project.stack.map((tech) => (
-                <li key={tech}>{tech}</li>
+                <li key={tech} className="chip">{tech}</li>
               ))}
             </ul>
           )}
           {links.length > 0 && (
-            <div className="plinks">
+            <div className="mt-6 flex flex-wrap gap-3">
               {links.map((link, i) => (
                 <a
                   key={link.url}
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`plink ${i === 0 ? 'primary' : ''}`}
-                  aria-label={`${project.title}: ${link.label} (opens in a new tab)`}
+                  className={`btn btn-sm ${i === 0 ? 'btn-primary' : 'btn-secondary'}`}
                 >
                   {link.label}
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               ))}
             </div>
           )}
         </div>
-
-        {live ? (
-          // The preview is a second route to the first link, so keep it out of the tab order
-          <a
-            href={live.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            tabIndex={-1}
-            aria-hidden="true"
-            className="pcard-media"
-          >
-            {browser}
-          </a>
-        ) : (
-          <div className="pcard-media">{browser}</div>
-        )}
-      </article>
-    </li>
+      </div>
+    </dialog>
   );
 }
 
 export default function Projects() {
   const [filter, setFilter] = useState(FILTERS[0]);
-  const listRef = useRef(null);
+  const [selected, setSelected] = useState(null);
+  const shelfRef = useRef(null);
+  const dialogRef = useRef(null);
+  const openerRef = useRef(null);
   const visible = siteData.projects.filter(filter.match);
 
-  // Each card shrinks and dims as the next one slides over it. --p goes 0 to 1.
   useEffect(() => {
-    const list = listRef.current;
-    const wide = window.matchMedia('(min-width: 1024px)');
-    const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const cards = [...list.children];
-    let frame = 0;
+    if (selected) dialogRef.current?.showModal();
+  }, [selected]);
 
-    const reset = () => cards.forEach((card) => card.style.removeProperty('--p'));
+  const open = (project, opener) => {
+    openerRef.current = opener;
+    setSelected(project);
+  };
 
-    const paint = () => {
-      frame = 0;
-      if (!wide.matches || calm.matches) return reset();
-      cards.forEach((card, i) => {
-        const next = cards[i + 1];
-        if (!next) return card.style.setProperty('--p', '0');
-        const stuck = parseFloat(getComputedStyle(card).top);
-        const height = card.offsetHeight;
-        const p = (stuck + height - next.getBoundingClientRect().top) / height;
-        card.style.setProperty('--p', Math.min(1, Math.max(0, p)).toFixed(3));
-      });
-    };
+  const close = () => {
+    setSelected(null);
+    openerRef.current?.focus();
+  };
 
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(paint);
-    };
-
-    paint();
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule);
-    wide.addEventListener('change', schedule);
-    calm.addEventListener('change', schedule);
-    return () => {
-      window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
-      wide.removeEventListener('change', schedule);
-      calm.removeEventListener('change', schedule);
-      if (frame) cancelAnimationFrame(frame);
-      reset();
-    };
-  }, [filter]);
+  const nudge = (direction) => {
+    const shelf = shelfRef.current;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    shelf.scrollBy({ left: direction * (shelf.firstElementChild.offsetWidth + 28), behavior: reduced ? 'auto' : 'smooth' });
+  };
 
   return (
-    <section
-      id="projects"
-      tabIndex={-1}
-      aria-labelledby="projects-heading"
-      className="border-b border-line py-24 sm:py-32"
-    >
+    <section id="projects" tabIndex={-1} aria-labelledby="projects-heading" className="border-b border-line py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-6 sm:px-8">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <h2 id="projects-heading" className="font-display text-4xl text-ink sm:text-5xl">
@@ -169,10 +163,8 @@ export default function Projects() {
                 type="button"
                 aria-pressed={filter === item}
                 onClick={() => setFilter(item)}
-                className={`btn btn-sm shrink-0 border ${
-                  filter === item
-                    ? 'border-ink bg-ink text-canvas'
-                    : 'border-control bg-surface text-ink-soft hover:border-stronger'
+                className={`btn btn-sm shrink-0 ${
+                  filter === item ? 'border-ink bg-ink text-canvas' : 'border-ink bg-surface text-ink hover:bg-surface-active'
                 }`}
               >
                 {item.label}
@@ -185,12 +177,28 @@ export default function Projects() {
           Showing {visible.length} of {siteData.projects.length} projects
         </p>
 
-        <ul ref={listRef} role="list" className="mt-12 flex flex-col gap-8">
-          {visible.map((project, i) => (
-            <ProjectCard key={project.id} project={project} index={i} />
+        <ul ref={shelfRef} role="list" tabIndex={0} aria-label="Project cartridges, scroll sideways" className="shelf mt-10">
+          {visible.map((project) => (
+            <Cartridge key={project.id} project={project} onOpen={open} />
           ))}
         </ul>
+
+        <div className="mt-2 flex items-center justify-between gap-4">
+          <p className="font-display text-sm text-muted">Pick a cartridge to open it.</p>
+          <div className="flex gap-2">
+            <button type="button" onClick={() => nudge(-1)} className="btn-icon">
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              <span className="sr-only">Scroll projects left</span>
+            </button>
+            <button type="button" onClick={() => nudge(1)} className="btn-icon">
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <span className="sr-only">Scroll projects right</span>
+            </button>
+          </div>
+        </div>
       </div>
+
+      {selected && <ProjectDialog project={selected} onClose={close} dialogRef={dialogRef} />}
     </section>
   );
 }

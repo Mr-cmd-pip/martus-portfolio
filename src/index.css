@@ -327,175 +327,75 @@ html[data-boot] body::before {
 .win > section { padding-block: 3rem; border: 0; }
 
 /*
- * Project cards: each one pins under the navbar and the next slides over it.
- * --p (0 to 1, set from scroll in Projects.jsx) shrinks and dims the covered card.
- * Cards are always dark so the accent glow reads in both themes.
+ * Cartridge shelf: projects slide sideways on a scroll-snap row. --ac is each project's accent.
  */
-.pcard {
-  --p: 0;
-  --card-bg: color-mix(in srgb, var(--ac) 16%, #0c0c0e);
-  position: relative;
-  color: #fff;
-}
-.pcard-inner {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  display: grid;
-  gap: 28px;
-  align-items: center;
-  padding: 20px;
-  border-radius: 24px;
-  background: var(--card-bg);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 -20px 60px -30px rgba(0, 0, 0, 0.6), inset 0 1px rgba(255, 255, 255, 0.08);
-}
-.pcard-media { order: -1; display: block; }
-.pcard-glow {
-  position: absolute;
-  z-index: -1;
-  width: 700px;
-  height: 700px;
-  right: -200px;
-  top: -260px;
-  border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--ac) 45%, transparent), transparent 62%);
-  opacity: 0.55;
-}
-.pcard-info { display: flex; flex-direction: column; }
-.pcard-top { display: flex; align-items: center; gap: 12px; }
-.pkicker {
-  font-size: 0.78rem;
-  font-weight: 500;
-  padding: 6px 12px;
-  border-radius: 999px;
-  color: var(--ac);
-  border: 1px solid color-mix(in srgb, var(--ac) 40%, transparent);
-  background: color-mix(in srgb, var(--ac) 10%, transparent);
-}
-.pcard h3 {
-  margin-top: 18px;
-  font-size: clamp(2.4rem, 4.4vw, 4rem);
-  line-height: 0.95;
-  color: #fff;
-}
-.prole { margin-top: 10px; font-family: var(--font-display); font-size: 1.2rem; color: color-mix(in srgb, var(--ac) 70%, #fff); }
-.pdesc { margin-top: 16px; max-width: 46ch; color: rgba(255, 255, 255, 0.78); line-height: 1.65; }
-.ptags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 24px 0 30px; padding: 0; }
-.ptags li {
-  font-size: 0.75rem;
-  padding: 6px 10px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.85);
-}
-.plinks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
-.plink {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 0 18px;
-  border-radius: 999px;
-  font-size: 0.88rem;
-  font-weight: 500;
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  background: rgba(255, 255, 255, 0.04);
-  transition: transform 0.25s, background-color 0.25s, color 0.25s, border-color 0.25s;
-}
-.plink:hover { transform: translateY(-2px); border-color: #fff; }
-.plink.primary { background: var(--ac); border-color: var(--ac); color: #0c0c0e; font-weight: 600; }
-.plink.primary:hover { background: #fff; border-color: #fff; }
-.plink:focus-visible { outline-color: #fff; }
-
-.browser {
-  border-radius: 14px;
-  overflow: hidden;
-  background: #1a1a1d;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 50px 100px -30px rgba(0, 0, 0, 0.7), 0 0 0 8px rgba(255, 255, 255, 0.03);
-}
-.browser-bar {
+.shelf {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 14px;
-  background: #232327;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  gap: 1.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 0.5rem 0.5rem 1.75rem;
+  scrollbar-color: var(--text-ink) var(--bg-surface-soft);
 }
-.dots { display: inline-flex; gap: 6px; }
-.dots i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, 0.22); }
-.dots i:nth-child(1) { background: #ff5f57; }
-.dots i:nth-child(2) { background: #febc2e; }
-.dots i:nth-child(3) { background: #28c840; }
-.url {
-  flex: 1;
-  min-width: 0;
-  overflow-x: clip;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  text-align: center;
-  padding: 4px 10px;
-  border-radius: 6px;
-  background: rgba(0, 0, 0, 0.3);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: rgba(255, 255, 255, 0.7);
-}
-.live-dot { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.1em; color: #4ade80; }
-.live-dot::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; box-shadow: 0 0 10px currentColor; }
-.browser-view { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #111; }
-.browser-view img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.browser-glyph {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  font-family: var(--font-serif);
-  font-size: 9rem;
-  color: color-mix(in srgb, var(--ac) 45%, transparent);
-}
+.shelf > li { position: relative; flex: 0 0 min(17rem, 76vw); scroll-snap-align: start; }
 
-@media (min-width: 1024px) {
-  .pcard {
-    position: sticky;
-    top: calc(96px + var(--i) * 18px);
-    transform-origin: 50% 0;
-    transform: scale(calc(1 - var(--p) * 0.06));
-    filter: brightness(calc(1 - var(--p) * 0.45));
-    will-change: transform;
-  }
-  .pcard-inner {
-    grid-template-columns: 0.9fr 1.25fr;
-    gap: 40px;
-    min-height: min(560px, calc(100vh - 160px));
-    padding: clamp(28px, 4vw, 56px);
-    border-radius: 36px;
-  }
-  .pcard-media { order: 0; perspective: 1400px; }
+.cart {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  color: var(--text-ink);
+  background: var(--bg-surface-soft);
+  border: 2px solid var(--text-ink);
+  box-shadow: 5px 5px 0 var(--ac);
+  cursor: pointer;
 }
-
-@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  .pcard-glow { transition: opacity 0.6s, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
-  .pcard:hover .pcard-glow { opacity: 0.85; transform: translate(-40px, 40px); }
-  .browser {
-    transform: rotateY(-9deg) rotateX(4deg);
-    transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.7s;
-  }
-  .pcard:hover .browser {
-    transform: rotateY(0) rotateX(0) scale(1.02);
-    box-shadow: 0 60px 120px -30px color-mix(in srgb, var(--ac) 45%, transparent), 0 0 0 8px rgba(255, 255, 255, 0.04);
-  }
-  .browser-view img { transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
-  .pcard:hover .browser-view img { transform: scale(1.04); }
+/* Grip ridges across the top of the cartridge */
+.cart-grip {
+  height: 14px;
+  border-bottom: 2px solid var(--text-ink);
+  background: repeating-linear-gradient(90deg, var(--text-ink) 0 3px, transparent 3px 8px);
+  opacity: 0.85;
 }
+.cart-label { margin: 0.9rem 0.9rem 0; border: 2px solid var(--text-ink); background: var(--bg-surface); }
+.cart-title { display: block; padding: 0.35rem 0.6rem; background: var(--ac); color: #0c0c0e; font-family: var(--font-pixel); font-size: 1.15rem; line-height: 1.2; }
+.cart-shot { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--bg-media); }
+.cart-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cart-glyph {
+  display: grid; place-items: center; width: 100%; height: 100%;
+  font-family: var(--font-pixel); font-size: 3.5rem; color: var(--ac);
+  background-image: radial-gradient(var(--border-card) 1px, transparent 1px); background-size: 8px 8px;
+}
+.cart-meta { display: block; padding: 0.8rem 0.9rem 1rem; font-size: 0.875rem; line-height: 1.45; color: var(--text-muted); }
+.cart-meta b { display: block; margin-bottom: 0.2rem; font-weight: 400; font-family: var(--font-pixel); font-size: 1rem; color: var(--text-ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .cart { transition: transform 120ms steps(3), box-shadow 120ms steps(3); }
+  .cart:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 var(--ac); }
+}
+.cart:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ac); }
 
-/* Grid children default to min-width:auto, which let wide content push past the card on phones */
-.pcard-inner > * { min-width: 0; }
-.pcard-top { flex-wrap: wrap; }
+/* Project window (native dialog) */
+.pdialog {
+  margin: auto;
+  padding: 0;
+  width: min(54rem, calc(100vw - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+  overflow: auto;
+  color: var(--text-ink);
+  background: var(--bg-surface);
+  border: 2px solid var(--text-ink);
+  box-shadow: 8px 8px 0 var(--ac, var(--border-stronger));
+}
+.pdialog::backdrop { background: rgb(0 0 0 / 0.65); }
+.pdialog .win-bar { position: sticky; top: 0; z-index: 1; padding-block: 0.15rem; }
+.pdialog-close {
+  display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.5rem;
+  background: transparent; border: 2px solid var(--bg-canvas); color: var(--bg-canvas); cursor: pointer;
+}
+.pdialog-close:hover { background: var(--bg-canvas); color: var(--text-ink); }
+.pdialog-shot { border: 2px solid var(--text-ink); background: var(--bg-media); aspect-ratio: 16 / 10; overflow: hidden; }
+.pdialog-shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 /* Flashcard in the hero: flips on click or Space */
 .flip { perspective: 1200px; }
