@@ -29,7 +29,6 @@ export default function FlashcardDemo() {
       <button
         type="button"
         onClick={() => setFlipped((f) => !f)}
-        aria-label={flipped ? 'Show question' : 'Show answer'}
         aria-keyshortcuts="Space"
         className="flip block w-full rounded-2xl text-left"
         data-flipped={flipped}
