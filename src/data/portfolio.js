@@ -220,53 +220,6 @@ export const siteData = {
         },
       ],
     },
-    {
-      id: 'digihealth',
-      accent: '#34D399', // card glow and highlights
-      tags: ['Web', 'Mobile'], // filter chips on the Projects section
-      title: 'DigiHealth',
-      role: 'Developer',
-      roleNote: 'Patient Android app & staff web dashboard',
-      description:
-        'Clinic appointment system where patients book through an Android app and staff manage records on a web dashboard.',
-      stack: ['Spring Boot', 'React', 'Kotlin', 'MySQL'],
-      repos: [
-        {
-          label: 'GitHub',
-          url: 'https://github.com/Mr-cmd-pip/DigiHealth-IT342-GO2-Group3',
-        },
-      ],
-      // TODO: Add screenshot in public/images/projects/digihealth.png and set path below
-      screenshot: null,
-      screenshotAlt: 'DigiHealth clinic appointment system screenshot',
-      // TODO: Add live demo URL if deployed
-      liveLinks: [],
-    },
-    {
-      id: 'discord-bots',
-      accent: '#8B9BFF', // card glow and highlights
-      tags: ['Bots'], // filter chips on the Projects section
-      title: 'Discord Bots',
-      role: 'Solo Project',
-      roleNote: 'Modular utility bot & AFK voice bot',
-      description:
-        'A modular bot (music, moderation, welcome, general commands) and an AFK voice bot with independent connections per server.',
-      stack: ['Python', 'discord.py', 'Docker', 'Railway', 'Node.js', 'discord.js'],
-      repos: [
-        {
-          label: 'discord-bot',
-          url: 'https://github.com/Mr-cmd-pip/discord-bot',
-        },
-        {
-          label: 'afk-bot',
-          url: 'https://github.com/Mr-cmd-pip/afk-bot',
-        },
-      ],
-      // TODO: Add screenshot in public/images/projects/discord-bots.png and set path below
-      screenshot: null,
-      screenshotAlt: 'Discord Bots showcase screenshot',
-      liveLinks: [],
-    },
   ],
 
   skills: [
