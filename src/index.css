@@ -375,6 +375,15 @@ html[data-boot] body::before {
 }
 .cart:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ac); }
 
+/* Skills inventory slots, certification file rows, contact terminal */
+.slot { border: 2px solid var(--text-ink); background: var(--bg-surface); box-shadow: 4px 4px 0 var(--border-stronger); }
+.slot-title { padding: 0.25rem 0.75rem; background: var(--bg-surface-active); border-bottom: 2px solid var(--text-ink); font-family: var(--font-pixel); color: var(--text-ink); }
+.file-row { display: flex; gap: 0.75rem; padding: 0.85rem 0.9rem; border-bottom: 1px dashed var(--border-card); }
+.file-row:last-child { border-bottom: 0; }
+.file-row:hover { background: var(--bg-surface-soft); }
+.term { padding: 1.25rem; border: 2px solid var(--text-ink); background: var(--bg-canvas); }
+@media (min-width: 640px) { .term { padding: 2rem; } }
+
 /* Project window (native dialog) */
 .pdialog {
   margin: auto;

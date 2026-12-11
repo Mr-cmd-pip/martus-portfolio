@@ -1,81 +1,75 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, FileBadge, FileText, Folder } from 'lucide-react';
 import { siteData } from '../data/portfolio';
 
+function FolderHead({ name, count }) {
+  return (
+    <div className="flex items-center gap-2 border-b-2 border-ink bg-surface-soft px-3 py-2 font-display text-ink">
+      <Folder className="h-4 w-4 text-accent" aria-hidden="true" />
+      <h3>{name}</h3>
+      <span className="ml-auto text-sm text-muted">{count} items</span>
+    </div>
+  );
+}
+
+/** Leadership and certifications as two folders in a file explorer. */
 export default function Certifications() {
   return (
-    <section
-      id="certifications"
-      tabIndex={-1}
-      aria-labelledby="certifications-heading"
-      className="border-b border-line py-16 sm:py-20"
-    >
+    <section id="certifications" tabIndex={-1} aria-labelledby="certifications-heading">
       <div className="mx-auto max-w-6xl px-6 sm:px-8">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-4">
-            <div>
-              <h2
-                id="certifications-heading"
-                className="font-display text-4xl leading-tight text-ink sm:text-5xl"
-              >
-                Leadership &amp; certifications
-              </h2>
-              <p className="mt-4 text-sm leading-relaxed text-muted">
-                Team roles from my projects, plus foundational certifications in C, cloud, AI, and cybersecurity.
-              </p>
-            </div>
-          </div>
+        <h2 id="certifications-heading" className="font-display text-3xl text-ink sm:text-4xl">
+          Leadership &amp; certifications
+        </h2>
+        <p className="mt-3 max-w-[60ch] text-muted">
+          Team roles from my projects, plus foundational certifications in C, cloud, AI, and cybersecurity.
+        </p>
 
-          <div className="lg:col-span-8">
-            <h3 className="mb-3 text-sm font-semibold text-ink">Leadership</h3>
-            <ul role="list" className="mb-12 divide-y divide-line border-y border-line">
+        <div className="mt-8 grid gap-8 lg:grid-cols-2">
+          <div className="min-w-0 border-2 border-ink">
+            <FolderHead name="leadership" count={siteData.leadership.length} />
+            <ul role="list">
               {siteData.leadership.map((item) => (
-                <li key={item.project} className="py-5">
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                    <p className="font-display text-xl text-ink">{item.role}</p>
+                <li key={item.project} className="file-row">
+                  <FileText className="mt-1 h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
+                  <div className="min-w-0">
+                    <p className="font-display text-lg text-ink">{item.role}</p>
+                    <p className="text-sm text-muted">
+                      {item.project}. {item.detail}
+                    </p>
                     {item.dates && <p className="text-sm text-muted">{item.dates}</p>}
                   </div>
-                  <p className="mt-0.5 text-sm text-muted">
-                    {item.project}. {item.detail}
-                  </p>
                 </li>
               ))}
             </ul>
-            <h3 className="mb-3 text-sm font-semibold text-ink">Certifications</h3>
-            <div>
-              <ul
-                role="list"
-                className="divide-y divide-line border-y border-line"
-              >
-                {siteData.certifications.map((cert) => (
-                  <li
-                    key={cert.title}
-                    className="flex flex-col gap-3 py-5 sm:flex-row sm:items-center sm:justify-between"
-                  >
-                    <div>
-                      <h3 className="font-display text-lg text-ink">
-                        {cert.title}
-                      </h3>
-                      <p className="mt-0.5 text-sm text-muted">
-                        {cert.issuer}
-                        {cert.issuedDate ? `, ${cert.issuedDate}` : ''}
-                      </p>
-                    </div>
+          </div>
 
-                    {cert.credentialUrl && (
-                      <a
-                        href={cert.credentialUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-10 items-center gap-1.5 self-start text-sm font-medium text-muted transition-colors hover:text-accent sm:self-center"
-                      >
-                        <span>Verify</span>
-                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                      </a>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div className="min-w-0 border-2 border-ink">
+            <FolderHead name="certifications" count={siteData.certifications.length} />
+            <ul role="list">
+              {siteData.certifications.map((cert) => (
+                <li key={cert.title} className="file-row">
+                  <FileBadge className="mt-1 h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
+                  <div className="min-w-0 flex-1">
+                    <p className="font-display text-lg text-ink">{cert.title}</p>
+                    <p className="text-sm text-muted">
+                      {cert.issuer}
+                      {cert.issuedDate ? `, ${cert.issuedDate}` : ''}
+                    </p>
+                  </div>
+                  {cert.credentialUrl && (
+                    <a
+                      href={cert.credentialUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-10 shrink-0 items-center gap-1 font-display text-sm text-ink underline decoration-2 underline-offset-4 hover:text-accent"
+                    >
+                      <span>Verify</span>
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      <span className="sr-only"> {cert.title} (opens in a new tab)</span>
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>

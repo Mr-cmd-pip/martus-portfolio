@@ -1,64 +1,46 @@
 import { siteData } from '../data/portfolio';
 
+/** About as a system-info window: portrait on the left, key/value facts on the right. */
 export default function About() {
   const { about } = siteData;
 
   return (
-    <section
-      id="about"
-      tabIndex={-1}
-      aria-labelledby="about-heading"
-      className="border-b border-line py-24 sm:py-32"
-    >
+    <section id="about" tabIndex={-1} aria-labelledby="about-heading">
       <div className="mx-auto max-w-6xl px-6 sm:px-8">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
-            {about.photo && (
-              <img
-                src={about.photo.src}
-                alt={about.photo.alt}
-                width="720"
-                height="788"
-                loading="lazy"
-                decoding="async"
-                className="mb-8 w-48 rounded-2xl bg-media sm:w-60"
-              />
-            )}
-            <div>
-              <h2
-                id="about-heading"
-                className="font-display text-4xl leading-tight text-ink sm:text-5xl"
-              >
-                {about.heading}
-              </h2>
-            </div>
-          </div>
+        <div className="grid gap-10 lg:grid-cols-[auto_1fr] lg:gap-14">
+          {about.photo && (
+            <img
+              src={about.photo.src}
+              alt={about.photo.alt}
+              width="720"
+              height="788"
+              loading="lazy"
+              decoding="async"
+              className="h-auto w-48 self-start border-2 border-ink bg-media shadow-[5px_5px_0_var(--border-stronger)] sm:w-60"
+            />
+          )}
 
-          <div className="lg:col-span-7">
-            <div>
-              <div className="space-y-5 text-base leading-relaxed text-muted sm:text-[1.0625rem]">
-                {about.paragraphs.map((paragraph, index) => (
-                  <p key={index}>{paragraph}</p>
-                ))}
-              </div>
-            </div>
+          <div className="min-w-0">
+            <p aria-hidden="true" className="font-display text-lg text-accent">
+              matthew@martus-os
+            </p>
+            <h2 id="about-heading" className="mt-1 font-display text-3xl leading-tight text-ink sm:text-4xl">
+              {about.heading}
+            </h2>
 
-            <div>
-              <dl className="mt-10 divide-y divide-line border-y border-line">
-                {about.focusItems.map((item) => (
-                  <div
-                    key={item.label}
-                    className="grid gap-1.5 py-4 sm:grid-cols-3 sm:gap-6"
-                  >
-                    <dt className="text-sm font-medium text-muted">
-                      {item.label}
-                    </dt>
-                    <dd className="text-sm font-medium text-ink sm:col-span-2">
-                      {item.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+            <dl className="mt-6 grid gap-x-6 gap-y-2 sm:grid-cols-[max-content_1fr]">
+              {about.focusItems.map((item) => (
+                <div key={item.label} className="contents">
+                  <dt className="font-display text-accent">{item.label}</dt>
+                  <dd className="mb-2 text-ink sm:mb-0">{item.value}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="mt-8 max-w-[62ch] space-y-4 border-t-2 border-dashed border-line pt-6 text-muted">
+              {about.paragraphs.map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
             </div>
           </div>
         </div>
