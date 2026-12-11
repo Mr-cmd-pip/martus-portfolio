@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
-import { Moon, Sun } from 'lucide-react';
+import { Palette } from 'lucide-react';
+
+export const THEMES = ['light', 'dark', 'green', 'amber'];
 
 export function setTheme(next) {
   document.documentElement.dataset.theme = next;
@@ -10,32 +11,26 @@ export function setTheme(next) {
   }
 }
 
-/** Light/dark switch. Icons swap in CSS so prerendered HTML matches whatever theme-init.js set. */
+/** Cycles light, dark, green, amber. Labels swap in CSS so prerendered HTML matches whatever theme-init.js set. */
 export default function ThemeToggle() {
-  const [dark, setDark] = useState(false);
-
-  // Also follows changes made elsewhere (the command menu)
-  useEffect(() => {
-    const root = document.documentElement;
-    const sync = () => setDark(root.dataset.theme === 'dark');
-    sync();
-    const observer = new MutationObserver(sync);
-    observer.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-    return () => observer.disconnect();
-  }, []);
-
-  const toggle = () => setTheme(dark ? 'light' : 'dark');
+  const cycle = () => {
+    const current = THEMES.indexOf(document.documentElement.dataset.theme);
+    setTheme(THEMES[(current + 1) % THEMES.length]);
+  };
 
   return (
     <button
       type="button"
-      onClick={toggle}
-      aria-pressed={dark}
-      aria-label="Dark mode"
-      className="btn-icon"
+      onClick={cycle}
+      aria-label="Change theme"
+      className="inline-flex h-11 items-center gap-2 border-2 border-ink bg-surface px-3 font-display text-sm text-ink transition-colors hover:bg-ink hover:text-canvas"
     >
-      <Sun className="theme-icon-light h-4 w-4" aria-hidden="true" />
-      <Moon className="theme-icon-dark h-4 w-4" aria-hidden="true" />
+      <Palette className="h-4 w-4" aria-hidden="true" />
+      {THEMES.map((name) => (
+        <span key={name} className={`theme-label theme-label-${name}`}>
+          {name}
+        </span>
+      ))}
     </button>
   );
 }

@@ -10,7 +10,7 @@ export default function ScrollProgress() {
     <motion.div
       aria-hidden="true"
       style={{ scaleX: prefersReducedMotion ? scrollYProgress : smoothed }}
-      className="pointer-events-none absolute inset-x-0 -bottom-px h-0.5 origin-left bg-accent"
+      className="pointer-events-none absolute inset-x-0 -top-1 h-0.5 origin-left bg-accent"
     />
   );
 }

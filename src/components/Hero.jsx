@@ -14,7 +14,7 @@ export default function Hero() {
       aria-labelledby="hero-heading"
       className="relative border-b border-line pt-20 pb-24 sm:pt-28 sm:pb-32 lg:pt-36 lg:pb-36"
     >
-      <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 sm:px-8 lg:grid-cols-[1.2fr_1fr] lg:gap-10">
+      <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 sm:px-8 grid-cols-[minmax(0,1fr)] lg:grid-cols-[1.2fr_1fr] lg:gap-10">
         <div>
         <p className="inline-flex items-center gap-2 rounded-full border border-control bg-surface px-3 py-1 text-sm text-ink-soft">
           <span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent" />

@@ -3,6 +3,7 @@ import { Menu, Search, X } from 'lucide-react';
 import { siteData } from '../data/portfolio';
 import ScrollProgress from './ScrollProgress';
 import ThemeToggle from './ThemeToggle';
+import CebuTime from './CebuTime';
 
 // Loaded on first open so it stays out of the initial bundle
 const loadPalette = () => import('./CommandPalette');
@@ -131,22 +132,23 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-canvas/90 backdrop-blur-md">
+    <header className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-ink bg-canvas">
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
 
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 sm:px-8">
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6 sm:px-8">
         <a
           href="#top"
-          className="inline-flex min-h-11 items-center font-display text-base font-semibold tracking-tight text-ink transition-colors hover:text-accent"
+          className="inline-flex min-h-11 items-center border-2 border-ink bg-ink px-3 font-display text-base text-canvas transition-colors hover:border-accent hover:bg-accent hover:text-on-accent"
         >
-          {siteData.brand.name}
+          <span className="sm:hidden" aria-hidden="true">MRM</span>
+          <span className="sr-only sm:not-sr-only">{siteData.brand.name}</span>
         </a>
 
         {/* Desktop navigation */}
         <nav aria-label="Primary" className="hidden md:block">
-          <ul className="flex items-center gap-7">
+          <ul className="flex items-center gap-2">
             {siteData.navLinks.map((link) => {
               const isCurrent = activeId === link.id;
               return (
@@ -154,21 +156,13 @@ export default function Navbar() {
                   <a
                     href={link.href}
                     aria-current={isCurrent ? 'true' : undefined}
-                    className={`group relative inline-flex flex-col py-2 text-sm font-medium transition-colors duration-150 ${
+                    className={`inline-flex min-h-11 items-center border-2 px-3 font-display text-sm transition-colors ${
                       isCurrent
-                        ? 'is-current text-ink'
-                        : 'text-muted hover:text-ink'
+                        ? 'border-ink bg-surface-active text-ink'
+                        : 'border-transparent text-muted hover:border-ink hover:text-ink'
                     }`}
                   >
                     <span>{link.label}</span>
-                    <span
-                      aria-hidden="true"
-                      className={`nav-indicator absolute inset-x-0 -bottom-0.5 h-[2px] origin-left rounded-full bg-accent transition-[transform,opacity] duration-200 ${
-                        isCurrent
-                          ? 'scale-x-100 opacity-100'
-                          : 'scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-60'
-                      }`}
-                    />
                   </a>
                 </li>
               );
@@ -190,7 +184,8 @@ export default function Navbar() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
+        <CebuTime className="hidden lg:flex" />
         <ThemeToggle />
         {/* Mobile menu toggle (min 44x44 target) */}
         <button
@@ -200,7 +195,7 @@ export default function Navbar() {
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
           aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-control bg-surface text-ink transition-colors hover:border-accent/60 md:hidden"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center border-2 border-ink bg-surface text-ink transition-colors hover:border-accent/60 md:hidden"
         >
           {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
         </button>
@@ -213,7 +208,7 @@ export default function Navbar() {
           ref={mobileNavRef}
           id="mobile-navigation"
           aria-label="Mobile"
-          className="border-t border-line bg-canvas px-6 py-4 md:hidden"
+          className="absolute inset-x-0 bottom-full border-t-2 border-ink bg-canvas px-6 py-4 md:hidden"
         >
           <ul className="flex flex-col gap-1">
             {siteData.navLinks.map((link, index) => {
