@@ -16,8 +16,8 @@ export const siteData = {
   },
 
   navLinks: [
-    { id: 'about', label: 'About', href: '#about' },
     { id: 'projects', label: 'Projects', href: '#projects' },
+    { id: 'about', label: 'About', href: '#about' },
     { id: 'skills', label: 'Skills', href: '#skills' },
     { id: 'certifications', label: 'Certifications', href: '#certifications' },
     { id: 'contact', label: 'Contact', href: '#contact' },
@@ -46,10 +46,10 @@ export const siteData = {
     // TODO(copy): Heading is generic. Options built only from facts on this site:
     //   'IT student in Cebu building web apps and Discord bots'
     //   'Web apps, Discord bots, and the sprints behind them'
-    heading: 'Building software, coordinating teams, and staying curious.',
+    heading: 'I design it, build it, and run the sprint.',
     paragraphs: [
-      'I am a fourth-year BS Information Technology student at Cebu Institute of Technology – University in Cebu City, Philippines. Across academic and personal builds, I work on web applications and Discord bots.',
-      'My interests span web development, software development, project management, and game development. Outside coursework, I run Minecraft servers and enjoy tinkering with developer tooling.',
+      'I am a fourth-year BS Information Technology student at Cebu Institute of Technology – University in Cebu City. I design interfaces in Figma and build them in React and Django, from Memora\'s flashcard study flow to the Figma screens for Klase.',
+      'On team projects I take the coordination roles: Scrum Master on MentalEase, Project Manager on Japlearn 2.0, and Documentation Lead on Klase. Outside coursework, I run Minecraft servers and tinker with developer tooling.',
     ],
     focusItems: [
       {
@@ -247,6 +247,10 @@ export const siteData = {
   ],
 
   skills: [
+    {
+      category: 'UI/UX Design',
+      items: ['Wireframing', 'User Flows', 'Layout & Visual Hierarchy', 'Typography & Color Systems', 'Responsive Layouts'],
+    },
     {
       category: 'Languages',
       items: ['JavaScript', 'Python', 'Java', 'PHP', 'C', 'C++', 'HTML5', 'CSS3'],
