@@ -31,7 +31,7 @@ export default function Contact() {
             <div>
               <h2
                 id="contact-heading"
-                className="font-display text-3xl font-semibold leading-tight text-ink sm:text-5xl"
+                className="font-display text-4xl leading-tight text-ink sm:text-6xl"
               >
                 {contact.heading}
               </h2>
@@ -82,7 +82,7 @@ export default function Contact() {
 
           <div className="lg:col-span-5 lg:pt-8">
             <div>
-              <h3 className="text-xs font-medium text-muted">
+              <h3 className="font-mono text-xs uppercase tracking-widest text-muted">
                 Elsewhere
               </h3>
               <ul

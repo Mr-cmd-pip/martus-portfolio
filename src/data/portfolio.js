@@ -19,7 +19,7 @@ export const siteData = {
     { id: 'projects', label: 'Projects', href: '#projects' },
     { id: 'about', label: 'About', href: '#about' },
     { id: 'skills', label: 'Skills', href: '#skills' },
-    { id: 'certifications', label: 'Certifications', href: '#certifications' },
+    { id: 'certifications', label: 'Credentials', href: '#certifications' },
     { id: 'contact', label: 'Contact', href: '#contact' },
   ],
 
@@ -292,6 +292,18 @@ export const siteData = {
     },
   ],
 
+  // Roles come from the project entries above and the resume. Add dates only when true.
+  leadership: [
+    { role: 'Scrum Master', project: 'MentalEase', detail: 'Sprint planning, Agile, task coordination', dates: null },
+    { role: 'Project Manager', project: 'Japlearn 2.0', detail: 'SRS/SDD documentation, background study', dates: null },
+    {
+      role: 'Documentation Lead & UI/UX Designer',
+      project: 'Klase',
+      detail: 'Requirements, ERD, 11-task plan, Figma screens for five modules',
+      dates: 'Sep – Dec 2024',
+    },
+  ],
+
   certifications: [
     {
       title: 'C Language',
@@ -350,9 +362,9 @@ export const siteData = {
     // TODO(copy): Heading is a slogan. Options built only from facts on this site:
     //   'Looking for UI/UX, project management, or developer internships'
     //   'Open to internships and web collaborations'
-    heading: "Let's build something thoughtful.",
+    heading: 'Open to internships and freelance work.',
     description:
-      'Open to UI/UX Design, Project Management, or Software Developer internships, and happy to collaborate on web projects.',
+      'Looking for a UI/UX Design, Project Management, or Software Developer internship, and taking on freelance web projects. Email is the fastest way to reach me.',
     email: 'matthewrimar1102@gmail.com',
     socials: [
       {
