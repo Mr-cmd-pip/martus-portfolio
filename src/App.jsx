@@ -9,22 +9,30 @@ import CaseStudy from './pages/CaseStudy';
 import Home from './pages/Home';
 import NotFound from './pages/NotFound';
 import { applyMeta, pageMeta } from './seo';
+import { isHomePath, onDocumentClick, SECTIONS, sectionOf } from './scroll';
 
 /** Route changes: 300ms out, 400ms in (opacity + 8px rise). Instant under reduced motion. */
 function Pages() {
   const location = useLocation();
   const reduce = useReducedMotion();
-  const enter = () => {
-    // After the new page mounts: honor #hash, otherwise start at the top, and move focus to the content
-    const target = location.hash && document.getElementById(location.hash.slice(1));
+  const settle = () => {
+    // After the new page mounts: go to /section (or a legacy #hash, which is cleaned from the URL), otherwise the top
+    const legacy = location.hash.slice(1);
+    const id = sectionOf(location.pathname) || (legacy === 'top' ? '' : legacy);
+    const target = id && document.getElementById(id);
     if (target) target.scrollIntoView();
     else window.scrollTo(0, 0);
+    if (legacy) history.replaceState(history.state, '', target ? `/${id}` : '/');
+  };
+  const enter = () => {
+    settle();
     document.getElementById('main-content')?.focus({ preventScroll: true });
   };
+  useEffect(() => { if (sectionOf(location.pathname) || location.hash) settle(); }, []); // // first load: the router's initial render does not fire onAnimationStart
   return (
     <AnimatePresence mode="wait" initial={false}>
       <motion.div
-        key={location.pathname}
+        key={isHomePath(location.pathname) ? '/' : location.pathname}
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0, transition: { duration: reduce ? 0 : 0.4, ease: [0.16, 1, 0.3, 1] } }}
         exit={{ opacity: 0, transition: { duration: reduce ? 0 : 0.3 } }}
@@ -32,6 +40,7 @@ function Pages() {
       >
         <Routes location={location}>
           <Route path="/" element={<Home />} />
+          {SECTIONS.map((id) => <Route key={id} path={`/${id}`} element={<Home />} />)}
           <Route path="/work/:slug" element={<CaseStudy />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
@@ -42,9 +51,13 @@ function Pages() {
 
 export default function App() {
   const { pathname } = useLocation();
-  useEffect(() => applyMeta(pageMeta(pathname)), [pathname]);
+  useEffect(() => applyMeta(pageMeta(isHomePath(pathname) ? '/' : pathname)), [pathname]);
+  useEffect(() => {
+    document.addEventListener('click', onDocumentClick);
+    return () => document.removeEventListener('click', onDocumentClick);
+  }, []);
   return (
-    <div id="top">
+    <div>
       <a href="#main-content" className="skip-link">Skip to content</a>
       <SmoothScroll />
       <Shortcuts />

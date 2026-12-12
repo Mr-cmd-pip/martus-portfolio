@@ -17,11 +17,11 @@ export const hero = {
   highlights: [],
   primaryCta: {
     label: 'View projects',
-    href: '#projects',
+    href: '/projects',
   },
   secondaryCta: {
     label: 'Get in touch',
-    href: '#contact',
+    href: '/contact',
   },
   resumeUrl: '/Matthew-Martus-Resume.pdf',
 };

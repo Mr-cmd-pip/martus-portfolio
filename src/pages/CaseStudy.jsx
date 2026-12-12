@@ -23,7 +23,7 @@ export default function CaseStudy() {
   return (
     <article className="page flex flex-col gap-12 py-12 md:gap-16 md:py-16">
       <nav aria-label="Breadcrumb" className="t-label flex flex-wrap gap-3">
-        <Link to="/#projects" className="inline-flex min-h-11 items-center"><span className="link-u">← All projects</span></Link>
+        <Link to="/projects" className="inline-flex min-h-11 items-center"><span className="link-u">← All projects</span></Link>
         <span aria-hidden="true" className="inline-flex min-h-11 items-center text-muted">/ {p.title}</span>
       </nav>
       <div className="grid-12 items-start gap-y-12">

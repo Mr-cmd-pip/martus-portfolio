@@ -1,11 +1,11 @@
 import { Link, useLocation } from 'react-router-dom';
+import { isHomePath } from '../scroll';
 
-/** In-page anchor on the home page, router link to /#section from anywhere else. */
+/** On the home page a plain link (scrolled by the document click handler in scroll.js); elsewhere a router link to the same path. */
 export default function NavAnchor({ href, children, ...rest }) {
-  const isHome = useLocation().pathname === '/';
-  return isHome ? (
+  return isHomePath(useLocation().pathname) ? (
     <a href={href} {...rest}>{children}</a>
   ) : (
-    <Link to={`/${href}`} {...rest}>{children}</Link>
+    <Link to={href} {...rest}>{children}</Link>
   );
 }

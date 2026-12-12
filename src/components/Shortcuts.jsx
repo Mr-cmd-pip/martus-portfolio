@@ -19,8 +19,8 @@ export default function Shortcuts() {
   pathRef.current = pathname;
 
   const goSection = useCallback((id) => {
-    if (pathRef.current === '/') document.getElementById(id)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    else navigate(`/#${id}`);
+    if (isHomePath(pathRef.current)) scrollToSection(id);
+    else navigate(`/${id}`);
   }, [navigate]);
 
   useEffect(() => {
@@ -36,7 +36,7 @@ export default function Shortcuts() {
       if (k === '?') setHelp(true);
       else if (k === 't') setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
       else if (k === 'g') gAt = Date.now();
-      else if (Date.now() - gAt < 1000 && (k === 'h' || k === 'p')) { gAt = 0; k === 'h' ? (pathRef.current === '/' ? window.scrollTo({ top: 0 }) : navigate('/')) : goSection('projects'); }
+      else if (Date.now() - gAt < 1000 && (k === 'h' || k === 'p')) { gAt = 0; k === 'h' ? (isHomePath(pathRef.current) ? scrollToSection('') : navigate('/')) : goSection('projects'); }
     };
     const onOpen = () => setPalette(true);
     window.addEventListener('keydown', onKey);

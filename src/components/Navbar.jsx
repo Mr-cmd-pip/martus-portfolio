@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { siteData } from '../data/portfolio';
+import { isHomePath } from '../scroll';
 import NavAnchor from './NavAnchor';
 import ThemeToggle from './ThemeToggle';
 
@@ -11,7 +12,7 @@ export default function Navbar() {
   const buttonRef = useRef(null);
   const sheetRef = useRef(null);
   const links = siteData.navLinks;
-  const isHome = useLocation().pathname === '/';
+  const isHome = isHomePath(useLocation().pathname);
 
   useEffect(() => {
     if (!isHome) {
@@ -48,7 +49,7 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-bg">
       <div className="page flex h-16 items-center justify-between gap-6">
-        <NavAnchor href="#top" className="font-display text-base font-medium tracking-tight">
+        <NavAnchor href="/" className="font-display text-base font-medium tracking-tight">
           {siteData.brand.name.replace(' Rimar', '')}
         </NavAnchor>
         <nav aria-label="Primary" className="hidden md:block">
