@@ -3,7 +3,6 @@
 export const projects = [
   {
     id: 'memora',
-    featured: true, // shown in the spotlight above the gallery
     accent: '#7C8CFF', // card glow and highlights
     tags: ['Web', 'UI/UX'], // filter chips on the Projects section
     title: 'Memora',

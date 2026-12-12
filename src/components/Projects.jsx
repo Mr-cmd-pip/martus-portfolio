@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { siteData } from '../data/portfolio';
 import Chip from './Chip';
-import FeaturedProject from './FeaturedProject';
 import ProjectCard from './ProjectCard';
 import Section from './Section';
 
@@ -14,7 +13,6 @@ const FILTERS = [
 ].filter((f) => siteData.projects.some(f.match));
 
 const SORTS = {
-  featured: { label: 'Featured first', fn: (a, b) => Number(!!b.featured) - Number(!!a.featured) },
   az: { label: 'Title A–Z', fn: (a, b) => a.title.localeCompare(b.title) },
   role: { label: 'Solo first', fn: (a, b) => Number(isSolo(b)) - Number(isSolo(a)) },
 };
@@ -30,7 +28,7 @@ const TECH_SHOWN = 8;
 export default function Projects() {
   const { projects } = siteData;
   const [filter, setFilter] = useState('All');
-  const [sort, setSort] = useState('featured');
+  const [sort, setSort] = useState('az');
   const [tech, setTech] = useState([]);
   const [allTech, setAllTech] = useState(false);
   const trackRef = useRef(null);
@@ -45,7 +43,6 @@ export default function Projects() {
     window.addEventListener('filter-tech', onFilter);
     return () => window.removeEventListener('filter-tech', onFilter);
   }, []);
-  const featured = projects.find((p) => p.featured) ?? projects[0];
 
   const shown = useMemo(() => {
     const f = FILTERS.find((x) => x.label === filter) ?? FILTERS[0];
@@ -74,8 +71,6 @@ export default function Projects() {
   return (
     <Section id="projects" num="02 — Selected work" title="Projects" aside={`${projects.length} projects · scroll or use the arrows →`}>
       <div className="flex flex-col gap-12 md:gap-16">
-        <FeaturedProject project={featured} />
-
         <div className="flex flex-col gap-4 border-y border-line py-4">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-2">
