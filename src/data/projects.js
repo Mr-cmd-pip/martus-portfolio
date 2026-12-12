@@ -108,13 +108,13 @@ export const projects = [
         url: 'https://github.com/Mr-cmd-pip/information-management-2-project-management',
       },
     ],
-    // TODO: Add screenshot in public/images/projects/klase.png and set path below
-    screenshot: null,
+    screenshot: '/images/projects/klase.png',
     screenshotAlt: 'Klase learning management system screenshot',
     liveLinks: [
+      { label: 'Live Demo', url: 'https://klase-two.vercel.app/' },
       {
         label: 'Figma',
-        url: 'https://www.figma.com/design/Ckwwg8ZgcVIjSnhG7iSwuW/Klase?node-id=0-1&t=yebd5jwTU9uoyFcP-1',
+        url: 'https://www.figma.com/design/vSgB07hCwSr54QPheBsdOy/Klase---Learning-Management-System?node-id=0-1&t=q5doZxvIva8cOx5I-1',
       },
     ],
   },
