@@ -73,6 +73,7 @@ export const projects = [
     title: 'Japlearn 2.0',
     role: 'Project Manager',
     roleNote: 'SRS/SDD documentation, background study',
+    timeline: 'Feb 20, 2026 – Dec 11, 2026',
     description: 'Gamified Japanese language learning platform.',
     // TODO: Add technologies used in Japlearn 2.0 if you want chips shown here
     stack: ['SRS / SDD', 'Project Management'],
