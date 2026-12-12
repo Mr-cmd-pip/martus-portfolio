@@ -12,11 +12,6 @@ const FILTERS = [
   ...['UI/UX', 'Web', 'Bots'].map((tag) => ({ label: tag, match: (p) => p.tags?.includes(tag) })),
 ].filter((f) => siteData.projects.some(f.match));
 
-const SORTS = {
-  az: { label: 'Title A–Z', fn: (a, b) => a.title.localeCompare(b.title) },
-  role: { label: 'Solo first', fn: (a, b) => Number(isSolo(b)) - Number(isSolo(a)) },
-};
-
 // Tech chips: most-used first, then A–Z
 const TECH = (() => {
   const count = {};
@@ -28,7 +23,6 @@ const TECH_SHOWN = 8;
 export default function Projects() {
   const { projects } = siteData;
   const [filter, setFilter] = useState('All');
-  const [sort, setSort] = useState('az');
   const [tech, setTech] = useState([]);
   const [allTech, setAllTech] = useState(false);
   const trackRef = useRef(null);
@@ -48,9 +42,8 @@ export default function Projects() {
     const f = FILTERS.find((x) => x.label === filter) ?? FILTERS[0];
     return projects
       .filter(f.match)
-      .filter((p) => !tech.length || p.stack.some((s) => tech.includes(s)))
-      .sort(SORTS[sort].fn);
-  }, [projects, filter, sort, tech]);
+      .filter((p) => !tech.length || p.stack.some((s) => tech.includes(s)));
+  }, [projects, filter, tech]);
 
   const syncEdge = () => {
     const el = trackRef.current;
@@ -78,16 +71,6 @@ export default function Projects() {
                 <Chip key={f.label} pressed={filter === f.label} onClick={() => setFilter(f.label)}>{f.label}</Chip>
               ))}
             </div>
-            <label className="t-label-sm flex items-center gap-2">
-              Sort
-              <select
-                value={sort}
-                onChange={(e) => setSort(e.target.value)}
-                className="t-label-sm min-h-11 border border-control bg-bg px-3 text-ink"
-              >
-                {Object.entries(SORTS).map(([k, s]) => <option key={k} value={k}>{s.label}</option>)}
-              </select>
-            </label>
           </div>
           <div role="group" aria-label="Filter by technology (any selected)" className="flex flex-wrap items-center gap-2">
             <span className="t-label-sm text-muted">Tech</span>
