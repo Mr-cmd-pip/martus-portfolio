@@ -39,6 +39,7 @@
   --c-signal: #0B6BFF; /* focus ring, 4.6:1 */
   --c-ok: #16A34A; /* status dot, graphic only */
   --c-danger: #B91C1C;
+  --gh-0: #ebedf0; --gh-1: #9be9a8; --gh-2: #40c463; --gh-3: #30a14e; --gh-4: #216e39; /* GitHub's green scale */
 }
 
 :root[data-theme="dark"] {
@@ -54,6 +55,7 @@
   --c-signal: #5B9BFF; /* 7.2:1 */
   --c-ok: #4ADE80;
   --c-danger: #F87171;
+  --gh-0: #161b22; --gh-1: #0e4429; --gh-2: #006d32; --gh-3: #26a641; --gh-4: #39d353;
 }
 
 html { background: var(--c-bg); scroll-padding-top: 5rem; }
@@ -104,19 +106,16 @@ a:hover > .link-u, a:focus-visible > .link-u, .link-u.is-active { background-siz
 .reveal { animation: rise 400ms var(--ease-entrance) both; animation-delay: calc(var(--i, 0) * 60ms); }
 @media (prefers-reduced-motion: reduce) { .reveal { animation: none; } }
 
-/* Flashcard flip: 300ms rotateX, faces swap at 50%. Reduced motion: 150ms crossfade instead. */
-.flip { perspective: 1200px; }
-.flip-inner { display: grid; transform-style: preserve-3d; transition: transform 300ms var(--ease-micro); }
-.flip[data-flipped="true"] .flip-inner { transform: rotateX(180deg); }
-.flip-face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.flip-back { transform: rotateX(180deg); }
-.flip[data-flipped="false"] .flip-back, .flip[data-flipped="true"] .flip-front { visibility: hidden; transition: visibility 0s linear 150ms; }
-@media (prefers-reduced-motion: reduce) {
-  .flip-inner { transform: none !important; transform-style: flat; transition: none; }
-  .flip-face { backface-visibility: visible; -webkit-backface-visibility: visible; transition: opacity 150ms linear; }
-  .flip-back { transform: none; }
-  .flip[data-flipped="false"] .flip-back, .flip[data-flipped="true"] .flip-front { opacity: 0; }
-}
+/* GitHub contribution grid: 10px squares, 3px gap; levels come from the --gh-N theme variables. */
+.gh { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 10px); grid-auto-columns: 10px; gap: 3px; width: max-content; }
+.gh i, .gh-key i { border-radius: 2px; background: var(--gh); }
+.gh-0 { --gh: var(--gh-0); }
+.gh-1 { --gh: var(--gh-1); }
+.gh-2 { --gh: var(--gh-2); }
+.gh-3 { --gh: var(--gh-3); }
+.gh-4 { --gh: var(--gh-4); }
+@keyframes gh-pulse { 50% { opacity: 0.5; } }
+@media (prefers-reduced-motion: no-preference) { .gh-skeleton { animation: gh-pulse 1.4s ease-in-out infinite; } }
 
 /* Scroll reveal: elements start visible (works without JS); JS marks off-screen ones pending, then in. 400ms rise. */
 @media (prefers-reduced-motion: no-preference) {
