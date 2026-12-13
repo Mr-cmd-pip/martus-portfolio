@@ -17,7 +17,7 @@ export default function Contact() {
     }
   };
   return (
-    <Section id="contact" num="09 — Contact" title="Contact">
+    <Section id="contact" num="06 — Contact" title="Contact">
       <div className="grid-12 gap-y-12">
         <div className="col-span-4 flex flex-col gap-8 sm:col-span-12 md:col-span-7 lg:col-span-6">
           <StatusBadge>Open to internships</StatusBadge>

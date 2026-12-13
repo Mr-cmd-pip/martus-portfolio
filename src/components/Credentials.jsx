@@ -8,7 +8,7 @@ export default function Credentials() {
   const leadDates = leadership.some((l) => l.dates);
   const certDates = certifications.some((c) => c.issuedDate);
   return (
-    <Section id="certifications" num="05 — Credentials" title="Leadership & Certifications">
+    <Section id="credentials" num="05 — Credentials" title="Credentials">
       <div className="flex flex-col gap-16">
         <div className="flex flex-col gap-4">
           <h3 className="t-label">Leadership</h3>

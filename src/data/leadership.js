@@ -8,5 +8,5 @@ export const leadership = [
     dates: 'Sep – Dec 2024',
   },
   { role: 'Scrum Master', project: 'MentalEase', detail: 'Sprint planning, Agile, task coordination', dates: 'Sep – Dec 2025' },
-  { role: 'Project Manager', project: 'Japlearn 2.0', detail: 'SRS/SDD documentation, background study', dates: 'Jan – Dec 2026' },
+  { role: 'Project Manager', project: 'Japlearn 2.0', detail: 'SRS/SDD documentation, background study', dates: 'Feb – Dec 2026' },
 ];

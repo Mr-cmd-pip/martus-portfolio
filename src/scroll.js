@@ -1,5 +1,5 @@
 // One place for in-page navigation: smooth scroll, then a clean /section URL via replaceState (no hash, no history entry).
-export const SECTIONS = ['about', 'projects', 'skills', 'certifications', 'contact'];
+export const SECTIONS = ['about', 'projects', 'skills', 'credentials', 'contact'];
 export const isHomePath = (p) => p === '/' || SECTIONS.includes(p.slice(1));
 export const sectionOf = (p) => (SECTIONS.includes(p.slice(1)) ? p.slice(1) : '');
 
