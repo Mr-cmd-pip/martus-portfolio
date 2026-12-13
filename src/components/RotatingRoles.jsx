@@ -25,7 +25,7 @@ export default function RotatingRoles({ roles }) {
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
-      className="flex min-h-[7.5rem] flex-col sm:min-h-[5.5rem]"
+      className="flex min-h-[5.75rem] flex-col sm:min-h-[5.5rem]"
     >
       <span className="sr-only">{roles.join(', ')}</span>
       <span aria-hidden="true" className="flex flex-col">
