@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import Button from '../components/Button';
 import Carousel from '../components/Carousel';
-import { projectLinks } from '../components/ProjectCard';
+import { projectLinks } from '../components/projectLinks';
 import { siteData } from '../data/portfolio';
 import NotFound from './NotFound';
 
