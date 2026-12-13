@@ -37,7 +37,7 @@ export default function ProjectCard({ project, index }) {
         <div className="flex min-w-0 flex-col gap-1">
           <h3 className="t-h3"><Link to={`/work/${project.id}`}><span className="link-u">{project.title}</span></Link></h3>
           <p className="t-label-sm text-muted">{project.role}</p>
-          <p className="t-base text-muted">{project.stack.join(' · ')}</p>
+          {project.stack.length > 0 && <p className="t-base text-muted">{project.stack.join(' · ')}</p>}
         </div>
       </div>
       <div id={panelId} hidden={!open} className="flex flex-col gap-4 border-t border-line pt-4">

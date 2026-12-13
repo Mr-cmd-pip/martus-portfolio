@@ -18,7 +18,7 @@ export default function CaseStudy() {
   const prev = projects[(i - 1 + projects.length) % projects.length];
   const slides = p.screenshots ?? (p.screenshot ? [{ src: p.screenshot, alt: p.screenshotAlt }] : []);
   const links = projectLinks(p);
-  const meta = [['Role', p.role], ['Team', p.team], ['Timeline', p.timeline], ['Stack', p.stack.join(', ')]].filter(([, v]) => v);
+  const meta = [['Role', p.role], ['Team', p.team], ['Timeline', p.timeline], ['Deliverables', p.deliverables?.join(', ')], ['Stack', p.stack.join(', ')]].filter(([, v]) => v);
 
   return (
     <article className="page flex flex-col gap-12 py-12 md:gap-16 md:py-16">

@@ -75,8 +75,9 @@ export const projects = [
     roleNote: 'SRS/SDD documentation, background study',
     timeline: 'Feb – Dec 2026',
     description: 'Gamified Japanese language learning platform.',
-    // TODO: Add technologies used in Japlearn 2.0 if you want chips shown here
-    stack: ['SRS / SDD', 'Project Management'],
+    deliverables: ['SRS / SDD', 'Project Management'],
+    // TODO: Add technologies used in Japlearn 2.0 (stack is empty until then)
+    stack: [],
     // TODO: Add GitHub repository URL if public
     repos: [],
     screenshot: '/images/projects/japlearn.webp',
