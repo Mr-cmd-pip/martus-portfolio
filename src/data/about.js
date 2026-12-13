@@ -15,10 +15,6 @@ export const about = {
       value: 'UI/UX Design, Project Management, Software Developer',
     },
     {
-      label: 'Expected graduation',
-      value: 'June 2027',
-    },
-    {
       label: 'Open to collaborating',
       value: 'Web projects and student or community builds',
     },
