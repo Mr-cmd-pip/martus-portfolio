@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { siteData } from '../data/portfolio';
 import Section from './Section';
 import SpecTable from './SpecTable';
@@ -16,7 +17,7 @@ export default function Credentials() {
             label="Leadership roles"
             columns={[
               { key: 'role', label: 'Role', span: 4, strong: true },
-              { key: 'project', label: 'Project', span: 2 },
+              { key: 'project', label: 'Project', span: 2, render: (r) => (r.projectId ? <Link to={`/work/${r.projectId}`} className="inline-flex min-h-11 items-center"><span className="link-u">{r.project}</span></Link> : r.project) },
               { key: 'detail', label: 'Focus', span: leadDates ? 4 : 6 },
               ...(leadDates ? [{ key: 'dates', label: 'Dates', span: 2 }] : []),
             ]}
