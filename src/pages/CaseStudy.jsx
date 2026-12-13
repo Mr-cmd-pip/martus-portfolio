@@ -53,7 +53,7 @@ export default function CaseStudy() {
           {links.length > 0 && (
             <div className="flex flex-col gap-3 border-t border-line pt-6">
               {links.map((l, n) => (
-                <Button key={l.url} href={l.url} target="_blank" rel="noopener" arrow={false} variant={n === 0 && l.kind === 'live' ? 'primary' : 'secondary'}>
+                <Button key={l.url} href={l.url} target="_blank" rel="noopener" variant={n === 0 && l.kind === 'live' ? 'primary' : 'secondary'}>
                   {l.label} ↗<span className="sr-only"> (opens in a new tab)</span>
                 </Button>
               ))}
