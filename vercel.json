@@ -1,6 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "redirects": [{ "source": "/certifications", "destination": "/credentials", "permanent": true }],
+  "redirects": [
+    { "source": "/certifications", "destination": "/credentials", "permanent": true },
+    { "source": "/Matthew-Martus-Resume.pdf", "destination": "/Matthew-Rimar-Martus-Resume.pdf", "permanent": true }
+  ],
   "rewrites": [{ "source": "/(about|projects|skills|credentials|contact)", "destination": "/" }],
   "headers": [
     {

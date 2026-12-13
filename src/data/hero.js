@@ -16,5 +16,5 @@ export const hero = {
     label: 'Get in touch',
     href: '/contact',
   },
-  resumeUrl: '/Matthew-Martus-Resume.pdf',
+  resumeUrl: '/Matthew-Rimar-Martus-Resume.pdf',
 };

@@ -30,7 +30,7 @@ Components never hold copy. Edit these files in `src/data/`:
 
 **Add a project:** add an object to `projects.js` (`id` becomes the URL `/work/<id>`; a page and sitemap entry are generated at build). `role: 'Solo Project'` goes under the Solo filter, anything else under Team. Optional `problem`, `solution`, `result`, `team`, `timeline`, `screenshots: [{ src, alt }]` appear on the case-study page only when present. Never add numbers you can't back up.
 
-**Images:** run `node scripts/optimize-images.mjs path/to/image.png` (makes a 1200px WebP), put it in `public/images/projects/`, point the project at it, delete the original. Resume: replace `public/Matthew-Martus-Resume.pdf`. Link preview: replace `public/og-preview.png` (1200×630).
+**Images:** run `node scripts/optimize-images.mjs path/to/image.png` (makes a 1200px WebP), put it in `public/images/projects/`, point the project at it, delete the original. Resume: replace `public/Matthew-Rimar-Martus-Resume.pdf`. Link preview: replace `public/og-preview.png` (1200×630).
 
 ## Contact
 
