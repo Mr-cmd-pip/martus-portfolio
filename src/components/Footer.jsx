@@ -4,7 +4,7 @@ import NavAnchor from './NavAnchor';
 export default function Footer() {
   const { brand, footer, navLinks } = siteData;
   return (
-    <footer className="border-t border-line py-12 md:py-16">
+    <footer className="border-t border-line pb-4 pt-12 md:pb-6 md:pt-16">
       <div className="page flex flex-col gap-12">
         <div className="grid-12 gap-y-10">
           <div className="col-span-4 flex flex-col gap-3 sm:col-span-6 md:col-span-4">
