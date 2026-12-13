@@ -38,9 +38,10 @@ export const caseStudies = {
     ],
     results: [
       '119 unit tests across 14 test files pass; the typecheck is clean; the contrast audit reports 0 failures (run Dec 13, 2026)',
+      'Lighthouse on the live site (mobile, simulated throttling, 6 runs on Dec 13, 2026): Performance 94–98, LCP 1.1–1.4 s, layout shift at or below 0.011',
       'Live demo plans real trips, for example SM City Cebu to Tubigon Transport Terminal with three options and a ferry leg',
     ],
-    limits: ['The map library and its worker are large, so first load on a slow phone is heavy. Improving that is the next planned change.'],
+    limits: ['Lighthouse scores are lab results on a throttled, simulated phone; real devices and networks will vary. The map library is about 300 kB gzipped and loads after the route list so the panel appears first.'],
     gallery: [
       { src: '/images/projects/waypointr.webp', alt: 'WayPointr map of Cebu transit routes with the route list sidebar', caption: 'Route browser' },
       { src: '/images/projects/waypointr-plan.webp', alt: 'WayPointr trip plan from SM City Cebu to Tubigon Transport Terminal showing three options and the ferry leg on the map', caption: 'Trip planner' },
