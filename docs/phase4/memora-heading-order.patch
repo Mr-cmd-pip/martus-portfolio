@@ -1,0 +1,26 @@
+From 44d64556e6942a89a295bdc1f8b327e15465f3f1 Mon Sep 17 00:00:00 2001
+From: Mr-cmd-pip <matthewrimar.martus@cit.edu>
+Date: Sun, 13 Dec 2026 21:23:14 +0800
+Subject: [PATCH] Landing: pillar titles are h2 so the heading order has no gap
+ after the h1
+
+---
+ src/components/landing/sections.tsx | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/components/landing/sections.tsx b/src/components/landing/sections.tsx
+index f054d6d..853dcea 100644
+--- a/src/components/landing/sections.tsx
++++ b/src/components/landing/sections.tsx
+@@ -95,7 +95,7 @@ export function Pillars() {
+       {PILLARS.map((f) => (
+         <li key={f.title} className="flex flex-col gap-2 py-5">
+           <f.icon className="h-6 w-6 text-accent" aria-hidden />
+-          <h3 className="mt-1 font-semibold text-ink">{f.title}</h3>
++          <h2 className="mt-1 font-semibold text-ink">{f.title}</h2>
+           <p className="text-ink-soft">{f.body}</p>
+         </li>
+       ))}
+-- 
+2.54.0 (Apple Git-157)
+
