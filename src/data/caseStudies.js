@@ -84,9 +84,8 @@ export const caseStudies = {
       'Match the interface to the "Redesign" frames in the Figma file',
     ],
     contributions: {
-      designed: ['The "Redesign" UI in Figma that the current app follows (the repo README points to it)'],
-      developed: ['Teacher dashboard and the welcome page in the first build (task assignments in the team Gantt chart)'],
-      others: ['Teammates owned authentication, the student dashboard, and other modules in the first build'],
+      designed: ['The UI/UX in Figma: the original design and the "Redesign" frames that the current app follows (the repo README points to them)'],
+      others: ['Team project with two classmates; the repository has contributions from all three'],
     },
     process: [
       { title: 'Plan', text: 'Functional requirements document, a Gantt chart with an owner per task, and an entity relationship diagram in Figma, all kept with the repo.' },

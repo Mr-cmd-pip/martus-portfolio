@@ -5,7 +5,7 @@ export const leadership = [
     role: 'UI/UX Designer',
     project: 'Klase',
     projectId: 'klase',
-    detail: 'Figma UI/UX design; shared ERD and teacher dashboard work',
+    detail: 'Figma UI/UX design, original and redesigned interface',
     dates: 'Sep – Dec 2024',
   },
   { role: 'Scrum Master', project: 'MentalEase', projectId: 'mentalease', detail: 'Sprint planning, Agile, task coordination', dates: 'Sep – Dec 2025' },
