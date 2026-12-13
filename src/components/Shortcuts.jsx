@@ -53,7 +53,7 @@ export default function Shortcuts() {
   return (
     <>
       <CommandPalette open={palette} onClose={() => setPalette(false)} goSection={goSection} />
-      <dialog ref={helpRef} onClose={() => setHelp(false)} onClick={(e) => e.target === e.currentTarget && setHelp(false)} aria-label="Keyboard shortcuts"
+      <dialog ref={helpRef} onClose={() => setHelp(false)} onClick={(e) => e.target === e.currentTarget && setHelp(false)} aria-label="Keyboard shortcuts" data-lenis-prevent
         className="fixed inset-0 m-auto w-[min(28rem,calc(100vw-2rem))] border border-ink bg-bg p-6 text-ink backdrop:bg-black/50">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="t-h3">Keyboard shortcuts</h2>

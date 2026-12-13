@@ -10,7 +10,7 @@ export default function ShelfIndex({ list, current, open, onClose, onPick }) {
     if (!open && d.open) d.close();
   }, [open]);
   return (
-    <dialog ref={ref} aria-labelledby="shelf-index-title" onClose={onClose} onClick={(e) => { if (e.target === ref.current) onClose(); }} className="shelf-index">
+    <dialog ref={ref} aria-labelledby="shelf-index-title" onClose={onClose} onClick={(e) => { if (e.target === ref.current) onClose(); }} data-lenis-prevent className="shelf-index">
       <div className="sticky top-0 flex items-center justify-between border-b border-ink bg-bg px-5 py-3">
         <h3 id="shelf-index-title" className="t-label">[ Projects — Index ]</h3>
         <button type="button" onClick={onClose} className="t-label-sm min-h-11 min-w-11 hover:underline">Close</button>

@@ -34,7 +34,7 @@ export default function CommandPalette({ open, onClose, goSection }) {
   };
 
   return (
-    <dialog ref={ref} onClose={onClose} onClick={(e) => e.target === e.currentTarget && onClose()} onKeyDown={onKeyDown} aria-label="Command palette"
+    <dialog ref={ref} onClose={onClose} onClick={(e) => e.target === e.currentTarget && onClose()} onKeyDown={onKeyDown} aria-label="Command palette" data-lenis-prevent
       className="fixed inset-0 m-auto mt-[12vh] w-[min(36rem,calc(100vw-2rem))] border border-ink bg-bg p-0 text-ink backdrop:bg-black/50">
       <input
         value={q}

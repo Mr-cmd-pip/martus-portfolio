@@ -105,6 +105,7 @@ export default function Snake({ onClose }) {
 
   return (
     <dialog
+      data-lenis-prevent
       ref={dialogRef}
       aria-label="Snake game"
       onKeyDown={onKeyDown}

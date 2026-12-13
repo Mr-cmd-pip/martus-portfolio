@@ -101,7 +101,9 @@ export default function ProjectShelf({ list }) {
     let drag = null;
     const wheel = (e) => {
       const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-      if ((d > 0 && st.target >= n - 1) || (d < 0 && st.target <= 0)) return;
+      const atEnd = (d > 0 && st.target >= n - 1) || (d < 0 && st.target <= 0);
+      el.toggleAttribute('data-lenis-prevent-wheel', !atEnd); // Lenis ignores preventDefault, so tell it directly; at either end the page scrolls on
+      if (atEnd) return;
       e.preventDefault();
       st.target = clamp(st.target + d / 420, 0, n - 1); kick();
       clearTimeout(st.wheelTimer); st.wheelTimer = setTimeout(() => { st.target = Math.round(st.target); kick(); }, 140);
