@@ -10,11 +10,14 @@ export default function Skills() {
           {skills.map((g) => (
             <div key={g.category} className="grid-12 gap-y-4 border-t border-line py-6">
               <h3 className="t-h3 col-span-4 sm:col-span-12 md:col-span-3">{g.category}</h3>
-              <ul className="col-span-4 flex flex-wrap gap-2 sm:col-span-12 md:col-span-9">
-                {g.items.map((i) => (
-                  <li key={i} className="t-label-sm border border-control px-3 py-2">{i}</li>
-                ))}
-              </ul>
+              <div className="col-span-4 flex flex-col gap-4 sm:col-span-12 md:col-span-9">
+                <ul className="flex flex-wrap gap-2">
+                  {g.items.map((i) => (
+                    <li key={i} className="t-label-sm border border-control px-3 py-2">{i}</li>
+                  ))}
+                </ul>
+                {g.shownIn && <p className="t-label-sm text-muted">Shown in: {g.shownIn.join(', ')}</p>}
+              </div>
             </div>
           ))}
         </div>
