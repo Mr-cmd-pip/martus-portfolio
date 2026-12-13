@@ -108,7 +108,10 @@ a:hover > .link-u, a:focus-visible > .link-u, .link-u.is-active { background-siz
 
 /* GitHub contribution grid: 10px squares, 3px gap; levels come from the --gh-N theme variables. */
 .gh { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 10px); grid-auto-columns: 10px; gap: 3px; width: max-content; }
-.gh i, .gh-key i { border-radius: 2px; background: var(--gh); }
+.gh i, .gh button, .gh-key i { border-radius: 2px; background: var(--gh); }
+.gh button { display: block; padding: 0; border: 0; cursor: default; }
+.gh button[data-active], .gh button:focus-visible { outline: 1px solid var(--c-ink); outline-offset: 0; }
+.gh-dim { opacity: 0.2; }
 .gh-0 { --gh: var(--gh-0); }
 .gh-1 { --gh: var(--gh-1); }
 .gh-2 { --gh: var(--gh-2); }
