@@ -110,7 +110,7 @@ export const projects = [
     repos: [
       {
         label: 'GitHub',
-        url: 'https://github.com/Mr-cmd-pip/mangadex-reader',
+        url: 'https://github.com/Mr-cmd-pip/readkomi',
       },
     ],
     screenshot: '/images/projects/readkomi.webp',
