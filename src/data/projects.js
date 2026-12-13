@@ -45,28 +45,6 @@ export const projects = [
     ],
   },
   {
-    id: 'mentalease',
-    accent: '#4FD1A5', // card glow and highlights
-    tags: ['Web'], // filter chips on the Projects section
-    title: 'MentalEase',
-    role: 'Scrum Master',
-    roleNote: 'Sprint planning, Agile, task coordination',
-    description:
-      'Student mental health web app with mood tracking, journaling, anonymous community posts, and wellness resources.',
-    stack: ['Django', 'Supabase'],
-    repos: [
-      {
-        label: 'GitHub',
-        url: 'https://github.com/Arvs013/CSIT327-G2-MentalEase',
-      },
-    ],
-    // TODO: Add screenshot in public/images/projects/mentalease.png and set path below
-    screenshot: null,
-    screenshotAlt: 'MentalEase web application screenshot',
-    // TODO: Add live demo URL(s) if deployed
-    liveLinks: [],
-  },
-  {
     id: 'japlearn-2',
     accent: '#A855F7', // card glow and highlights
     tags: ['Web'], // filter chips on the Projects section
@@ -143,5 +121,27 @@ export const projects = [
         url: 'https://readkomi.vercel.app/',
       },
     ],
+  },
+  {
+    id: 'mentalease',
+    accent: '#4FD1A5', // card glow and highlights
+    tags: ['Web'], // filter chips on the Projects section
+    title: 'MentalEase',
+    role: 'Scrum Master',
+    roleNote: 'Sprint planning, Agile, task coordination',
+    description:
+      'Student mental health web app with mood tracking, journaling, anonymous community posts, and wellness resources.',
+    stack: ['Django', 'Supabase'],
+    repos: [
+      {
+        label: 'GitHub',
+        url: 'https://github.com/Arvs013/CSIT327-G2-MentalEase',
+      },
+    ],
+    // TODO: Add screenshot in public/images/projects/mentalease.png and set path below
+    screenshot: null,
+    screenshotAlt: 'MentalEase web application screenshot',
+    // TODO: Add live demo URL(s) if deployed
+    liveLinks: [],
   },
 ];
