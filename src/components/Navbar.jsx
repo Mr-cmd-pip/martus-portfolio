@@ -21,8 +21,12 @@ export default function Navbar() {
     }
     const targets = links.map((l) => document.getElementById(l.id)).filter(Boolean);
     if (!targets.length || !('IntersectionObserver' in window)) return undefined;
+    const inView = new Set();
     const observer = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActiveId(e.target.id)),
+      (entries) => {
+        entries.forEach((e) => (e.isIntersecting ? inView.add(e.target.id) : inView.delete(e.target.id)));
+        setActiveId(links.find((l) => inView.has(l.id))?.id ?? ''); // '' above the first section
+      },
       { rootMargin: '-40% 0px -55% 0px' }
     );
     targets.forEach((t) => observer.observe(t));
