@@ -68,7 +68,7 @@ export default function CaseStudy() {
         </Link>
         <Link to={`/work/${next.id}`} className="flex min-h-12 flex-col gap-1 sm:items-end sm:text-right">
           <span className="t-label text-muted">Next project</span>
-          <span className="t-h2 link-u self-start sm:self-end">{next.title} →</span>
+          <span className="t-h3 link-u self-start sm:self-end">{next.title} →</span>
         </Link>
       </nav>
     </article>
