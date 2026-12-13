@@ -67,8 +67,7 @@ export const projects = [
       result: 'Final validation (33 respondents) met all 11 criteria, with conversational accuracy up to 84.9%.',
     },
     deliverables: ['SPMP', 'Risk list', 'Budget'],
-    // TODO: Add technologies used in Japlearn 2.0 (stack is empty until then)
-    stack: [],
+    stack: ['React Native', 'Expo', 'React', 'TypeScript', 'Spring Boot', 'MongoDB', 'Google Gemini', 'Azure Speech'],
     repos: [
       { label: 'Project documents (SPMP, SRS, SDD)', url: 'https://drive.google.com/drive/folders/16Q0awf0e3DDL9vjNH2xjpk--ptdd4B_h?usp=drive_link' },
       { label: 'Final validation results', url: 'https://drive.google.com/drive/folders/1xI0DkkxARWO79kK2XbETept8tRe99Gqs?usp=drive_link' },
