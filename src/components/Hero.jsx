@@ -1,16 +1,13 @@
-import { Link } from 'react-router-dom';
 import { siteData } from '../data/portfolio';
 import Button from './Button';
 import LocalTime from './LocalTime';
-import ProjectMedia from './ProjectMedia';
 import StatusBadge from './StatusBadge';
 
-/** Type-led hero: status and local time, the name as a display headline, the three focus areas, intro, calls to action, and a featured project. */
+/** Type-led hero: status and local time, the name as a display headline, the three focus areas, intro, and calls to action. */
 export default function Hero() {
-  const { heading, status, headline, focus, subtitle, featuredProject, primaryCta, secondaryCta, tertiaryCta } = siteData.hero;
+  const { heading, status, headline, focus, subtitle, primaryCta, secondaryCta, tertiaryCta } = siteData.hero;
   const github = siteData.contact.socials.find((s) => s.name === 'GitHub');
   const linkedin = siteData.contact.socials.find((s) => s.name === 'LinkedIn');
-  const featured = siteData.projects.find((p) => p.id === featuredProject);
   const words = heading.split(' ');
   return (
     <section aria-label="Introduction" className="page flex flex-col gap-10 py-12 md:gap-12 md:py-16">
@@ -55,19 +52,6 @@ export default function Hero() {
             ))}
           </ul>
         </div>
-        {featured && (
-          <aside aria-label="Featured project" className="reveal col-span-4 flex flex-col gap-4 sm:col-span-12 md:col-span-5" style={{ '--i': 5 }}>
-            <p className="t-label text-muted">Featured project</p>
-            <Link to={`/work/${featured.id}`} className="group flex flex-col gap-4">
-              <ProjectMedia project={featured} eager />
-              <span className="flex flex-col gap-2">
-                <span className="t-h3">{featured.title}</span>
-                <span className="t-base text-muted">{featured.description}</span>
-                <span className="t-label"><span className="link-u">Read case study →</span></span>
-              </span>
-            </Link>
-          </aside>
-        )}
       </div>
     </section>
   );

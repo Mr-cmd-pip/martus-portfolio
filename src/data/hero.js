@@ -7,8 +7,6 @@ export const hero = {
   focus: ['Front-End Development', 'UI/UX Design', 'Project Management'],
   subtitle:
     'Fourth-year BS Information Technology student at Cebu Institute of Technology – University, focused on designing intuitive digital experiences, building functional web applications, and coordinating teams to deliver meaningful software.',
-  // Project id from projects.js shown beside the headline.
-  featuredProject: 'waypointr',
   primaryCta: {
     label: 'View selected work',
     href: '/projects',
