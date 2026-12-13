@@ -3,10 +3,12 @@
 export const projects = [
   {
     id: 'memora',
+    year: '2026',
     accent: '#7C8CFF', // card glow and highlights
     categories: ['Full-Stack Development', 'UI/UX Design'], // filter chips; the first one is the label on the card
     title: 'Memora',
     role: 'Designer & Developer',
+    mode: 'solo', // shelf badge: 'solo' | 'team'
     roleNote: 'Design and full-stack development: notes, flashcards, spaced repetition, and AI generation',
     description:
       'AI-powered study workspace that turns notes and uploaded files into drafted flashcards and quizzes, with spaced-repetition review.',
@@ -18,6 +20,7 @@ export const projects = [
   },
   {
     id: 'waypointr',
+    year: '2026',
     accent: '#FF6B6B', // card glow and highlights
     categories: ['Front-End Development'], // filter chips; the first one is the label on the card
     title: 'WayPointr',
@@ -46,6 +49,7 @@ export const projects = [
   },
   {
     id: 'japlearn-2',
+    year: '2026',
     accent: '#A855F7', // card glow and highlights
     categories: ['Project Management'], // filter chips; the first one is the label on the card
     title: 'Japlearn 2.0',
@@ -84,10 +88,12 @@ export const projects = [
   },
   {
     id: 'klase',
+    year: '2024',
     accent: '#38BDF8', // card glow and highlights
     categories: ['UI/UX Design'], // filter chips; the first one is the label on the card
     title: 'Klase',
     role: 'UI/UX Designer',
+    mode: 'team', // team class project
     roleNote: 'Figma UI/UX design for the original and redesigned interface',
     description:
       'Learning management system with course management, enrollment, assignment submission, and discussion forums.',
@@ -110,6 +116,7 @@ export const projects = [
   },
   {
     id: 'readkomi',
+    year: '2026',
     accent: '#FF5FA2', // card glow and highlights
     categories: ['Front-End Development', 'Full-Stack Development'], // filter chips; the first one is the label on the card
     title: 'ReadKomi',
@@ -135,6 +142,7 @@ export const projects = [
   },
   {
     id: 'mentalease',
+    year: '2025',
     accent: '#4FD1A5', // card glow and highlights
     categories: ['Project Management'], // filter chips; the first one is the label on the card
     title: 'MentalEase',
@@ -152,5 +160,40 @@ export const projects = [
     screenshot: '/images/projects/mentalease.webp',
     screenshotAlt: 'MentalEase dashboard with a daily mood log, mood history and trends, and a reflective journal',
     liveLinks: [{ label: 'Live Demo', url: 'https://mentalease-eight.vercel.app/' }],
+  },
+  {
+    id: 'digihealth',
+    year: '2025',
+    accent: '#34D399', // card glow and highlights
+    categories: ['Developer'], // label on the shelf card; the category filters were removed, so free text is fine
+    title: 'DigiHealth',
+    role: 'Developer',
+    roleNote: 'Patient Android app & staff web dashboard',
+    description:
+      'Clinic appointment system where patients book through an Android app and staff manage records on a web dashboard.',
+    stack: ['Spring Boot', 'React', 'Kotlin', 'MySQL'],
+    repos: [{ label: 'GitHub', url: 'https://github.com/Mr-cmd-pip/DigiHealth-IT342-GO2-Group3' }],
+    screenshot: null, // [ADD: screenshot at public/images/projects/digihealth.webp]
+    screenshotAlt: 'DigiHealth clinic appointment system screenshot',
+    liveLinks: [], // [ADD: live demo URL if deployed]
+  },
+  {
+    id: 'discord-bots',
+    year: '2026',
+    accent: '#8B9BFF', // card glow and highlights
+    categories: ['Full-Stack Development'], // [ADD: confirm category] was the "Bots" tag, which is no longer a filter
+    title: 'Discord Bots',
+    role: 'Solo Project',
+    roleNote: 'Modular utility bot & AFK voice bot',
+    description:
+      'A modular bot (music, moderation, welcome, general commands) and an AFK voice bot with independent connections per server.',
+    stack: ['Python', 'discord.py', 'Docker', 'Railway', 'Node.js', 'discord.js'],
+    repos: [
+      { label: 'discord-bot', url: 'https://github.com/Mr-cmd-pip/discord-bot' },
+      { label: 'afk-bot', url: 'https://github.com/Mr-cmd-pip/afk-bot' },
+    ],
+    screenshot: null, // [ADD: screenshot at public/images/projects/discord-bots.webp]
+    screenshotAlt: 'Discord Bots showcase screenshot',
+    liveLinks: [],
   },
 ];

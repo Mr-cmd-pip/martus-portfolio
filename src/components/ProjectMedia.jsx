@@ -16,7 +16,10 @@ export default function ProjectMedia({ project, className = '', eager = false, s
           style={{ objectPosition: project.screenshotPosition ?? 'top' }}
         />
       ) : (
-        <div className="t-label-sm grid h-full place-items-center text-muted">Screenshot coming soon</div>
+        <div role="img" aria-label={`Placeholder cover for ${project.title}`} className="shelf-ph relative grid h-full place-items-center" style={{ '--accent': project.accent }}>
+          <span aria-hidden="true" className="font-display text-[clamp(4rem,10vw,6rem)] font-semibold leading-none tracking-tight" style={{ color: 'color-mix(in srgb, var(--accent) 55%, var(--c-ink))' }}>{project.title[0]}</span>
+          <span className="t-label-sm absolute bottom-2 left-3 text-muted">Placeholder cover · screenshot coming soon</span>
+        </div>
       )}
     </div>
   );

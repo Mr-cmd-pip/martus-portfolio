@@ -1,8 +1,9 @@
 # Still placeholder or unverified
 
 **Content only you can supply (nothing is invented; empty fields are hidden on the site)**
-- Projects: **DigiHealth** and **Discord Bots** are not in `src/data/projects.js`.
-- Screenshots: MentalEase and Klase have none. Other projects have one each (carousel supports more).
+- Screenshots: **DigiHealth** and **Discord Bots** show a generated placeholder cover on the shelf. Other projects have one each.
+- Categories: Discord Bots is filed under Full-Stack Development as a guess; confirm.
+- Statuses: only "Live demo" is derived. Add `status` to a project to show anything else.
 - Case-study text: no project has `problem`, `solution`, `result`, `team` or `timeline`.
 - Dates: leadership roles (except Klase) and all certifications have no dates.
 - Experience, awards, volunteer entries, "now building/learning", "learning" skills: lists are empty.

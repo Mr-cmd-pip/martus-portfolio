@@ -28,7 +28,9 @@ Components never hold copy. Edit these files in `src/data/`:
 | `profile.js` | name, location, email, socials, footer facts |
 | `nav.js` | nav links |
 
-**Add a project:** add an object to `projects.js` (`id` becomes the URL `/work/<id>`; a page and sitemap entry are generated at build). `role: 'Solo Project'` goes under the Solo filter, anything else under Team. Optional `problem`, `solution`, `result`, `team`, `timeline`, `screenshots: [{ src, alt }]` appear on the case-study page only when present. Never add numbers you can't back up.
+**Add a project:** add an object to `projects.js` (`id` becomes the URL `/work/<id>`; a page and sitemap entry are generated at build). It appears on the Projects shelf automatically. Fields the shelf uses: `title`, `categories` (the first is shown), `year` (a four-digit string; anything else shows as a dash), `description`, `stack` (first five shown), `screenshot` (leave `null` and a styled placeholder cover appears), `accent` (the soft glow colour), and optional `mode: 'solo' | 'team'` (otherwise `team` or any role other than "Solo Project" means Team), `status` (otherwise "Live demo" shows when there is a live link), `order` (a number pins the project earlier on the shelf; the rest go newest year first, then in file order). Optional `problem`, `solution`, `result`, `team`, `timeline`, `screenshots: [{ src, alt }]` appear on the case-study page only when present. Role, live and GitHub links appear on the case-study page, not the shelf. Never add numbers you can't back up.
+
+**Projects shelf:** `ProjectShelf.jsx` is a CSS-3D coverflow (wheel, drag, arrow keys, click a side card, numbered Index). It switches to a plain swipe row below 861px wide, with reduced motion, when Save-Data is on, or on low-memory or 2-core devices (`can3D` in that file). Spring feel is `STIFFNESS` and `DAMPING` at the top of the file.
 
 **Images:** run `node scripts/optimize-images.mjs path/to/image.png` (makes a 1200px WebP), put it in `public/images/projects/`, point the project at it, delete the original. Resume: replace `public/Matthew-Rimar-Martus-Resume.pdf`. Link preview: replace `public/og-preview.png` (1200×630).
 

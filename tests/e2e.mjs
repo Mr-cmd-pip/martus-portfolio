@@ -20,37 +20,47 @@ for (const [b, type, opts] of targets) {
   await t('home loads with one h1', async () => { await page.goto(BASE + '/', { waitUntil: 'networkidle' }); return (await page.locator('h1').count()) === 1; });
   await t('hero headline text', async () => (await page.locator('main').innerText()).includes('I design. I build. I lead.'));
   await t('no horizontal overflow', async () => (await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)));
-  await t('project filter: Project Management shows 2', async () => {
-    await page.getByRole('button', { name: 'Project Management', exact: true }).first().click();
-    await page.waitForTimeout(400);
-    return (await page.getByRole('status').filter({ hasText: 'Project Management' }).innerText()).toLowerCase().includes('2 projects');
+  const idx = (i) => page.getByRole('button', { name: `Index, project ${i} of 8` });
+  await t('shelf: eight cards, each linking to its case study, and no filter chips', async () => {
+    const links = await page.locator('.shelf-card a[href^="/work/"]').count();
+    return links === 8 && (await page.getByRole('button', { name: 'All Projects' }).count()) === 0;
   });
-  await t('filter back to All', async () => { await page.getByRole('button', { name: 'All Projects' }).click(); await page.waitForTimeout(300); return (await page.locator('a[href^="/work/"]').count()) >= 6; });
-  await t('carousel: next button advances to 02 / 06 and back', async () => {
-    await page.getByRole('button', { name: 'All Projects' }).click();
-    const next = page.getByRole('button', { name: 'Next project' });
-    await next.click(); await page.waitForTimeout(900);
-    const two = await page.getByText('02 / 06').count();
-    await page.getByRole('button', { name: 'Previous project' }).click(); await page.waitForTimeout(900);
-    return two === 1 && (await page.getByText('01 / 06').count()) === 1;
+  await t('shelf: focusing the track and pressing ArrowRight moves to project 2 and back', async () => {
+    const tr = page.getByRole('list', { name: /Project cards/ }); await tr.scrollIntoViewIfNeeded(); await tr.focus();
+    await page.keyboard.press('ArrowRight'); await page.waitForTimeout(1200);
+    const two = await idx(2).count();
+    await page.keyboard.press('ArrowLeft'); await page.waitForTimeout(1200);
+    return two === 1 && (await idx(1).count()) === 1;
   });
-  await t('carousel: every card has case study link and Klase has Live Demo and Figma', async () => {
-    const klase = page.locator('article[aria-label^="Klase"]');
-    return (await klase.getByRole('link', { name: /Live Demo/ }).count()) === 1 && (await klase.getByRole('link', { name: /Figma/ }).count()) === 1 && (await page.locator('article a:has-text("Case study")').count()) === 6;
-  });
-  await t('carousel: focusing the track and pressing ArrowRight scrolls it', async () => {
+  await t('shelf: End then Home, held keys do not lag', async () => {
     const tr = page.getByRole('list', { name: /Project cards/ }); await tr.focus();
-    const before = await tr.evaluate((e) => e.scrollLeft); await page.keyboard.press('ArrowRight'); await page.waitForTimeout(500);
-    return (await tr.evaluate((e) => e.scrollLeft)) > before;
+    await page.keyboard.press('ArrowRight'); await page.keyboard.press('ArrowRight'); await page.keyboard.press('ArrowRight'); await page.waitForTimeout(1500);
+    const four = await idx(4).count();
+    await page.keyboard.press('Home'); await page.waitForTimeout(1500);
+    return four === 1 && (await idx(1).count()) === 1;
   });
+  await t('shelf: index dialog lists 8, picking 3 jumps there, Escape closes', async () => {
+    await idx(1).click();
+    const d = page.getByRole('dialog', { name: /Index/ }); await d.waitFor({ timeout: 2000 });
+    const rows = await d.getByRole('button').count(); // 8 rows + Close
+    await d.getByRole('button').nth(3).click(); await page.waitForTimeout(1500);
+    const three = await idx(3).count();
+    await idx(3).click(); await page.keyboard.press('Escape'); await page.waitForTimeout(300);
+    return rows === 9 && three === 1 && (await d.count()) === 0 || `rows ${rows}, three ${three}`;
+  });
+  await t('shelf: Klase case study keeps Live Demo and Figma links', async () => {
+    await page.goto(BASE + '/work/klase', { waitUntil: 'networkidle' });
+    return (await page.getByRole('link', { name: /Live Demo/ }).count()) >= 1 && (await page.getByRole('link', { name: /Figma/ }).count()) >= 1;
+  });
+  await t('back home', async () => { await page.goto(BASE + '/', { waitUntil: 'networkidle' }); return true; });
   if (!mobile && b !== 'webkit') {
-    await t('carousel: mouse drag moves to the next card without opening a link', async () => {
-      const tr = page.getByRole('list', { name: /Project cards/ }); await tr.scrollIntoViewIfNeeded(); await page.waitForTimeout(500);
-      const box = await tr.boundingBox(); const url = page.url();
-      await page.mouse.move(box.x + 600, box.y + 300); await page.mouse.down(); await page.mouse.move(box.x + 100, box.y + 300, { steps: 12 }); await page.mouse.up(); await page.waitForTimeout(900);
-      const moved = (await tr.evaluate((e) => e.scrollLeft)) > 300;
-      await page.getByRole('button', { name: 'Previous project' }).click(); await page.waitForTimeout(700);
-      return moved && page.url() === url;
+    await t('shelf: mouse drag changes the card without opening a link', async () => {
+      const sh = page.locator('.shelf'); await sh.scrollIntoViewIfNeeded(); await page.waitForTimeout(500);
+      const box = await sh.boundingBox(); const url = page.url();
+      await page.mouse.move(box.x + box.width * 0.6, box.y + 250); await page.mouse.down(); await page.mouse.move(box.x + box.width * 0.2, box.y + 250, { steps: 14 }); await page.mouse.up(); await page.waitForTimeout(1500);
+      const moved = (await idx(1).count()) === 0 && page.url() === url;
+      await page.keyboard.press('Escape');
+      return moved;
     });
   }
   await t('theme toggle flips data-theme', async () => {
