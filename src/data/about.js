@@ -2,8 +2,6 @@
 export const about = {
   // Optional "now" widget. Shown only when at least one is filled in (true facts only).
   now: { building: null, learning: null },
-  // TODO(copy): Heading is generic. Options built only from facts on this site:
-  //   'IT student in Cebu building web apps'
   heading: 'I design. I develop. I lead.',
   paragraphs: [
     'I am a fourth-year BS Information Technology student at Cebu Institute of Technology – University in Cebu City. I design interfaces in Figma and build them in React and Django, from Memora\'s flashcard study flow to the Figma screens for Klase.',
@@ -12,10 +10,10 @@ export const about = {
   focusItems: [
     {
       label: 'Open to internships',
-      value: 'UI/UX Design, Project Management, Software Developer',
+      value: 'UI/UX Design, Front-end Development, Scrum Master',
     },
     {
-      label: 'Open to collaborating',
+      label: 'Open to freelance work',
       value: 'Web projects and student or community builds',
     },
     {

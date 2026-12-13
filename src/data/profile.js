@@ -8,12 +8,9 @@ export const brand = {
 };
 
 export const contact = {
-  // TODO(copy): Heading is a slogan. Options built only from facts on this site:
-  //   'Looking for UI/UX, project management, or developer internships'
-  //   'Open to internships and web collaborations'
   heading: 'Open to internships and freelance work.',
   description:
-    'Looking for a UI/UX Design, Project Management, or Software Developer internship, and taking on freelance web projects. Email is the fastest way to reach me.',
+    'Looking for a UI/UX design, front-end development, or Scrum Master internship, and taking on freelance web projects. Email is the fastest way to reach me.',
   email: 'matthewrimar1102@gmail.com',
   socials: [
     {
@@ -35,11 +32,9 @@ export const contact = {
 };
 
 export const footer = {
-  // TODO(copy): Replace or extend with your own short lines. These come only
-  // from facts already on this site (About section and projects).
   facts: [
-    'Also runs Minecraft servers',
-    'Enjoys tinkering with developer tooling',
-    'Built a transit map for Cebu',
+    'I run Minecraft servers',
+    'I tinker with developer tooling',
+    'I built a transit map for Cebu',
   ],
 };
