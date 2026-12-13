@@ -26,6 +26,33 @@ for (const [b, type, opts] of targets) {
     return (await page.getByRole('status').filter({ hasText: 'Project Management' }).innerText()).toLowerCase().includes('2 projects');
   });
   await t('filter back to All', async () => { await page.getByRole('button', { name: 'All Projects' }).click(); await page.waitForTimeout(300); return (await page.locator('a[href^="/work/"]').count()) >= 6; });
+  await t('carousel: next button advances to 02 / 06 and back', async () => {
+    await page.getByRole('button', { name: 'All Projects' }).click();
+    const next = page.getByRole('button', { name: 'Next project' });
+    await next.click(); await page.waitForTimeout(900);
+    const two = await page.getByText('02 / 06').count();
+    await page.getByRole('button', { name: 'Previous project' }).click(); await page.waitForTimeout(900);
+    return two === 1 && (await page.getByText('01 / 06').count()) === 1;
+  });
+  await t('carousel: every card has case study link and Klase has Live Demo and Figma', async () => {
+    const klase = page.locator('article[aria-label^="Klase"]');
+    return (await klase.getByRole('link', { name: /Live Demo/ }).count()) === 1 && (await klase.getByRole('link', { name: /Figma/ }).count()) === 1 && (await page.locator('article a:has-text("Case study")').count()) === 6;
+  });
+  await t('carousel: focusing the track and pressing ArrowRight scrolls it', async () => {
+    const tr = page.getByRole('list', { name: /Project cards/ }); await tr.focus();
+    const before = await tr.evaluate((e) => e.scrollLeft); await page.keyboard.press('ArrowRight'); await page.waitForTimeout(500);
+    return (await tr.evaluate((e) => e.scrollLeft)) > before;
+  });
+  if (!mobile && b !== 'webkit') {
+    await t('carousel: mouse drag moves to the next card without opening a link', async () => {
+      const tr = page.getByRole('list', { name: /Project cards/ }); await tr.scrollIntoViewIfNeeded(); await page.waitForTimeout(500);
+      const box = await tr.boundingBox(); const url = page.url();
+      await page.mouse.move(box.x + 600, box.y + 300); await page.mouse.down(); await page.mouse.move(box.x + 100, box.y + 300, { steps: 12 }); await page.mouse.up(); await page.waitForTimeout(900);
+      const moved = (await tr.evaluate((e) => e.scrollLeft)) > 300;
+      await page.getByRole('button', { name: 'Previous project' }).click(); await page.waitForTimeout(700);
+      return moved && page.url() === url;
+    });
+  }
   await t('theme toggle flips data-theme', async () => {
     const before = await page.evaluate(() => document.documentElement.dataset.theme);
     const btn = page.getByRole('button', { name: /theme/i }).first(); await btn.click();

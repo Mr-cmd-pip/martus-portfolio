@@ -87,8 +87,8 @@ export const projects = [
     accent: '#38BDF8', // card glow and highlights
     categories: ['UI/UX Design'], // filter chips; the first one is the label on the card
     title: 'Klase',
-    role: 'Documentation Lead & UI/UX Designer',
-    roleNote: 'Requirements, ERD, Gantt chart, Figma UI/UX design',
+    role: 'UI/UX Designer',
+    roleNote: 'Figma UI/UX design for the original and redesigned interface',
     description:
       'Learning management system with course management, enrollment, assignment submission, and discussion forums.',
     stack: ['Django', 'Python', 'Figma'],
