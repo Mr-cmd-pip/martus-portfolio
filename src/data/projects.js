@@ -78,8 +78,8 @@ export const projects = [
     deliverables: ['SRS / SDD', 'Project Management'],
     // TODO: Add technologies used in Japlearn 2.0 (stack is empty until then)
     stack: [],
-    // TODO: Add GitHub repository URL if public
-    repos: [],
+    // TODO: Add GitHub repository URL if public (this link is a Google Drive file, not a repo)
+    repos: [{ label: 'Project files (Drive)', url: 'https://drive.google.com/file/d/1J_y4LAMxgdjdmWUaP3kWoE76tfKLxgQu/view?usp=sharing' }],
     screenshot: '/images/projects/japlearn.webp',
     screenshotAlt: 'Japlearn 2.0 platform screenshot',
     liveLinks: [
