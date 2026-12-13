@@ -2,7 +2,7 @@
 // Roles come from the project entries above and the resume. Add dates only when true.
 export const leadership = [
   { role: 'Scrum Master', project: 'MentalEase', detail: 'Sprint planning, Agile, task coordination', dates: null },
-  { role: 'Project Manager', project: 'Japlearn 2.0', detail: 'SRS/SDD documentation, background study', dates: null },
+  { role: 'Project Manager', project: 'Japlearn 2.0', detail: 'SRS/SDD documentation, background study', dates: 'Jan – Dec 2026' },
   {
     role: 'Documentation Lead & UI/UX Designer',
     project: 'Klase',
