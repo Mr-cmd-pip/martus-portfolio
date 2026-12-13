@@ -4,7 +4,7 @@ export const about = {
   now: { building: null, learning: null },
   // TODO(copy): Heading is generic. Options built only from facts on this site:
   //   'IT student in Cebu building web apps'
-  heading: 'I design it, build it, and run the sprint.',
+  heading: 'I design. I develop. I lead.',
   paragraphs: [
     'I am a fourth-year BS Information Technology student at Cebu Institute of Technology – University in Cebu City. I design interfaces in Figma and build them in React and Django, from Memora\'s flashcard study flow to the Figma screens for Klase.',
     'On team projects I take the coordination roles: Scrum Master on MentalEase, Project Manager on Japlearn 2.0, and Documentation Lead on Klase. Outside coursework, I run Minecraft servers and tinker with developer tooling.',
