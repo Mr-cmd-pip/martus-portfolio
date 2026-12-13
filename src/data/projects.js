@@ -138,10 +138,8 @@ export const projects = [
         url: 'https://github.com/Arvs013/CSIT327-G2-MentalEase',
       },
     ],
-    // TODO: Add screenshot in public/images/projects/mentalease.png and set path below
-    screenshot: null,
-    screenshotAlt: 'MentalEase web application screenshot',
-    // TODO: Add live demo URL(s) if deployed
-    liveLinks: [],
+    screenshot: '/images/projects/mentalease.jpg',
+    screenshotAlt: 'MentalEase dashboard with a daily mood log, mood history and trends, and a reflective journal',
+    liveLinks: [{ label: 'Live Demo', url: 'https://mentalease-eight.vercel.app/' }],
   },
 ];
