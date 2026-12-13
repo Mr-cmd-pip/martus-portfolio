@@ -63,7 +63,7 @@ export const caseStudies = {
       others: ['The other four members covered front end, back end, UI/UX, documentation, and QA/testing, per the SPMP role table'],
     },
     process: [
-      { title: 'Initiation to MVP', text: 'Project initiation on Apr 28, 2026; MVP development and deployment by May 29.' },
+      { title: 'Planning to MVP', text: 'Group planning began in February 2026; the SPMP records formal project initiation on Apr 28, and MVP development and deployment by May 29.' },
       { title: 'MVP validation', text: 'Sep 23 – Oct 4, 2026 with 29 students and one instructor. Conversational response scored 73% against a 75% target, so it became the main refactoring priority.' },
       { title: 'Re-plan', text: 'Findings were due Oct 12; the refactor and the updated SRS, SDD, and SPMP followed by Oct 17.' },
       { title: 'Final validation', text: 'Planned for Nov 9–20, run Nov 13 – Dec 4, 2026 with 32 students and one instructor. Final defense was scheduled for Dec 11–12.' },
