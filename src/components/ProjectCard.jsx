@@ -43,8 +43,8 @@ export default function ProjectCard({ project, index }) {
       <div id={panelId} hidden={!open} className="flex flex-col gap-4 border-t border-line pt-4">
         {project.roleNote && <p className="t-base text-muted"><span className="t-label-sm text-ink">Role </span>{project.roleNote}</p>}
         <p className="t-base">{project.description}</p>
-        {extra.filter(([, k]) => project[k]).map(([label, k]) => (
-          <p key={k} className="t-base"><span className="t-label-sm text-muted">{label} </span>{project[k]}</p>
+        {extra.filter(([, k]) => project.summary?.[k] ?? project[k]).map(([label, k]) => (
+          <p key={k} className="t-base"><span className="t-label-sm text-muted">{label} </span>{project.summary?.[k] ?? project[k]}</p>
         ))}
         <Link to={`/work/${project.id}`} className="inline-flex min-h-11 items-center font-medium"><span className="link-u">Read case study →</span></Link>
         {links.length > 0 && (
