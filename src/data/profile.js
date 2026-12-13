@@ -10,7 +10,7 @@ export const brand = {
 export const contact = {
   heading: 'Open to internships and freelance work.',
   description:
-    'Looking for a UI/UX design, front-end development, or Scrum Master internship, and taking on freelance web projects. Email is the fastest way to reach me.',
+    'Looking for a UI/UX design, front-end development, or project management internship, and taking on freelance web projects. Email is the fastest way to reach me.',
   email: 'matthewrimar1102@gmail.com',
   socials: [
     {

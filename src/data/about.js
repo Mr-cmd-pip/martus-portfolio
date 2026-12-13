@@ -10,7 +10,7 @@ export const about = {
   focusItems: [
     {
       label: 'Open to internships',
-      value: 'UI/UX Design, Front-end Development, Scrum Master',
+      value: 'UI/UX Design, Front-end Development, Project Management',
     },
     {
       label: 'Open to freelance work',
