@@ -1,4 +1,4 @@
-# Matthew Martus — Portfolio
+# Matthew Rimar Martus — Portfolio
 
 Clean, grid-based portfolio. React 18 + Vite 6 + Tailwind 4 + Framer Motion + React Router, prerendered to static HTML (home and one page per project), deployed on Vercel. Light and dark themes.
 

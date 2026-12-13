@@ -4,7 +4,7 @@ export const SITE = 'https://martus-portfolio.vercel.app';
 const OG_IMAGE = `${SITE}/og-preview.png`;
 
 const HOME = {
-  title: 'Matthew Martus — Full-Stack Developer & Project Manager',
+  title: 'Matthew Rimar Martus — Full-Stack Developer & Project Manager',
   description:
     'Portfolio of Matthew Rimar Martus, a fourth-year BS Information Technology student at Cebu Institute of Technology – University. Open to internships and freelance work.',
 };
@@ -14,10 +14,10 @@ export function pageMeta(path = '/') {
   const m = path.match(/^\/work\/([^/]+)\/?$/);
   if (m) {
     const p = siteData.projects.find((x) => x.id === m[1]);
-    if (p) return { title: `${p.title} — Case study | Matthew Martus`, description: p.description, path: `/work/${p.id}` };
+    if (p) return { title: `${p.title} — Case study | Matthew Rimar Martus`, description: p.description, path: `/work/${p.id}` };
   }
   if (path === '/' || path === '') return { ...HOME, path: '/' };
-  return { title: 'Page not found | Matthew Martus', description: HOME.description, path };
+  return { title: 'Page not found | Matthew Rimar Martus', description: HOME.description, path };
 }
 
 /** Head tags that change per page. Same list is used at build time (prerender) and on the client (route changes). */

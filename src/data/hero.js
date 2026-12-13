@@ -1,6 +1,6 @@
 // Edit content here. Components never hold copy.
 export const hero = {
-  heading: 'Matthew Martus.',
+  heading: 'Matthew Rimar Martus.',
   status: 'Open to internships and freelance work',
   // Rotating roles under the name (your Q3 picks: UI/UX, front-end, bots, all-rounder). Order = rotation order.
   roles: ['UI/UX designer', 'Front-end developer', 'Bot developer', 'Scrum Master'],
