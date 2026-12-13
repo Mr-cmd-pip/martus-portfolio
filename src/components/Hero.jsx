@@ -1,11 +1,10 @@
 import { siteData } from '../data/portfolio';
 import Button from './Button';
-import GithubGraph from './GithubGraph';
 import LocalTime from './LocalTime';
 import RotatingRoles from './RotatingRoles';
 import StatusBadge from './StatusBadge';
 
-/** Type-led hero: status and local time, the name as a display headline, roles, intro, calls to action, GitHub contributions. */
+/** Type-led hero: status and local time, the name as a display headline, roles, intro, calls to action. */
 export default function Hero() {
   const { heading, status, roles, subtitle, primaryCta, secondaryCta, resumeUrl } = siteData.hero;
   const words = heading.split(' ');
@@ -24,7 +23,7 @@ export default function Hero() {
         ))}
       </h1>
       <div className="grid-12 gap-y-12">
-        <div className="reveal col-span-4 flex flex-col gap-8 sm:col-span-12 md:col-span-6" style={{ '--i': 4 }}>
+        <div className="reveal col-span-4 flex flex-col gap-8 sm:col-span-12 md:col-span-8" style={{ '--i': 4 }}>
           <RotatingRoles roles={roles} />
           <p className="t-lg max-w-[40rem] text-muted">{subtitle}</p>
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
@@ -32,9 +31,6 @@ export default function Hero() {
             <Button href={secondaryCta.href} variant="secondary" magnetic>{secondaryCta.label}</Button>
             <Button href={resumeUrl} variant="link" target="_blank" rel="noopener">Resume (PDF)</Button>
           </div>
-        </div>
-        <div className="reveal col-span-4 sm:col-span-12 md:col-span-5 md:col-start-8" style={{ '--i': 5 }}>
-          <GithubGraph />
         </div>
       </div>
     </section>
