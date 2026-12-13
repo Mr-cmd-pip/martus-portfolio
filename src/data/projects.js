@@ -7,10 +7,10 @@ export const projects = [
     tags: ['Web', 'UI/UX'], // filter chips on the Projects section
     title: 'Memora',
     role: 'Designer & Developer',
-    roleNote: 'Flashcard study flow, keyboard shortcuts',
+    roleNote: 'Design and full-stack development: notes, flashcards, spaced repetition, and AI generation',
     description:
       'AI-powered study workspace that turns notes and uploaded files into drafted flashcards and quizzes, with spaced-repetition review.',
-    stack: ['TypeScript', 'JavaScript', 'CSS'],
+    stack: ['Next.js', 'TypeScript', 'Prisma', 'SQLite', 'Google Gemini'],
     repos: [{ label: 'GitHub', url: 'https://github.com/Mr-cmd-pip/memora' }],
     screenshot: '/images/projects/memora.webp',
     screenshotAlt: 'Memora flashcard study screen',
@@ -101,10 +101,10 @@ export const projects = [
     repos: [
       {
         label: 'GitHub',
-        url: 'https://github.com/Mr-cmd-pip/information-management-2-project-management',
+        url: 'https://github.com/Mr-cmd-pip/Klase',
       },
     ],
-    screenshot: '/images/projects/klase.png',
+    screenshot: '/images/projects/klase.webp',
     screenshotAlt: 'Klase learning management system screenshot',
     liveLinks: [
       { label: 'Live Demo', url: 'https://klase-two.vercel.app/' },
@@ -155,7 +155,7 @@ export const projects = [
         url: 'https://github.com/Arvs013/CSIT327-G2-MentalEase',
       },
     ],
-    screenshot: '/images/projects/mentalease.jpg',
+    screenshot: '/images/projects/mentalease.webp',
     screenshotAlt: 'MentalEase dashboard with a daily mood log, mood history and trends, and a reflective journal',
     liveLinks: [{ label: 'Live Demo', url: 'https://mentalease-eight.vercel.app/' }],
   },

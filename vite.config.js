@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { vitePrerenderPlugin } from 'vite-prerender-plugin';
 
@@ -21,6 +21,8 @@ const sitemap = () => ({
   closeBundle() {
     const ids = [...readFileSync(new URL('./src/data/projects.js', import.meta.url), 'utf8').matchAll(/^\s+id: '([^']+)'/gm)].map((m) => m[1]);
     const urls = ['/', ...ids.map((id) => `/work/${id}`)].map((u) => `  <url><loc>https://martus-portfolio.vercel.app${u}</loc></url>`);
+    copyFileSync(new URL('./dist/404/index.html', import.meta.url), new URL('./dist/404.html', import.meta.url)); // Vercel looks for /404.html
+    rmSync(new URL('./dist/404', import.meta.url), { recursive: true }); // so /404 itself is not a 200 page
     writeFileSync(new URL('./dist/sitemap.xml', import.meta.url), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
   },
 });
@@ -32,6 +34,7 @@ export default defineConfig({
     vitePrerenderPlugin({
       renderTarget: '#root',
       prerenderScript: fileURLToPath(new URL('./src/prerender.js', import.meta.url)),
+      additionalPrerenderRoutes: ['/404'], // Vercel serves 404.html for unknown URLs
     }),
   ],
   server: {
