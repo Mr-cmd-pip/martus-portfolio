@@ -20,7 +20,7 @@ export default function Contact() {
     <Section id="contact" num="06 — Contact" title="Contact">
       <div className="grid-12 gap-y-12">
         <div className="col-span-4 flex flex-col gap-8 sm:col-span-12 md:col-span-7 lg:col-span-6">
-          <StatusBadge>Open to internships</StatusBadge>
+          <StatusBadge>Open to internships and freelance work</StatusBadge>
           <h3 className="t-h2">{contact.heading}</h3>
           <p className="t-lg text-muted">{contact.description}</p>
           <div className="flex flex-col gap-3 sm:flex-row md:flex-col lg:flex-row">
