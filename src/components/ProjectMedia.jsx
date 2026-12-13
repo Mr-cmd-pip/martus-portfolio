@@ -5,6 +5,8 @@ export default function ProjectMedia({ project, className = '', eager = false })
       {project.screenshot ? (
         <img
           src={project.screenshot}
+          srcSet={`${project.screenshot.replace('.webp', '-640.webp')} 640w, ${project.screenshot} 1200w`}
+          sizes="(min-width: 1024px) 480px, (min-width: 640px) 50vw, 100vw"
           alt={project.screenshotAlt}
           width="1200"
           height="750"

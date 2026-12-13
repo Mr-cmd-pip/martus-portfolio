@@ -20,7 +20,7 @@ const sitemap = () => ({
   apply: 'build',
   closeBundle() {
     const ids = [...readFileSync(new URL('./src/data/projects.js', import.meta.url), 'utf8').matchAll(/^\s+id: '([^']+)'/gm)].map((m) => m[1]);
-    const urls = ['/', ...ids.map((id) => `/work/${id}`)].map((u) => `  <url><loc>https://martus-portfolio.vercel.app${u}</loc></url>`);
+    const urls = ['/', ...ids.map((id) => `/work/${id}`)].map((u) => `  <url><loc>https://martus-portfolio.vercel.app${u}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>`);
     copyFileSync(new URL('./dist/404/index.html', import.meta.url), new URL('./dist/404.html', import.meta.url)); // Vercel looks for /404.html
     rmSync(new URL('./dist/404', import.meta.url), { recursive: true }); // so /404 itself is not a 200 page
     writeFileSync(new URL('./dist/sitemap.xml', import.meta.url), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
