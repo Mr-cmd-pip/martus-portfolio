@@ -4,22 +4,21 @@ import Section from './Section';
 
 const norm = (s) => s.replace(/\s+\d+(\.\d+)*$/, '').toLowerCase();
 
-/** Skills that appear in a project's stack, with the projects and the exact stack names (used to filter Projects). */
+/** Skills that appear in a project's stack, with the projects that use them. */
 function usedIn() {
   const out = [];
   for (const group of siteData.skills) {
     for (const item of group.items) {
       const projects = siteData.projects.filter((p) => p.stack.some((s) => norm(s) === item.toLowerCase()));
       if (projects.length) {
-        out.push({ item, projects, stackNames: [...new Set(projects.flatMap((p) => p.stack.filter((s) => norm(s) === item.toLowerCase())))] });
+        out.push({ item, projects });
       }
     }
   }
   return out;
 }
 
-function showProjects(stackNames) {
-  window.dispatchEvent(new CustomEvent('filter-tech', { detail: { tech: stackNames } }));
+function showProjects() {
   const el = document.getElementById('projects');
   el?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }
@@ -46,16 +45,16 @@ export default function Skills() {
         <div className="flex flex-col gap-6 border-t border-line pt-6">
           <div className="flex flex-col gap-2">
             <h3 className="t-label">Skills in action</h3>
-            <p className="t-base max-w-[40rem] text-muted">Where each skill shows up in a project's stack. Select one to filter the projects above.</p>
+            <p className="t-base max-w-[40rem] text-muted">Where each skill shows up in a project's stack. Select one to jump to the projects above.</p>
           </div>
           <ul className="flex flex-wrap gap-3">
-            {used.map(({ item, projects, stackNames }) => {
+            {used.map(({ item, projects }) => {
               const tipId = `tip-${item.replace(/\W/g, '')}`;
               return (
                 <li key={item} className="group relative">
                   <button
                     type="button"
-                    onClick={() => showProjects(stackNames)}
+                    onClick={() => showProjects()}
                     aria-describedby={tipId}
                     className="flex min-h-24 min-w-28 flex-col items-start justify-between gap-4 border border-control p-4 text-left transition-colors duration-150 hover:bg-surface"
                   >
