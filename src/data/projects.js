@@ -50,14 +50,26 @@ export const projects = [
     tags: ['Web'], // filter chips on the Projects section
     title: 'Japlearn 2.0',
     role: 'Project Manager',
-    roleNote: 'SRS/SDD documentation, background study',
+    team: 'Team of 5, including me',
     timeline: 'Feb – Dec 2026',
-    description: 'Gamified Japanese language learning platform.',
-    deliverables: ['SRS / SDD', 'Project Management'],
+    description:
+      'Gamified Japanese learning platform: an Android student app, a web portal for teachers and admins, and a Spring Boot backend.',
+    problem:
+      'JapLearn 2.0 is the second iteration of a Japanese learning app, built for IT411 Capstone 2. The MVP was validated by 29 Nihongo students and one instructor (Sep 23 – Oct 4, 2026) against three SMART goals: situational communication at 84% (target 80%), politeness recognition at 81% (target 75%), and conversational response at 73%, below its 75% target. That miss became the main refactoring priority.',
+    solution:
+      'As Project Manager and team leader, I was responsible for planning, the risk list, the project management plan (SPMP), and the budget. The plan ran on a weekly team meeting and a weekly adviser consultation, with the risk list scored by probability and impact in a shared Google Sheet. After validation, the team re-baselined the scope and refactored the requirements and design around a proficiency-based conversational progression, while documentation, implementation, and testing ran in parallel to meet the midterm date. The team of five built a React Native Android app, a React teacher and admin portal, and a Spring Boot and MongoDB backend, and coordinated through Discord, Messenger, shared docs and spreadsheets, and GitHub.',
+    result:
+      'The final validation (Nov 13 – Dec 4, 2026; 32 students and 1 Nihongo instructor) met all 11 success criteria. First-attempt accuracy was 86.7% for situational communication (target 80%), 84.9% for conversational response (target 75%, up from 73% in the MVP), and 81.6% for politeness recognition (target 75%). All 81 automated backend tests passed. The weak spots were also recorded: the student SUS score was 68.67, only 0.67 above the benchmark, and just 40% of QuackResponse attempts were completed. Released as v1.1.0, with the teacher and admin portal live at portal.japlearn.com.',
+    deliverables: ['SPMP', 'Risk list', 'Budget'],
     // TODO: Add technologies used in Japlearn 2.0 (stack is empty until then)
     stack: [],
-    // TODO: Add GitHub repository URL if public (this link is a Google Drive file, not a repo)
-    repos: [{ label: 'Project files (Drive)', url: 'https://drive.google.com/file/d/1J_y4LAMxgdjdmWUaP3kWoE76tfKLxgQu/view?usp=sharing' }],
+    repos: [
+      { label: 'Project documents (SPMP, SRS, SDD)', url: 'https://drive.google.com/drive/folders/16Q0awf0e3DDL9vjNH2xjpk--ptdd4B_h?usp=drive_link' },
+      { label: 'Final validation results', url: 'https://drive.google.com/drive/folders/1xI0DkkxARWO79kK2XbETept8tRe99Gqs?usp=drive_link' },
+      { label: 'Android app', url: 'https://github.com/rychfghg/JapLearn-2.0' },
+      { label: 'Teacher & Admin Portal', url: 'https://github.com/rychfghg/Japlearn-Website' },
+      { label: 'Backend API', url: 'https://github.com/rychfghg/JapLearn2.0' },
+    ],
     screenshot: '/images/projects/japlearn.webp',
     screenshotAlt: 'Japlearn 2.0 platform screenshot',
     liveLinks: [
