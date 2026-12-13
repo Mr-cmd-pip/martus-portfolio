@@ -99,7 +99,7 @@ export const projects = [
       },
     ],
     screenshot: '/images/projects/klase.webp',
-    screenshotAlt: 'Klase learning management system screenshot',
+    screenshotAlt: 'Klase features: courses, assignments and grading, quizzes, study planner, flashcards and study groups, and messaging',
     liveLinks: [
       { label: 'Live Demo', url: 'https://klase-two.vercel.app/' },
       {
