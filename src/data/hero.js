@@ -2,18 +2,23 @@
 export const hero = {
   heading: 'Matthew Rimar Martus.',
   status: 'Open to internships and freelance work',
-  // Rotating roles under the name. Order = rotation order.
-  roles: ['UI/UX designer', 'Front-end developer', 'Project Management'],
+  headline: 'I design. I build. I lead.',
+  // The three career directions, always visible.
+  focus: ['Front-End Development', 'UI/UX Design', 'Project Management'],
   subtitle:
-    'Fourth-year BS Information Technology student at Cebu Institute of Technology – University. I design interfaces, build front ends, and lead teams through project management.',
-  // TODO: Add 2–3 true, verifiable proof points as { label, value } entries.
-  highlights: [],
+    'Fourth-year BS Information Technology student at Cebu Institute of Technology – University, focused on designing intuitive digital experiences, building functional web applications, and coordinating teams to deliver meaningful software.',
+  // Project id from projects.js shown beside the headline.
+  featuredProject: 'waypointr',
   primaryCta: {
-    label: 'View projects',
+    label: 'View selected work',
     href: '/projects',
   },
   secondaryCta: {
-    label: 'Get in touch',
+    label: 'View resume',
+    href: '/Matthew-Rimar-Martus-Resume.pdf',
+  },
+  tertiaryCta: {
+    label: 'Contact',
     href: '/contact',
   },
   resumeUrl: '/Matthew-Rimar-Martus-Resume.pdf',
