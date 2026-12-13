@@ -1,0 +1,168 @@
+// Case-study copy, keyed by project id. Every sentence here is backed by a repo, a test run, or a document the author owns.
+// Every field is optional; a section with no data is not rendered.
+//   overview: string | goals: string[]
+//   contributions: { designed, developed, managed, others }: string[] each
+//   process: [{ title, text }] | challenges: [{ challenge, solution }]
+//   results: string[] | limits: string[] (honest scope notes)
+//   gallery: [{ src, alt, caption, portrait? }]
+export const caseStudies = {
+  waypointr: {
+    overview:
+      'Getting around Cebu by jeepney, bus, or ferry usually means asking people which route to take. WayPointr puts the routes on one map and plans a trip between two places, including transfers and ferry legs between Cebu and Bohol.',
+    goals: [
+      'Browse every route on a map without an account or a backend',
+      'Plan a trip from point A to point B across jeepney, modern jeepney, bus, provincial bus, and ferry',
+      'Be honest about uncertainty: estimates are labelled "est." and unverified fares are marked',
+      'Work on a phone and keep working with a poor connection',
+    ],
+    contributions: {
+      designed: ['Layout of the map, route browser, trip planner, and terminals views, with a bottom sheet on mobile', 'Light and dark themes checked by a contrast audit script'],
+      developed: [
+        'Trip planner: graph, heap, schedule, and fare modules, covered by unit tests',
+        'Map and route layers with MapLibre GL',
+        'Data pipeline that turns OpenStreetMap exports into static JSON the app loads',
+        'Installable PWA with a service worker; hash routing so it runs on GitHub Pages',
+        'GitHub Actions workflow that runs typecheck, tests, and build',
+      ],
+      others: ['Solo project: all 12 commits are mine (Nov 28 – Dec 3, 2026)'],
+    },
+    process: [
+      { title: 'Data first', text: 'Route and stop data comes from OpenStreetMap and is generated into static files, so the app needs no server. The current snapshot has 154 routes, 2,727 stops, 186 places, and 4,011 landmarks (generated Dec 2, 2026, ODbL 1.0).' },
+      { title: 'Planner as pure modules', text: 'The planner is split into a graph, a priority queue, a schedule model, and a fare model, so each piece can be tested without a browser.' },
+      { title: 'Ship with checks', text: 'CI runs the typecheck, the test suite, and the production build on every push. A separate script audits colour contrast.' },
+    ],
+    challenges: [
+      { challenge: 'Fares are not fully known for every mode', solution: 'Jeepney and bus fares use the LTFRB matrix effective Sep 28, 2026. Ferry and city-bus fares are marked unverified in the interface, and a "Report a correction" link is on the page.' },
+      { challenge: 'Travel times are estimates, not timetables', solution: 'Every time the planner produces is labelled "est." so it is never read as a schedule.' },
+      { challenge: 'A small control panel on a phone', solution: 'On mobile the map takes the full screen and the controls sit in a draggable bottom sheet with four tabs: Routes, Plan, Terminals, Saved.' },
+    ],
+    results: [
+      '119 unit tests across 14 test files pass; the typecheck is clean; the contrast audit reports 0 failures (run Dec 13, 2026)',
+      'Live demo plans real trips, for example SM City Cebu to Tubigon Transport Terminal with three options and a ferry leg',
+    ],
+    limits: ['The map library and its worker are large, so first load on a slow phone is heavy. Improving that is the next planned change.'],
+    gallery: [
+      { src: '/images/projects/waypointr.webp', alt: 'WayPointr map of Cebu transit routes with the route list sidebar', caption: 'Route browser' },
+      { src: '/images/projects/waypointr-plan.webp', alt: 'WayPointr trip plan from SM City Cebu to Tubigon Transport Terminal showing three options and the ferry leg on the map', caption: 'Trip planner' },
+      { src: '/images/projects/waypointr-mobile.webp', alt: 'WayPointr on a phone: map above, a bottom sheet with the trip planner form below', caption: 'Mobile layout', portrait: true },
+    ],
+  },
+
+  'japlearn-2': {
+    overview:
+      'Japlearn 2.0 is the second iteration of a Japanese learning platform, built for the IT411 Capstone 2 course by a team of five. I was the Project Manager.',
+    contributions: {
+      managed: [
+        'Project management plan (SPMP): scope, milestones, roles, and communication plan',
+        'Risk register with probability and impact scoring, kept in a shared Google Sheet; I am the owner of the three listed risks',
+        'Budget',
+        'Weekly team meeting and weekly adviser consultation',
+        'Re-baselined the plan after the MVP validation results',
+      ],
+      others: ['The other four members covered front end, back end, UI/UX, documentation, and QA/testing, per the SPMP role table'],
+    },
+    process: [
+      { title: 'Initiation to MVP', text: 'Project initiation on Apr 28, 2026; MVP development and deployment by May 29.' },
+      { title: 'MVP validation', text: 'Sep 23 – Oct 4, 2026 with 29 students and one instructor. Conversational response scored 73% against a 75% target, so it became the main refactoring priority.' },
+      { title: 'Re-plan', text: 'Findings were due Oct 12; the refactor and the updated SRS, SDD, and SPMP followed by Oct 17.' },
+      { title: 'Final validation', text: 'Planned for Nov 9–20, run Nov 13 – Dec 4, 2026 with 32 students and one instructor. Final defense was scheduled for Dec 11–12.' },
+    ],
+    challenges: [
+      { challenge: 'Conversational accuracy below target at the MVP stage (risk R1)', solution: 'The team shifted requirements and design toward a proficiency-based conversational progression, then re-validated.' },
+      { challenge: 'Validation participant availability (risk R2) and the deadline (risk R3)', solution: 'Final validation was planned for Nov 9–20 and ran Nov 13 – Dec 4. Documentation, implementation, and testing ran in parallel to hold the defense date.' },
+    ],
+    limits: ['I did not write the production code. My contribution is planning, risk, budget, and coordination. Team documents are linked on this page; teammate names are left out on purpose.'],
+  },
+
+  klase: {
+    overview:
+      'Klase is a learning management system with three roles (student, instructor, administrator) built for an Information Management 2 course. I worked on the interface and on the app itself.',
+    goals: [
+      'Cover the original five requirements: authentication, course management, enrollment, assignment submission, and discussion forums',
+      'Give each role its own dashboard',
+      'Match the interface to the "Redesign" frames in the Figma file',
+    ],
+    contributions: {
+      designed: ['The "Redesign" UI in Figma that the current app follows (the repo README points to it)'],
+      developed: ['Teacher dashboard and the welcome page in the first build (task assignments in the team Gantt chart)'],
+      others: ['Teammates owned authentication, the student dashboard, and other modules in the first build'],
+    },
+    process: [
+      { title: 'Plan', text: 'Functional requirements document, a Gantt chart with an owner per task, and an entity relationship diagram in Figma, all kept with the repo.' },
+      { title: 'Build', text: 'Django 5.1 with Bootstrap and custom CSS, PostgreSQL in production. The scope grew from five requirements to quizzes, flashcards, a planner, study groups, messaging, support tickets, and an administration area.' },
+      { title: 'Design parity QA', text: 'A pass that compared the live pages with the Figma frames for copy, button alignment, and error pages.' },
+    ],
+    results: [
+      'Button alignment checked on 45 pages at 1440, 768, and 390 px: no misaligned groups in the shared button component',
+      'All 7 error pages checked at 1440 and 390 px: no overflow',
+      'Test suite of 275 tests passed at the time of that QA pull request',
+    ],
+    limits: ['A few Figma designs have no matching screen yet; the known gaps are listed in the pull requests.'],
+  },
+
+  readkomi: {
+    overview:
+      'ReadKomi is an ad-free reader for manga, manhwa, and manhua that uses the public MangaDex API. It is an unofficial, non-commercial client.',
+    goals: [
+      'Fast browsing and a comfortable reader on desktop and mobile',
+      'Follow MangaDex usage rules instead of hammering the API',
+      'Keep a library and history on the device without accounts',
+    ],
+    contributions: {
+      designed: ['Browse, series, and reader screens with filters, light/dark theme, and three reader modes'],
+      developed: [
+        'Server-side proxy routes so the browser never calls MangaDex directly',
+        'Token-bucket rate limit of about 5 requests per second and a 35-per-minute limit on at-home lookups',
+        'Per-request Content-Security-Policy with a script nonce, plus security headers',
+        'Library and reading history in localStorage',
+        'Mature content hidden by default and a blocklist for takedown requests',
+      ],
+      others: ['Solo project: all 8 commits are mine (Nov 19 – Dec 9, 2026)'],
+    },
+    challenges: [
+      { challenge: 'Using a third-party API responsibly', solution: 'Rate limiting, route-specific caching, a descriptive User-Agent, and reporting results to MangaDex@Home.' },
+      { challenge: 'A proxy that could fetch arbitrary URLs', solution: 'IDs and parameters are validated, and the page proxy only fetches from MangaDex@Home hosts.' },
+    ],
+    results: ['20 unit tests in 5 files pass (validation, proxy headers, URL builder, rate limiter, theme)'],
+    gallery: [
+      { src: '/images/projects/readkomi-browse.webp', alt: 'ReadKomi browse page with filters on the left and a grid of manga covers', caption: 'Browse' },
+      { src: '/images/projects/readkomi-series.webp', alt: 'ReadKomi series page with cover, synopsis, tags, and chapter list', caption: 'Series page' },
+    ],
+  },
+
+  memora: {
+    overview:
+      'Memora is a study workspace: write notes, turn notes or uploaded files into drafted flashcards, and review them with spaced repetition.',
+    goals: [
+      'Keep the AI as a helper: its output is always a preview that I approve before anything is saved',
+      'Calm, readable interface for long study sessions',
+      'Share notes and decks without making anything public by accident',
+    ],
+    contributions: {
+      designed: ['Design system built around an index-card identity, documented in the repo', 'Study, review, dashboard, and community screens'],
+      developed: [
+        'Notes editor with Markdown and autosave; decks and cards; study modes',
+        'Spaced repetition: an SM-2 variant with four confidence ratings',
+        'AI generation with Google Gemini and an automatic Claude fallback, with per-user limits and a usage log',
+        'Uploads (PDF, Word, PowerPoint, Markdown, text, images, ZIP) checked by content, up to 4 MB',
+        'Private, unlisted, and public sharing, explore, ratings, reports, and moderation tools',
+      ],
+      others: ['Solo project: 72 commits, Dec 3 – Dec 10, 2026'],
+    },
+    challenges: [
+      { challenge: 'AI providers fail or refuse', solution: 'Requests go to Gemini first, then its cheaper model, then Claude. Refusals and safety blocks are never retried on another provider.' },
+      { challenge: 'Long documents', solution: 'Each request is capped at 60,000 characters and longer files are processed by page range, never silently truncated.' },
+    ],
+    results: ['271 tests across 26 files pass (5 live-AI tests are skipped without API keys)', 'A written audit and a design-system guide live in the repository'],
+  },
+
+  mentalease: {
+    overview:
+      'MentalEase is a mental wellness web app: a daily mood log, mood history, a reflective journal, and a community feed. It was built by a team of six for a course project.',
+    contributions: {
+      managed: ['Scrum Master for the team of six (three developers, a Product Owner, a Business Analyst, and me)'],
+      others: ['Developers built the Django and Supabase application'],
+    },
+    limits: ['I do not have sprint records for this project, so this page does not claim sprint counts or velocity.'],
+  },
+};
