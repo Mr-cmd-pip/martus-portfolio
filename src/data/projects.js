@@ -2,6 +2,23 @@
 // Per project: categories (Front-End Development, UI/UX Design, Project Management, Full-Stack Development). Optional: problem, solution, result, team, timeline. Fields you leave out are simply not shown. Add only true ones.
 export const projects = [
   {
+    id: 'resolve',
+    year: '2026',
+    accent: '#F59E0B', // card glow and highlights
+    categories: ['Full-Stack Development'], // filter chips; the first one is the label on the card
+    title: 'Resolve',
+    role: 'Solo Project',
+    mode: 'solo', // shelf badge: 'solo' | 'team'
+    roleNote: 'Incident lifecycle, SLA engine, roles, and database-enforced rules',
+    description:
+      'IT service desk with incidents, SLA clocks, a service catalog, assets, reports, and a knowledge base. Lifecycle, privacy, and tenant isolation rules are enforced in Postgres and tested.',
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'PostgreSQL', 'Playwright'],
+    repos: [{ label: 'GitHub', url: 'https://github.com/Mr-cmd-pip/Resolve' }],
+    screenshot: '/images/projects/resolve.webp',
+    screenshotAlt: 'Resolve service desk dashboard',
+    liveLinks: [{ label: 'Live Demo', url: 'https://resolve-ruby-ten.vercel.app' }],
+  },
+  {
     id: 'memora',
     year: '2026',
     accent: '#7C8CFF', // card glow and highlights
