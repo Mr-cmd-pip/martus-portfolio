@@ -16,7 +16,7 @@ export const projects = [
     repos: [{ label: 'GitHub', url: 'https://github.com/Mr-cmd-pip/Resolve' }],
     screenshot: '/images/projects/resolve.webp',
     screenshotAlt: 'Resolve service desk dashboard',
-    liveLinks: [{ label: 'Live Demo', url: 'https://resolve-ruby-ten.vercel.app' }],
+    liveLinks: [{ label: 'Live Demo', url: 'https://resolve-live.vercel.app/' }],
   },
   {
     id: 'memora',

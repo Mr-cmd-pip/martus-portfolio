@@ -6,6 +6,55 @@
 //   results: string[] | limits: string[] (honest scope notes)
 //   gallery: [{ src, alt, caption, portrait? }]
 export const caseStudies = {
+  resolve: {
+    overview:
+      'Resolve is an IT service desk in the spirit of ServiceNow and Jira Service Management: incidents, assignment groups, SLA clocks, a service catalog, assets, reports, and a knowledge base. It is a portfolio project with no real users and only fictional data. Its point is that the rules that matter (who sees which ticket, which status changes are legal, what a business-hours deadline means) are correct and provable, not just plausible in the interface.',
+    goals: [
+      'Enforce lifecycle, privacy, and tenant isolation in the database, so a modified client cannot bypass them',
+      'Compute SLA deadlines across time zones, holidays, and pauses, and check them against a second implementation',
+      'Keep requesters away from internal work notes and from other organisations',
+      'Be reviewable with no setup, through a demo mode that never touches live data',
+    ],
+    contributions: {
+      designed: ['Service desk screens: dashboard, sortable incident table, Kanban board where invalid moves are not offered, ticket page, and a phone layout', 'Light and dark themes, checked with an automated accessibility scan'],
+      developed: [
+        'Postgres rules: row-level security, triggers, and privileges for the incident lifecycle, priority matrix, version lock, and credential rejection',
+        'SLA engine in SQL with IANA time zones, holidays, pause and resume, run every minute by pg_cron, cross-checked against a TypeScript copy',
+        'Service catalog with approvals and fulfilment, in-app notifications, attachments in a private bucket, assets, and reports',
+        'A Repo interface with a Supabase implementation and a browser-only demo implementation',
+        'React, TypeScript, Tailwind, and TanStack Query and Table front end, deployed on Vercel',
+      ],
+      others: ['Solo project'],
+    },
+    process: [
+      { title: 'Phased build', text: 'MVP, then a real backend and auth, an SLA engine, a security review, browser tests, UI refinement, and deployment readiness. The catalog, approvals, notifications, attachments, reports, assets, and people management came after, built the same way.' },
+      { title: 'Test against a real database', text: 'Database tests run the migrations in PGlite (PostgreSQL compiled to WASM) and switch roles the way Supabase does. Writing tests against each layer before fixing it was the most productive habit in the project.' },
+      { title: 'One UI, two backends', text: 'The same screens run on Supabase or on sample data in the browser. Demo mode has its own cache and a visible banner so it cannot show live data.' },
+    ],
+    challenges: [
+      { challenge: 'The first database version had real defects', solution: 'The baseline tests failed 15 of 33. One blocker: no user could create an incident, because the numbering trigger was blocked by row-level security on its own counter. The version lock could also be bypassed by omitting a column. All were fixed and kept as regression tests.' },
+      { challenge: 'A cached ticket could leak between accounts', solution: 'Browser tests showed the demo query cache was shared, so one account\'s internal work notes could appear for the next sign-in. The cache is now separate per account.' },
+      { challenge: 'A NULL role silently skipped a guard', solution: 'In one function a user with no role made the check NULL, and IF NULL does not raise, so an administrator of another organisation could have moved a task. Fixed with an explicit coalesce, and every other guard was re-read for the same pattern.' },
+      { challenge: 'Earlier claims about the asset tables were wrong', solution: 'Reading the policies showed any agent could write or delete assets. Writes are now locked, with a guard trigger and assign and return functions.' },
+    ],
+    results: [
+      '372 unit and database tests, and 63 browser scenarios on Chromium, Firefox, and WebKit with an axe-core scan; 204 passed, 0 failed against the production build',
+      'Schema of 37 tables, 59 row-level security policies, 45 triggers, and 12 migrations',
+      'SQL and TypeScript SLA results match on shared cases for Singapore, Manila, London, New York, Sydney, and DST gaps and overlaps',
+    ],
+    limits: [
+      'No real users or traffic; all data is fictional and nothing here estimates business impact.',
+      'Database tests run on PGlite with stubbed auth and storage, not on Supabase itself, and no screen-reader session has been done.',
+      'In-app notifications only, no email; the phone layout scrolls the incident table sideways; the live Supabase smoke checks cannot currently be rerun because that dev project was deleted.',
+    ],
+    gallery: [
+      { src: '/images/projects/resolve.webp', alt: 'Resolve service desk dashboard', caption: 'Dashboard' },
+      { src: '/images/projects/resolve-board.webp', alt: 'Resolve Kanban board with lifecycle rules', caption: 'Kanban board' },
+      { src: '/images/projects/resolve-ticket.webp', alt: 'Resolve ticket page', caption: 'Ticket page' },
+      { src: '/images/projects/resolve-mobile.webp', alt: 'Resolve on a phone', caption: 'Mobile layout', portrait: true },
+    ],
+  },
+
   waypointr: {
     overview:
       'Getting around Cebu by jeepney, bus, or ferry usually means asking people which route to take. WayPointr puts the routes on one map and plans a trip between two places, including transfers and ferry legs between Cebu and Bohol.',
