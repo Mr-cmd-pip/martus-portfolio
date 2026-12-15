@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96.2 26" role="img" aria-label="MRM">
+  <title>MRM</title>
+  <style>
+    .m { fill: #14110D; }
+    @media (prefers-color-scheme: dark) { .m { fill: #FAF8F3; } }
+  </style>
+  <g class="m">
+    <path d="M0 26V0H5.8L14.5 15.4L23.2 0H29V26H23.8V9.3L16.1 22.6H12.9L5.2 9.3V26H0Z"/>
+    <path fill-rule="evenodd" transform="translate(36 0)" d="M0 0H13C19.6 0 23.5 3.6 23.5 8.6C23.5 12.3 21.5 15 18.2 16.2L24.2 26H18L12.8 17.3H5.8V26H0ZM5.8 4.6V12.9H12.6C15.8 12.9 17.7 11.3 17.7 8.7C17.7 6.2 15.8 4.6 12.6 4.6Z"/>
+    <path transform="translate(67.2 0)" d="M0 26V0H5.8L14.5 15.4L23.2 0H29V26H23.8V9.3L16.1 22.6H12.9L5.2 9.3V26H0Z"/>
+  </g>
+</svg>
