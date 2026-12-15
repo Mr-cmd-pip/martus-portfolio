@@ -106,7 +106,7 @@ for (const [b, type, opts] of targets) {
     await page.locator('[aria-label="Leadership roles"] a').first().click(); await page.waitForURL(/\/work\//, { timeout: 4000 }); return true;
   });
   await t('unknown URL shows branded 404', async () => { await page.goto(BASE + '/work/nope', { waitUntil: 'networkidle' }); return (await page.locator('h1').innerText()).length > 0; });
-  const introDone = () => document.documentElement.dataset.intro === undefined && !document.querySelector('.z-\\[999\\]') && !document.getElementById('app-shell').inert && !document.getElementById('app-shell').style.transform && getComputedStyle(document.documentElement).overflow !== 'hidden' && getComputedStyle(document.querySelector('header')).opacity === '1';
+  const introDone = () => document.documentElement.dataset.intro === undefined && !document.querySelector('.z-\\[999\\]') && !document.getElementById('app-shell').inert && !document.getElementById('app-shell').style.transform && getComputedStyle(document.documentElement).overflow !== 'hidden' && getComputedStyle(document.querySelector('header')).opacity === '1' && getComputedStyle(document.querySelector('h1')).opacity === '1';
   await t('intro: plays on load, hands the page back, and plays again on every reload', async () => {
     const c2 = await browser.newContext({ viewport: { width: 1280, height: 800 }, ...opts });
     const p2 = await c2.newPage();

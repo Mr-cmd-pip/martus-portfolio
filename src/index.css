@@ -178,13 +178,14 @@ html[data-intro="playing"] #app-shell, html[data-intro="expand"] #app-shell, htm
   position: relative; z-index: 1001; height: 100dvh; overflow: hidden; transform-origin: 50% 50dvh; background: var(--c-bg); will-change: transform;
 }
 html[data-intro="playing"], html[data-intro="expand"], html[data-intro="settle"] { overflow: hidden; scrollbar-gutter: stable; }
-html[data-intro] [data-intro-hide] { opacity: 0; }
+html[data-intro] [data-intro-hide], html[data-intro] [data-intro-name] { opacity: 0; } /* the intro carries the name until it lands on the headline */
 html[data-intro] [data-intro-hide="rise"] { transform: translateY(12px); }
 html[data-intro="settle"] [data-intro-hide] {
   opacity: 1; transform: none;
   transition: opacity 450ms var(--ease-entrance) calc(var(--ii, 0) * 60ms), transform 450ms var(--ease-entrance) calc(var(--ii, 0) * 60ms);
 }
-html[data-intro="pending"] [data-intro-hide] { animation: intro-failsafe 1ms 3.5s forwards; }
+html[data-intro="settle"] [data-intro-name] { opacity: 1; transition: opacity 120ms linear; }
+html[data-intro="pending"] [data-intro-hide], html[data-intro="pending"] [data-intro-name] { animation: intro-failsafe 1ms 3.5s forwards; }
 html[data-intro="reduced"] #app-shell { animation: intro-fade 300ms ease both; }
 @keyframes intro-failsafe { to { opacity: 1; transform: none; } }
 @keyframes intro-fade { from { opacity: 0; } }

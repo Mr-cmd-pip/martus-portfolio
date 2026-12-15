@@ -1,31 +1,37 @@
 import { useEffect, useRef, useState } from 'react';
 import { animate, motion, useMotionValue } from 'framer-motion';
 import { getLenis } from '../scroll';
+import { siteData } from '../data/portfolio';
 import { MARK_HEIGHT, MARK_LETTERS, MARK_WIDTH } from './markPaths';
 
 // Tune the feel here. Times are seconds from the start of the intro.
 const INTRO = {
-  name: 'Matthew Rimar Martus',
   readyCap: 0.8, // max wait for fonts before starting anyway
   hardStop: 4, // safety: the page is always handed back by now
   ease: [0.76, 0, 0.24, 1], // movement
   soft: [0.16, 1, 0.3, 1], // fades and entrances
   // The initials become the name: the logo's M, R, M glide to where those letters sit in the name
   // while the other letters rise in around them, then the logo letters hand over to the typeset ones.
-  anchors: [0, 8, 14], // indexes of M, R, M in the name
   logo: { at: 0.4, dur: 0.6, from: 0.95 },
   split: { at: 0.95, dur: 0.6 },
   fill: { at: 1.05, stagger: 0.012, dur: 0.25, rise: 10 }, // the other letters, one at a time, left to right
   handoff: { at: 1.5, dur: 0.2 },
-  name_: { outAt: 1.8, outDur: 0.2 },
-  frame: { fadeAt: 1.95, fadeDur: 0.25, expandAt: 2.0, expandDur: 0.7, radius: 14, hairline: 1.25 },
-  settleAt: 2.7, // hero elements stagger in (CSS), then the intro ends
+  // The typeset name is one object all the way: it settles into the window's headline spot, follows it while the window grows,
+  // and trades places with the real headline at the end.
+  dock: { at: 1.85, dur: 0.55 },
+  stage: { share: 0.4, max: 560, phoneShare: 0.62 }, // width of the name on the stage, as a share of the viewport
+  frame: { fadeAt: 1.85, fadeDur: 0.3, expandAt: 2.0, expandDur: 0.7, radius: 14, hairline: 1.25 },
+  settleAt: 2.7, // the name hands over to the real headline, hero elements stagger in (CSS), then the intro ends
   endAfter: 0.9,
   // Starting size of the window, as a share of the viewport (same aspect ratio as the screen)
   startScale: { desktop: 0.32, tablet: 0.42, phone: 0.56 },
 };
 
 const wait = (s) => new Promise((r) => setTimeout(r, s * 1000));
+/** Index in the flat letter list where word wi starts, and the first letter of each of the first three words (M, R, M). */
+const wordStart = (words, wi) => words.slice(0, wi).reduce((n, w) => n + [...w].length, 0);
+const anchorIndexes = (words) => [0, 1, 2].map((wi) => wordStart(words, wi));
+
 /** Logo height in px: matches clamp(2rem, 6vw, 3.75rem). */
 const logoHeight = () => Math.min(Math.max(32, window.innerWidth * 0.06), 60);
 const startScale = () => (innerWidth >= 1024 ? INTRO.startScale.desktop : innerWidth >= 640 ? INTRO.startScale.tablet : INTRO.startScale.phone);
@@ -42,10 +48,13 @@ export default function HeroIntro() {
   const letters = useRef([]);
   const logoEls = useRef([]);
   const nameRef = useRef(null);
+  const heading = siteData.hero.heading;
+  const words = heading.split(' ');
   const cover = useMotionValue(1);
   const logoOpacity = useMotionValue(0);
   const logoScale = useMotionValue(INTRO.logo.from);
   const nameOpacity = useMotionValue(1);
+  const dock = useMotionValue(0);
   const split = useMotionValue(0);
   const handoff = useMotionValue(0);
   const skipOpacity = useMotionValue(0);
@@ -98,37 +107,62 @@ export default function HeroIntro() {
     const anims = [];
     const at = (s, fn) => timers.push(setTimeout(fn, s * 1000));
     const go = (mv, to, opts) => anims.push(animate(mv, to, opts));
-    const { logo, name_: name, frame } = INTRO;
+    const { logo, frame } = INTRO;
     // (subs is declared above; the letter handlers below are added to it)
 
     // Logo fades in, tight and centered
     go(logoOpacity, [0, 1], { duration: logo.dur, delay: logo.at, ease: INTRO.soft });
     go(logoScale, [logo.from, 1], { duration: logo.dur, delay: logo.at, ease: INTRO.soft });
 
-    // Where each logo letter has to go: the matching letter in the typeset name (cap height and baseline measured, not guessed)
-    const vw = window.innerWidth;
-    const k = logoHeight() / MARK_HEIGHT;
+    // The name is the hero headline's twin: same style and width, so it can land exactly on it.
+    const h1 = document.querySelector('#app-shell h1');
     const nameEl = nameRef.current;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const rects = letters.current.map((el) => el.getBoundingClientRect());
+    const box = rects.reduce((u, r) => ({ l: Math.min(u.l, r.left), t: Math.min(u.t, r.top), r: Math.max(u.r, r.right), b: Math.max(u.b, r.bottom) }), { l: 1e9, t: 1e9, r: -1e9, b: -1e9 });
+    const natW = box.r - box.l;
+    const natH = box.b - box.t;
+    const stageS = (vw >= 640 ? Math.min(vw * INTRO.stage.share, INTRO.stage.max) : vw * INTRO.stage.phoneShare) / natW;
+    const stageX = vw / 2 - (box.l + natW / 2) * stageS;
+    const stageY = vh / 2 - (box.t + natH / 2) * stageS;
+    // Stage: centered and small. Docked: on the headline, at whatever scale the page window has right now.
+    const place = () => {
+      const d = dock.get();
+      const h = h1.getBoundingClientRect();
+      const ss = scale.get();
+      nameEl.style.transform = `translate(${stageX + (h.left - stageX) * d}px, ${stageY + (h.top - stageY) * d}px) scale(${stageS + (ss - stageS) * d})`;
+    };
+    place();
+    let raf;
+    const loop = () => { place(); raf = requestAnimationFrame(loop); };
+    raf = requestAnimationFrame(loop);
+    subs.push(() => cancelAnimationFrame(raf));
+
+    // Where each logo letter has to go: the first letter of each of the first three words (cap height and baseline measured, not guessed)
+    const k = logoHeight() / MARK_HEIGHT;
     const cs = getComputedStyle(nameEl);
     const ctx = document.createElement('canvas').getContext('2d');
     ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
     const mt = ctx.measureText('M');
-    const capH = mt.actualBoundingBoxAscent;
-    const fontH = mt.fontBoundingBoxAscent + mt.fontBoundingBoxDescent;
-    const moves = INTRO.anchors.map((idx, j) => {
+    const capH = mt.actualBoundingBoxAscent * stageS;
+    const anchorIdx = anchorIndexes(words);
+    const moves = anchorIdx.map((idx, j) => {
       const a = letters.current[idx].getBoundingClientRect();
       const l = MARK_LETTERS[j];
       const targetX = a.left + a.width / 2;
-      const targetY = a.top + (a.height - fontH) / 2 + mt.fontBoundingBoxAscent - capH / 2;
-      return { dx: targetX - (vw / 2 + (l.x + l.w / 2 - MARK_WIDTH / 2) * k), dy: targetY - window.innerHeight / 2, s: capH / logoHeight() };
+      const targetY = a.top + mt.fontBoundingBoxAscent * stageS - capH / 2; // inline letters: the rect starts at the top of the font's ascent
+      return { dx: targetX - (vw / 2 + (l.x + l.w / 2 - MARK_WIDTH / 2) * k), dy: targetY - vh / 2, s: capH / logoHeight() };
     });
     subs.push(split.on('change', (p) => moves.forEach((m, j) => { logoEls.current[j].style.transform = `translate(${m.dx * p}px, ${m.dy * p}px) scale(${1 + (m.s - 1) * p})`; })));
-    subs.push(handoff.on('change', (h) => INTRO.anchors.forEach((idx, j) => { logoEls.current[j].style.opacity = 1 - h; letters.current[idx].style.opacity = h; })));
+    subs.push(handoff.on('change', (h) => anchorIdx.forEach((idx, j) => { logoEls.current[j].style.opacity = 1 - h; letters.current[idx].style.opacity = h; })));
     go(split, [0, 1], { duration: INTRO.split.dur, delay: INTRO.split.at, ease: INTRO.ease });
     go(handoff, [0, 1], { duration: INTRO.handoff.dur, delay: INTRO.handoff.at, ease: 'linear' });
     // The other letters rise in around them, left to right
-    letters.current.forEach((el, i) => el && !INTRO.anchors.includes(i) && go(el, { opacity: [0, 1], y: [INTRO.fill.rise, 0] }, { duration: INTRO.fill.dur, delay: INTRO.fill.at + i * INTRO.fill.stagger, ease: INTRO.soft }));
-    go(nameOpacity, 0, { duration: name.outDur, delay: name.outAt, ease: INTRO.soft });
+    letters.current.forEach((el, i) => el && !anchorIdx.includes(i) && go(el, { opacity: [0, 1], top: [INTRO.fill.rise, 0] }, { duration: INTRO.fill.dur, delay: INTRO.fill.at + i * INTRO.fill.stagger, ease: INTRO.soft }));
+    // Dock into the window's headline spot, then trade places with the real headline
+    go(dock, [0, 1], { duration: INTRO.dock.dur, delay: INTRO.dock.at, ease: INTRO.ease });
+    go(nameOpacity, 0, { duration: 0.12, delay: INTRO.settleAt, ease: 'linear' });
     // The page appears in its small window, then grows to the full viewport as the corners straighten
     go(shellOpacity, [0, 1], { duration: frame.fadeDur, delay: frame.fadeAt, ease: INTRO.soft });
     go(scale, [startScale(), 1], { duration: frame.expandDur, delay: frame.expandAt, ease: INTRO.ease });
@@ -185,11 +219,15 @@ export default function HeroIntro() {
             );
           })}
         </motion.div>
-        <motion.p ref={nameRef} className="absolute whitespace-pre font-display text-[clamp(1.25rem,5.2vw,3rem)] font-medium leading-none tracking-tight" style={{ opacity: nameOpacity }}>
-          {[...INTRO.name].map((c, i) => (
-            <span key={i} ref={(el) => { letters.current[i] = el; }} className="inline-block" style={{ opacity: 0 }}>{c}</span>
+        <motion.div ref={nameRef} className="t-display absolute left-0 top-0 origin-top-left" style={{ opacity: nameOpacity, width: document.querySelector('#app-shell h1')?.offsetWidth }}>
+          {words.map((w, wi) => (
+            <span key={wi} className={`inline-block ${wi < words.length - 1 ? 'mr-[0.25em]' : ''}`}>
+              {[...w].map((c, ci) => (
+                <span key={ci} ref={(el) => { letters.current[wordStart(words, wi) + ci] = el; }} className="relative" style={{ opacity: 0 }}>{c}</span>
+              ))}
+            </span>
           ))}
-        </motion.p>
+        </motion.div>
       </motion.div>
       {showSkip && (
       <motion.button

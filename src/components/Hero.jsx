@@ -17,7 +17,7 @@ export default function Hero() {
           <LocalTime />
         </div>
       </div>
-      <h1 className="t-display" aria-label={heading}>
+      <h1 data-intro-name className="t-display" aria-label={heading}>
         {words.map((w, i) => (
           <span key={w} aria-hidden="true" className={`reveal inline-block ${i < words.length - 1 ? 'mr-[0.25em]' : ''}`} style={{ '--i': i + 1 }}>
             {w}
