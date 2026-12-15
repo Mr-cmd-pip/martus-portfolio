@@ -12,9 +12,10 @@ const INTRO = {
   ease: [0.76, 0, 0.24, 1], // movement
   soft: [0.16, 1, 0.3, 1], // fades and entrances
   logo: { at: 0.4, dur: 0.6, from: 0.95, outAt: 1.0, outDur: 0.3 },
-  name_: { at: 1.0, dur: 0.3, outAt: 1.5, outDur: 0.2 },
-  frame: { fadeAt: 1.65, fadeDur: 0.25, expandAt: 1.7, expandDur: 0.7, radius: 14, hairline: 1.25 },
-  settleAt: 2.4, // hero elements stagger in (CSS), then the intro ends
+  name_: { at: 0.9, dur: 0.05, outAt: 1.65, outDur: 0.2 },
+  letter: { dur: 0.25, stagger: 0.012, rise: 10 }, // the name reveals one letter at a time
+  frame: { fadeAt: 1.8, fadeDur: 0.25, expandAt: 1.85, expandDur: 0.7, radius: 14, hairline: 1.25 },
+  settleAt: 2.55, // hero elements stagger in (CSS), then the intro ends
   endAfter: 0.9,
   // Starting size of the window, as a share of the viewport (same aspect ratio as the screen)
   startScale: { desktop: 0.32, tablet: 0.42, phone: 0.56 },
@@ -32,6 +33,7 @@ export default function HeroIntro() {
   const [active, setActive] = useState(false);
   const [showSkip, setShowSkip] = useState(true);
   const skipRef = useRef(null);
+  const letters = useRef([]);
   const cover = useMotionValue(1);
   const logoOpacity = useMotionValue(0);
   const logoScale = useMotionValue(INTRO.logo.from);
@@ -97,6 +99,8 @@ export default function HeroIntro() {
     // Name in, then out
     const nameSpan = name.outAt + name.outDur - name.at;
     go(nameOpacity, [0, 1, 1, 0], { duration: nameSpan, delay: name.at, times: [0, name.dur / nameSpan, (name.outAt - name.at) / nameSpan, 1], ease: 'linear' });
+    // Name: each letter rises in, one after another
+    letters.current.forEach((el, i) => el && go(el, { opacity: [0, 1], y: [INTRO.letter.rise, 0] }, { duration: INTRO.letter.dur, delay: name.at + i * INTRO.letter.stagger, ease: INTRO.soft }));
     // The page appears in its small window, then grows to the full viewport as the corners straighten
     go(shellOpacity, [0, 1], { duration: frame.fadeDur, delay: frame.fadeAt, ease: INTRO.soft });
     go(scale, [startScale(), 1], { duration: frame.expandDur, delay: frame.expandAt, ease: INTRO.ease });
@@ -146,8 +150,10 @@ export default function HeroIntro() {
             <path key={i} d={l.d} transform={`translate(${l.x} 0)`} fillRule={l.evenodd ? 'evenodd' : undefined} />
           ))}
         </motion.svg>
-        <motion.p className="absolute whitespace-nowrap font-display text-[clamp(1.25rem,5.2vw,3rem)] font-medium leading-none tracking-tight" style={{ opacity: nameOpacity }}>
-          {INTRO.name}
+        <motion.p className="absolute whitespace-pre font-display text-[clamp(1.25rem,5.2vw,3rem)] font-medium leading-none tracking-tight" style={{ opacity: nameOpacity }}>
+          {[...INTRO.name].map((c, i) => (
+            <span key={i} ref={(el) => { letters.current[i] = el; }} className="inline-block" style={{ opacity: 0 }}>{c}</span>
+          ))}
         </motion.p>
       </motion.div>
       {showSkip && (
