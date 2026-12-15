@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { animate, motion, useMotionValue } from 'framer-motion';
 import { getLenis } from '../scroll';
-import { MARK_LETTERS, MARK_VIEWBOX } from './markPaths';
+import { MARK_HEIGHT, MARK_LETTERS, MARK_WIDTH } from './markPaths';
 
 // Tune the feel here. Times are seconds from the start of the intro.
 const INTRO = {
@@ -10,17 +10,24 @@ const INTRO = {
   hardStop: 4, // safety: the page is always handed back by now
   ease: [0.76, 0, 0.24, 1], // movement
   soft: [0.16, 1, 0.3, 1], // fades and entrances
-  logo: { at: 0.4, dur: 0.6, from: 0.95, outAt: 1.0, outDur: 0.3 },
-  name_: { at: 0.9, dur: 0.05, outAt: 1.65, outDur: 0.2 },
-  letter: { dur: 0.25, stagger: 0.012, rise: 10 }, // the name reveals one letter at a time
-  frame: { fadeAt: 1.8, fadeDur: 0.25, expandAt: 1.85, expandDur: 0.7, radius: 14, hairline: 1.25 },
-  settleAt: 2.55, // hero elements stagger in (CSS), then the intro ends
+  // The initials become the name: the logo's M, R, M glide to where those letters sit in the name
+  // while the other letters rise in around them, then the logo letters hand over to the typeset ones.
+  anchors: [0, 8, 14], // indexes of M, R, M in the name
+  logo: { at: 0.4, dur: 0.6, from: 0.95 },
+  split: { at: 0.95, dur: 0.6 },
+  fill: { at: 1.05, stagger: 0.012, dur: 0.25, rise: 10 }, // the other letters, one at a time, left to right
+  handoff: { at: 1.5, dur: 0.2 },
+  name_: { outAt: 1.8, outDur: 0.2 },
+  frame: { fadeAt: 1.95, fadeDur: 0.25, expandAt: 2.0, expandDur: 0.7, radius: 14, hairline: 1.25 },
+  settleAt: 2.7, // hero elements stagger in (CSS), then the intro ends
   endAfter: 0.9,
   // Starting size of the window, as a share of the viewport (same aspect ratio as the screen)
   startScale: { desktop: 0.32, tablet: 0.42, phone: 0.56 },
 };
 
 const wait = (s) => new Promise((r) => setTimeout(r, s * 1000));
+/** Logo height in px: matches clamp(2rem, 6vw, 3.75rem). */
+const logoHeight = () => Math.min(Math.max(32, window.innerWidth * 0.06), 60);
 const startScale = () => (innerWidth >= 1024 ? INTRO.startScale.desktop : innerWidth >= 640 ? INTRO.startScale.tablet : INTRO.startScale.phone);
 
 /** Fonts first, so the name never swaps mid-intro. Never waits longer than the cap. */
@@ -33,10 +40,14 @@ export default function HeroIntro() {
   const [showSkip, setShowSkip] = useState(true);
   const skipRef = useRef(null);
   const letters = useRef([]);
+  const logoEls = useRef([]);
+  const nameRef = useRef(null);
   const cover = useMotionValue(1);
   const logoOpacity = useMotionValue(0);
   const logoScale = useMotionValue(INTRO.logo.from);
-  const nameOpacity = useMotionValue(0);
+  const nameOpacity = useMotionValue(1);
+  const split = useMotionValue(0);
+  const handoff = useMotionValue(0);
   const skipOpacity = useMotionValue(0);
   const scale = useMotionValue(1);
   const radius = useMotionValue(0);
@@ -88,16 +99,36 @@ export default function HeroIntro() {
     const at = (s, fn) => timers.push(setTimeout(fn, s * 1000));
     const go = (mv, to, opts) => anims.push(animate(mv, to, opts));
     const { logo, name_: name, frame } = INTRO;
+    // (subs is declared above; the letter handlers below are added to it)
 
-    // Logo in, then out. One keyframe sequence per value: a second animate() would cancel the first.
-    const logoSpan = logo.outAt + logo.outDur - logo.at;
-    go(logoOpacity, [0, 1, 1, 0], { duration: logoSpan, delay: logo.at, times: [0, logo.dur / logoSpan, (logo.outAt - logo.at) / logoSpan, 1], ease: 'linear' });
+    // Logo fades in, tight and centered
+    go(logoOpacity, [0, 1], { duration: logo.dur, delay: logo.at, ease: INTRO.soft });
     go(logoScale, [logo.from, 1], { duration: logo.dur, delay: logo.at, ease: INTRO.soft });
-    // Name in, then out
-    const nameSpan = name.outAt + name.outDur - name.at;
-    go(nameOpacity, [0, 1, 1, 0], { duration: nameSpan, delay: name.at, times: [0, name.dur / nameSpan, (name.outAt - name.at) / nameSpan, 1], ease: 'linear' });
-    // Name: each letter rises in, one after another
-    letters.current.forEach((el, i) => el && go(el, { opacity: [0, 1], y: [INTRO.letter.rise, 0] }, { duration: INTRO.letter.dur, delay: name.at + i * INTRO.letter.stagger, ease: INTRO.soft }));
+
+    // Where each logo letter has to go: the matching letter in the typeset name (cap height and baseline measured, not guessed)
+    const vw = window.innerWidth;
+    const k = logoHeight() / MARK_HEIGHT;
+    const nameEl = nameRef.current;
+    const cs = getComputedStyle(nameEl);
+    const ctx = document.createElement('canvas').getContext('2d');
+    ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const mt = ctx.measureText('M');
+    const capH = mt.actualBoundingBoxAscent;
+    const fontH = mt.fontBoundingBoxAscent + mt.fontBoundingBoxDescent;
+    const moves = INTRO.anchors.map((idx, j) => {
+      const a = letters.current[idx].getBoundingClientRect();
+      const l = MARK_LETTERS[j];
+      const targetX = a.left + a.width / 2;
+      const targetY = a.top + (a.height - fontH) / 2 + mt.fontBoundingBoxAscent - capH / 2;
+      return { dx: targetX - (vw / 2 + (l.x + l.w / 2 - MARK_WIDTH / 2) * k), dy: targetY - window.innerHeight / 2, s: capH / logoHeight() };
+    });
+    subs.push(split.on('change', (p) => moves.forEach((m, j) => { logoEls.current[j].style.transform = `translate(${m.dx * p}px, ${m.dy * p}px) scale(${1 + (m.s - 1) * p})`; })));
+    subs.push(handoff.on('change', (h) => INTRO.anchors.forEach((idx, j) => { logoEls.current[j].style.opacity = 1 - h; letters.current[idx].style.opacity = h; })));
+    go(split, [0, 1], { duration: INTRO.split.dur, delay: INTRO.split.at, ease: INTRO.ease });
+    go(handoff, [0, 1], { duration: INTRO.handoff.dur, delay: INTRO.handoff.at, ease: 'linear' });
+    // The other letters rise in around them, left to right
+    letters.current.forEach((el, i) => el && !INTRO.anchors.includes(i) && go(el, { opacity: [0, 1], y: [INTRO.fill.rise, 0] }, { duration: INTRO.fill.dur, delay: INTRO.fill.at + i * INTRO.fill.stagger, ease: INTRO.soft }));
+    go(nameOpacity, 0, { duration: name.outDur, delay: name.outAt, ease: INTRO.soft });
     // The page appears in its small window, then grows to the full viewport as the corners straighten
     go(shellOpacity, [0, 1], { duration: frame.fadeDur, delay: frame.fadeAt, ease: INTRO.soft });
     go(scale, [startScale(), 1], { duration: frame.expandDur, delay: frame.expandAt, ease: INTRO.ease });
@@ -142,12 +173,19 @@ export default function HeroIntro() {
     <>
       <motion.div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[999] bg-surface" style={{ opacity: cover }} />
       <motion.div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[1002] flex items-center justify-center text-ink" style={{ opacity: cover }}>
-        <motion.svg viewBox={MARK_VIEWBOX} fill="currentColor" className="absolute h-[clamp(2rem,6vw,3.75rem)] w-auto" style={{ opacity: logoOpacity, scale: logoScale }}>
-          {MARK_LETTERS.map((l, i) => (
-            <path key={i} d={l.d} transform={`translate(${l.x} 0)`} fillRule={l.evenodd ? 'evenodd' : undefined} />
-          ))}
-        </motion.svg>
-        <motion.p className="absolute whitespace-pre font-display text-[clamp(1.25rem,5.2vw,3rem)] font-medium leading-none tracking-tight" style={{ opacity: nameOpacity }}>
+        <motion.div className="absolute inset-0" style={{ opacity: logoOpacity, scale: logoScale }}>
+          {MARK_LETTERS.map((l, i) => {
+            const k = logoHeight() / MARK_HEIGHT;
+            return (
+              <div key={i} ref={(el) => { logoEls.current[i] = el; }} className="absolute" style={{ left: `calc(50% + ${(l.x - MARK_WIDTH / 2) * k}px)`, top: `calc(50% - ${logoHeight() / 2}px)`, width: l.w * k, height: logoHeight() }}>
+                <svg viewBox={`0 0 ${l.w} ${MARK_HEIGHT}`} fill="currentColor" className="block h-full w-full">
+                  <path d={l.d} fillRule={l.evenodd ? 'evenodd' : undefined} />
+                </svg>
+              </div>
+            );
+          })}
+        </motion.div>
+        <motion.p ref={nameRef} className="absolute whitespace-pre font-display text-[clamp(1.25rem,5.2vw,3rem)] font-medium leading-none tracking-tight" style={{ opacity: nameOpacity }}>
           {[...INTRO.name].map((c, i) => (
             <span key={i} ref={(el) => { letters.current[i] = el; }} className="inline-block" style={{ opacity: 0 }}>{c}</span>
           ))}
