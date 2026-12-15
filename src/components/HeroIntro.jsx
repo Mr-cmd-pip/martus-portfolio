@@ -40,10 +40,9 @@ const startScale = () => (innerWidth >= 1024 ? INTRO.startScale.desktop : innerW
 const ready = () => Promise.race([Promise.all([document.fonts?.load('500 1em Geist'), document.fonts?.ready]), wait(INTRO.readyCap)]);
 
 /** Logo, then the name, then the real page opens from a small centered window to full screen and its hero settles in.
- *  Plays on every load and reload of "/". Escape or the Skip button jumps to the end. Reduced motion gets a short fade. */
+ *  Plays on every load and reload of "/". Escape jumps to the end. Reduced motion gets a short fade. */
 export default function HeroIntro() {
   const [active, setActive] = useState(false);
-  const [showSkip, setShowSkip] = useState(true);
   const skipRef = useRef(null);
   const letters = useRef([]);
   const logoEls = useRef([]);
@@ -57,7 +56,6 @@ export default function HeroIntro() {
   const dock = useMotionValue(0);
   const split = useMotionValue(0);
   const handoff = useMotionValue(0);
-  const skipOpacity = useMotionValue(0);
   const scale = useMotionValue(1);
   const radius = useMotionValue(0);
   const shellOpacity = useMotionValue(1);
@@ -96,7 +94,7 @@ export default function HeroIntro() {
     radius.set(INTRO.frame.radius);
     shellOpacity.set(0);
     apply();
-    shell.inert = true; // nothing behind the intro is focusable; the Skip button is the only stop
+    shell.inert = true; // nothing behind the intro is focusable
     root.dataset.intro = 'playing';
     getLenis()?.stop();
 
@@ -167,9 +165,8 @@ export default function HeroIntro() {
     go(shellOpacity, [0, 1], { duration: frame.fadeDur, delay: frame.fadeAt, ease: INTRO.soft });
     go(scale, [startScale(), 1], { duration: frame.expandDur, delay: frame.expandAt, ease: INTRO.ease });
     go(radius, [frame.radius, 0], { duration: frame.expandDur, delay: frame.expandAt, ease: INTRO.ease });
-    go(skipOpacity, 1, { duration: 0.3, delay: logo.at, ease: INTRO.soft });
     at(frame.expandAt, () => { root.dataset.intro = 'expand'; });
-    at(INTRO.settleAt, () => { root.dataset.intro = 'settle'; setShowSkip(false); }); // the hero is in; Skip would only sit on top of it
+    at(INTRO.settleAt, () => { root.dataset.intro = 'settle'; });
     at(INTRO.settleAt + INTRO.endAfter, end);
 
     // Skip: show the page now, let the hero elements fade in, then hand back
@@ -183,9 +180,7 @@ export default function HeroIntro() {
       radius.set(0);
       animate(shellOpacity, 1, { duration: 0.25, ease: INTRO.soft });
       animate(cover, 0, { duration: 0.2 });
-      animate(skipOpacity, 0, { duration: 0.15 });
       root.dataset.intro = 'settle';
-      setShowSkip(false);
       timers.push(setTimeout(end, 900));
     };
     const onKey = (e) => { if (e.key === 'Escape') skipRef.current?.(); };
@@ -229,17 +224,6 @@ export default function HeroIntro() {
           ))}
         </motion.div>
       </motion.div>
-      {showSkip && (
-      <motion.button
-        type="button"
-        onClick={() => skipRef.current?.()}
-        aria-keyshortcuts="Escape"
-        className="t-label-sm fixed bottom-6 right-6 z-[1003] inline-flex min-h-11 items-center border border-control bg-bg px-4 text-ink transition-colors duration-150 hover:bg-surface"
-        style={{ opacity: skipOpacity }}
-      >
-        Skip intro
-      </motion.button>
-      )}
     </>
   );
 }

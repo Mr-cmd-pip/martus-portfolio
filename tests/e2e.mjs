@@ -127,7 +127,7 @@ for (const [b, type, opts] of targets) {
     const c2 = await browser.newContext({ viewport: { width: 1280, height: 800 }, ...opts });
     const p2 = await c2.newPage();
     await p2.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
-    await p2.waitForSelector('button:has-text("Skip intro")', { timeout: 4000 });
+    await p2.waitForFunction(() => document.documentElement.dataset.intro === 'playing', null, { timeout: 4000 });
     await p2.keyboard.press('Escape');
     const t0 = Date.now();
     await p2.waitForFunction(() => !document.documentElement.dataset.intro, null, { timeout: 3000 });
