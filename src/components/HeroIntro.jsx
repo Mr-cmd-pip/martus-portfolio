@@ -1,18 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
 import { animate, motion, useMotionValue } from 'framer-motion';
 import { getLenis } from '../scroll';
+import { MARK_LETTERS, MARK_VIEWBOX } from './markPaths';
 
 // Tune the feel here. Times are seconds from the start of the intro.
 const INTRO = {
   name: 'Matthew Rimar Martus',
-  anchors: [0, 8, 14], // indexes of M, R, M: they appear first, the rest fill in around them
+  mark: { stagger: 0.07, dur: 0.22, exitAt: 0.3, exitDur: 0.2 }, // the MRM logo shows first, then gives way to the full name
   image: '/images/projects/resolve.webp', // shown inside the small frame
   sessionKey: 'intro-seen',
   readyCap: 0.8, // max wait for fonts and the image before starting anyway
   hardStop: 3.2, // safety: the overlay is always gone by now
   ease: [0.16, 1, 0.3, 1],
   easeSoft: [0.2, 0, 0, 1],
-  letter: { dur: 0.22, anchorStagger: 0.07, restStart: 0.3, restStagger: 0.01 },
+  letter: { dur: 0.22, start: 0.3, stagger: 0.01 },
   border: { at: 0.55, dur: 0.35, pad: 12 },
   toFrame: { at: 0.85, dur: 0.3, ratio: 1.6, widthVw: 0.3, mobileWidthVw: 0.72, radius: 12 },
   expand: { at: 1.15, dur: 0.6 }, // starts when toFrame ends: they share one keyframe sequence
@@ -37,6 +38,12 @@ export default function HeroIntro() {
   const mark = useRef(null);
   const frameImg = useRef(null);
   const letters = useRef([]);
+  const logoOpacity = useMotionValue(1);
+  const logoY = useMotionValue(0);
+  const o0 = useMotionValue(0);
+  const o1 = useMotionValue(0);
+  const o2 = useMotionValue(0);
+  const letterOpacity = [o0, o1, o2];
   const w = useMotionValue(0);
   const h = useMotionValue(0);
   const r = useMotionValue(0);
@@ -79,14 +86,12 @@ export default function HeroIntro() {
     const fw = vw * (vw < 640 ? INTRO.toFrame.mobileWidthVw : INTRO.toFrame.widthVw);
     w.set(boxW); h.set(boxH); r.set(0);
 
-    // Letters: M R M first, then the rest of the name
-    let k = 0;
-    letters.current.forEach((el, i) => {
-      if (!el) return;
-      const a = INTRO.anchors.indexOf(i);
-      const delay = a >= 0 ? a * INTRO.letter.anchorStagger : INTRO.letter.restStart + k++ * INTRO.letter.restStagger;
-      animate(el, { opacity: [0, 1], y: [8, 0] }, { duration: INTRO.letter.dur, delay, ease: INTRO.ease });
-    });
+    // Logo: M, R, M appear one by one, then the logo lifts away as the name fills in
+    letterOpacity.forEach((mv, i) => animate(mv, 1, { duration: INTRO.mark.dur, delay: i * INTRO.mark.stagger, ease: INTRO.ease }));
+    animate(logoOpacity, 0, { duration: INTRO.mark.exitDur, delay: INTRO.mark.exitAt, ease: INTRO.easeSoft });
+    animate(logoY, -8, { duration: INTRO.mark.exitDur, delay: INTRO.mark.exitAt, ease: INTRO.easeSoft });
+    // The full name, letter by letter
+    letters.current.forEach((el, i) => el && animate(el, { opacity: [0, 1], y: [8, 0] }, { duration: INTRO.letter.dur, delay: INTRO.letter.start + i * INTRO.letter.stagger, ease: INTRO.ease }));
     // Border draws itself, then hands over to the frame
     animate(pathLen, 1, { duration: INTRO.border.dur, delay: INTRO.border.at, ease: INTRO.easeSoft });
     animate(mark.current.parentElement, { opacity: 0 }, { duration: 0.2, delay: toFrame.at, ease: INTRO.easeSoft });
@@ -125,6 +130,13 @@ export default function HeroIntro() {
           <svg className="absolute inset-0 h-full w-full overflow-visible" fill="none">
             <motion.rect x="0.5" y="0.5" style={{ width: 'calc(100% - 1px)', height: 'calc(100% - 1px)', pathLength: pathLen }} stroke="var(--c-ink)" strokeWidth="1" />
           </svg>
+          <motion.div style={{ opacity: logoOpacity, y: logoY }} className="absolute inset-0 flex items-center justify-center text-ink">
+            <svg viewBox={MARK_VIEWBOX} className="h-[clamp(1.5rem,3.4vw,2.75rem)] w-auto" fill="currentColor">
+              {MARK_LETTERS.map((l, i) => (
+                <motion.path key={i} d={l.d} transform={`translate(${l.x} 0)`} fillRule={l.evenodd ? 'evenodd' : undefined} style={{ opacity: letterOpacity[i] }} />
+              ))}
+            </svg>
+          </motion.div>
           <p ref={mark} className="whitespace-pre font-display text-[clamp(1.25rem,3vw,2.5rem)] font-medium leading-none tracking-tight text-ink">
             {chars.map((c, i) => (
               <span key={i} ref={(el) => { letters.current[i] = el; }} className="inline-block" style={{ opacity: c === ' ' ? 1 : 0 }}>{c}</span>
