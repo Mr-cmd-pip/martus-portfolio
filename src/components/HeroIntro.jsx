@@ -58,6 +58,7 @@ export default function HeroIntro() {
   const handoff = useMotionValue(0);
   const scale = useMotionValue(1);
   const radius = useMotionValue(0);
+  const line = useMotionValue(1); // the hairline's strength, fades out as the window nears full screen
   const shellOpacity = useMotionValue(1);
 
   const end = () => { finish(); setActive(false); };
@@ -87,9 +88,9 @@ export default function HeroIntro() {
       const s = scale.get();
       shell.style.transform = s < 0.999 ? `scale(${s})` : '';
       shell.style.borderRadius = s < 0.999 ? `${radius.get() / s}px` : '';
-      shell.style.boxShadow = s < 0.999 ? `0 0 0 ${INTRO.frame.hairline / s}px color-mix(in srgb, var(--c-ink) 22%, transparent)` : '';
+      shell.style.boxShadow = s < 0.999 ? `0 0 0 ${INTRO.frame.hairline / s}px color-mix(in srgb, var(--c-ink) ${22 * line.get()}%, transparent)` : '';
     };
-    const subs = [scale.on('change', apply), radius.on('change', apply), shellOpacity.on('change', (v) => { shell.style.opacity = v; })];
+    const subs = [scale.on('change', apply), radius.on('change', apply), line.on('change', apply), shellOpacity.on('change', (v) => { shell.style.opacity = v; })];
     scale.set(startScale());
     radius.set(INTRO.frame.radius);
     shellOpacity.set(0);
@@ -164,6 +165,7 @@ export default function HeroIntro() {
     // The page appears in its small window, then grows to the full viewport as the corners straighten
     go(shellOpacity, [0, 1], { duration: frame.fadeDur, delay: frame.fadeAt, ease: INTRO.soft });
     go(scale, [startScale(), 1], { duration: frame.expandDur, delay: frame.expandAt, ease: INTRO.ease });
+    go(line, [1, 1, 0], { duration: frame.expandDur, delay: frame.expandAt, times: [0, 0.35, 0.85], ease: 'linear' });
     go(radius, [frame.radius, 0], { duration: frame.expandDur, delay: frame.expandAt, ease: INTRO.ease });
     at(frame.expandAt, () => { root.dataset.intro = 'expand'; });
     at(INTRO.settleAt, () => { root.dataset.intro = 'settle'; });
