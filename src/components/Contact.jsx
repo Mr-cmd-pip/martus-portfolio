@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { siteData } from '../data/portfolio';
 import Button from './Button';
 import Section from './Section';
-import StatusBadge from './StatusBadge';
 
 export default function Contact() {
   const { contact, hero } = siteData;
@@ -17,10 +16,9 @@ export default function Contact() {
     }
   };
   return (
-    <Section id="contact" num="06 — Contact" title="Contact">
+    <Section id="contact" title="Contact">
       <div className="grid-12 gap-y-12">
         <div className="col-span-4 flex flex-col gap-8 sm:col-span-12 md:col-span-7 lg:col-span-6">
-          <StatusBadge>Open to internships and freelance work</StatusBadge>
           <h3 className="t-h2">{contact.heading}</h3>
           <p className="t-lg text-muted">{contact.description}</p>
           <div className="flex flex-col gap-3 sm:flex-row md:flex-col lg:flex-row">
@@ -34,14 +32,14 @@ export default function Contact() {
               <li key={s.name} className="border-b border-line">
                 <a href={s.url} target="_blank" rel="noopener" className="flex min-h-12 items-center justify-between gap-4 py-2">
                   <span className="t-base font-medium"><span className="link-u">{s.name}</span><span className="sr-only"> (opens in a new tab)</span></span>
-                  <span className="t-label-sm text-muted">{s.handle} ↗</span>
+                  <span className="t-label-sm text-muted">{s.handle}</span>
                 </a>
               </li>
             ))}
             <li className="border-b border-line">
               <a href={hero.resumeUrl} target="_blank" rel="noopener" className="flex min-h-12 items-center justify-between py-2">
                 <span className="t-base font-medium"><span className="link-u">Resume</span></span>
-                <span className="t-label-sm text-muted">PDF ↗</span>
+                <span className="t-label-sm text-muted">PDF</span>
               </a>
             </li>
           </ul>

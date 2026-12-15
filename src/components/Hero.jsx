@@ -26,12 +26,9 @@ export default function Hero() {
         <div className="reveal col-span-4 flex flex-col gap-8 sm:col-span-12 md:col-span-7" style={{ '--i': 4 }}>
           <div className="flex flex-col gap-4">
             <p className="t-h2">{headline}</p>
-            <ul className="t-label flex flex-wrap gap-x-6 gap-y-1 text-muted sm:gap-x-3" aria-label="Focus areas">
-              {focus.map((f, i) => (
-                <li key={f} className="flex gap-3">
-                  {i > 0 && <span aria-hidden="true" className="hidden sm:inline">·</span>}
-                  {f}
-                </li>
+            <ul className="t-label flex flex-wrap gap-x-6 gap-y-1 text-muted sm:gap-x-6" aria-label="Focus areas">
+              {focus.map((f) => (
+                <li key={f}>{f}</li>
               ))}
             </ul>
           </div>
@@ -45,7 +42,7 @@ export default function Hero() {
             {[github, linkedin].filter(Boolean).map((s) => (
               <li key={s.name}>
                 <a href={s.url} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center">
-                  <span className="link-u">{s.name} ↗</span>
+                  <span className="link-u">{s.name}</span>
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </li>

@@ -20,9 +20,9 @@ export default function ShelfCard({ project, index, total, active, flat, onActiv
             <ProjectMedia project={project} eager={index === 0} sizes="(min-width: 861px) 600px, 78vw" />
             <div className="shelf-cap flex flex-wrap items-center gap-x-3 gap-y-1.5 px-3.5 py-3">
               <span className="t-label-sm text-muted">{String(index + 1).padStart(2, '0')}/{String(total).padStart(2, '0')}</span>
-              <strong className="font-display text-lg font-semibold tracking-tight">{project.title}</strong>
+              <strong className="font-display text-lg font-medium tracking-tight">{project.title}</strong>
               <span className="flex basis-full items-center justify-between gap-2">
-                <span className="t-label-sm text-muted">{project.categories[0]}{year ? ` · ${year}` : ''}</span>
+                <span className="t-label-sm text-muted">{project.categories[0]}{year ? `, ${year}` : ''}</span>
                 <span className="t-label-sm border border-control px-2 py-0.5">{modeOf(project) === 'solo' ? 'Solo' : 'Team'}</span>
               </span>
             </div>

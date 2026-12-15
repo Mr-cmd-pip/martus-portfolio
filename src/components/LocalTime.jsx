@@ -37,7 +37,7 @@ export default function LocalTime({ className = '' }) {
 
   return (
     <p className={`t-label-sm tabular-nums text-muted ${className}`}>
-      {now ? greetingFor(now.getHours()) : 'Hello'} · Cebu City{' '}
+      {now ? greetingFor(now.getHours()) : 'Hello'}, Cebu City{' '}
       {now ? (
         <time dateTime={now.toISOString()}>
           {cebu.format(now)} UTC+8<span className="sr-only"> local time</span>

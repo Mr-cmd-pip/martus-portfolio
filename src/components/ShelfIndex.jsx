@@ -25,7 +25,7 @@ export default function ShelfIndex({ list, current, open, onClose, onPick }) {
               className={`grid min-h-14 w-full grid-cols-[2.5rem_1fr_auto] items-center gap-3 border-b border-line px-5 py-2 text-left hover:bg-surface sm:grid-cols-[3rem_1fr_auto_3.5rem] ${i === current ? 'bg-surface' : ''}`}
             >
               <span className="t-label-sm text-muted">{String(i + 1).padStart(2, '0')}</span>
-              <span className="font-display text-lg font-semibold">{p.title}</span>
+              <span className="font-display text-lg font-medium">{p.title}</span>
               <span className="t-label-sm hidden text-muted sm:block">{p.categories[0]}</span>
               <span className="t-label-sm text-right text-muted">{yearOf(p) ?? '—'}</span>
             </button>

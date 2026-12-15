@@ -17,7 +17,7 @@ export default function About() {
   const groups = BACKGROUND.map(([label, key, what, where]) => ({ label, key, rows: siteData[key].map((r) => ({ ...r, _what: what(r), _where: where(r) })) })).filter((g) => g.rows.length);
 
   return (
-    <Section id="about" num="03 — About" title="About">
+    <Section id="about" title="About">
       <div className="flex flex-col gap-16 md:gap-24">
         <div className="grid-12 gap-y-10">
           <div className="col-span-4 flex flex-col gap-8 sm:col-span-12 md:col-span-9 lg:col-span-8">

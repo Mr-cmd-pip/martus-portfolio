@@ -28,8 +28,8 @@ export default function Footer() {
           </nav>
         </div>
         <div className="flex flex-col gap-2 border-t border-line pt-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-          <p className="t-label-sm text-muted">© {new Date().getFullYear()} {brand.name} · React, Vite, Tailwind</p>
-          <NavAnchor href="/" className="inline-flex min-h-11 items-center font-medium"><span className="link-u">Back to top ↑</span></NavAnchor>
+          <p className="t-label-sm text-muted">© {new Date().getFullYear()} {brand.name}. React, Vite, Tailwind</p>
+          <NavAnchor href="/" className="inline-flex min-h-11 items-center font-medium"><span className="link-u">Back to top</span></NavAnchor>
         </div>
       </div>
     </footer>

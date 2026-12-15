@@ -4,7 +4,7 @@ import Section from './Section';
 export default function Skills() {
   const { skills, learning } = siteData;
   return (
-    <Section id="skills" num="04 — Skills & practices" title="Skills">
+    <Section id="skills" title="Skills">
       <div className="flex flex-col gap-16 overflow-x-clip">
         <div>
           {skills.map((g) => (

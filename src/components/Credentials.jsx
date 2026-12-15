@@ -9,7 +9,7 @@ export default function Credentials() {
   const leadDates = leadership.some((l) => l.dates);
   const certDates = certifications.some((c) => c.issuedDate);
   return (
-    <Section id="credentials" num="05 — Credentials" title="Credentials">
+    <Section id="credentials" title="Credentials">
       <div className="flex flex-col gap-16">
         <div className="flex flex-col gap-4">
           <h3 className="t-label">Leadership</h3>
@@ -38,7 +38,7 @@ export default function Credentials() {
                 span: 2,
                 render: (r) => (
                   <a href={r.credentialUrl} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center font-medium text-ink">
-                    <span className="link-u">Verify ↗</span>
+                    <span className="link-u">Verify</span>
                     <span className="sr-only"> {r.title} credential (opens in a new tab)</span>
                   </a>
                 ),

@@ -7,7 +7,7 @@ import { byShelfOrder } from './shelfMeta';
 export default function Projects() {
   const list = byShelfOrder(siteData.projects);
   return (
-    <Section id="projects" num="02 — Selected work" title="Projects" aside={`${list.length} projects`}>
+    <Section id="projects" title="Projects" aside={`${list.length} projects`}>
       <ProjectShelf list={list} />
     </Section>
   );
