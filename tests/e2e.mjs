@@ -106,17 +106,41 @@ for (const [b, type, opts] of targets) {
     await page.locator('[aria-label="Leadership roles"] a').first().click(); await page.waitForURL(/\/work\//, { timeout: 4000 }); return true;
   });
   await t('unknown URL shows branded 404', async () => { await page.goto(BASE + '/work/nope', { waitUntil: 'networkidle' }); return (await page.locator('h1').innerText()).length > 0; });
+  const introDone = () => document.documentElement.dataset.intro === undefined && !document.querySelector('.z-\\[999\\]') && !document.getElementById('app-shell').inert && !document.getElementById('app-shell').style.transform && getComputedStyle(document.documentElement).overflow !== 'hidden' && getComputedStyle(document.querySelector('header')).opacity === '1';
   await t('intro: plays on first visit, hands the page back, and does not replay in the session', async () => {
     const c2 = await browser.newContext({ viewport: { width: 1280, height: 800 }, ...opts });
     const p2 = await c2.newPage();
     await p2.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
     const flagged = await p2.waitForFunction(() => document.documentElement.dataset.intro, null, { timeout: 3000 }).then(() => true, () => false);
     await p2.waitForFunction(() => !document.documentElement.dataset.intro, null, { timeout: 8000 });
-    const shown = await p2.evaluate(() => getComputedStyle(document.querySelector('[aria-label="Introduction"]')).opacity === '1' && getComputedStyle(document.documentElement).overflow !== 'hidden' && !document.querySelector('.z-\\[1000\\]'));
+    const done = await p2.evaluate(introDone);
+    await p2.evaluate(() => scrollBy(0, 700)); await p2.waitForTimeout(300); // scrollBy, not the wheel: mobile WebKit has no mouse wheel
+    const scrolled = await p2.evaluate(() => scrollY > 100);
     await p2.reload({ waitUntil: 'domcontentloaded' });
     const again = await p2.evaluate(() => document.documentElement.dataset.intro || 'none');
     await c2.close();
-    return (flagged && shown && again === 'none') || `flagged ${flagged}, shown ${shown}, again ${again}`;
+    return (flagged && done && scrolled && again === 'none') || `flagged ${flagged}, done ${done}, scrolled ${scrolled}, again ${again}`;
+  });
+  await t('intro: Escape skips it quickly', async () => {
+    const c2 = await browser.newContext({ viewport: { width: 1280, height: 800 }, ...opts });
+    const p2 = await c2.newPage();
+    await p2.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
+    await p2.waitForSelector('button:has-text("Skip intro")', { timeout: 4000 });
+    await p2.keyboard.press('Escape');
+    const t0 = Date.now();
+    await p2.waitForFunction(() => !document.documentElement.dataset.intro, null, { timeout: 3000 });
+    const ms = Date.now() - t0; const done = await p2.evaluate(introDone);
+    await c2.close();
+    return (done && ms < 1800) || `done ${done}, ${ms}ms`;
+  });
+  await t('intro: reduced motion gets a short fade and no overlay', async () => {
+    const c2 = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce', ...opts });
+    const p2 = await c2.newPage();
+    await p2.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
+    const overlay = await p2.locator('.z-\\[999\\]').count();
+    await p2.waitForFunction(() => !document.documentElement.dataset.intro, null, { timeout: 3000 });
+    await c2.close();
+    return overlay === 0 || `overlay ${overlay}`;
   });
   await t('no uncaught page errors', async () => errs.length === 0 ? true : errs[0].slice(0, 100));
   await browser.close();

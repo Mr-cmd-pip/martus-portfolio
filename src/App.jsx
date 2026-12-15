@@ -58,16 +58,18 @@ export default function App() {
     return () => document.removeEventListener('click', onDocumentClick);
   }, []);
   return (
-    <div>
+    <>
+      <HeroIntro />
+      <div id="app-shell">
       <a href="#main-content" className="skip-link">Skip to content</a>
       <SmoothScroll />
-      <HeroIntro />
       <Shortcuts />
       <Navbar />
       <main id="main-content" tabIndex={-1} className="outline-none">
         <Pages />
       </main>
       <Footer />
-    </div>
+      </div>
+    </>
   );
 }
