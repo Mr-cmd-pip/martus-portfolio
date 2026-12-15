@@ -5,6 +5,7 @@ export const sectionOf = (p) => (SECTIONS.includes(p.slice(1)) ? p.slice(1) : ''
 
 let lenis; // set by SmoothScroll on fine-pointer devices; otherwise native smooth scroll is used
 export const setLenis = (l) => { lenis = l; };
+export const getLenis = () => lenis;
 
 /** id '' means top. Returns false when the section is not on the page. */
 export function scrollToSection(id) {

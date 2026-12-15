@@ -11,6 +11,7 @@ const targets = [
 for (const [b, type, opts] of targets) {
   const browser = await type.launch();
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, ...opts });
+  await ctx.addInitScript(() => sessionStorage.setItem('intro-seen', '1')); // the intro locks scroll for ~2s; it has its own test below
   const page = await ctx.newPage();
   const errs = [];
   page.on('pageerror', (e) => errs.push(e.message));
@@ -105,6 +106,18 @@ for (const [b, type, opts] of targets) {
     await page.locator('[aria-label="Leadership roles"] a').first().click(); await page.waitForURL(/\/work\//, { timeout: 4000 }); return true;
   });
   await t('unknown URL shows branded 404', async () => { await page.goto(BASE + '/work/nope', { waitUntil: 'networkidle' }); return (await page.locator('h1').innerText()).length > 0; });
+  await t('intro: plays on first visit, hands the page back, and does not replay in the session', async () => {
+    const c2 = await browser.newContext({ viewport: { width: 1280, height: 800 }, ...opts });
+    const p2 = await c2.newPage();
+    await p2.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
+    const flagged = await p2.waitForFunction(() => document.documentElement.dataset.intro, null, { timeout: 3000 }).then(() => true, () => false);
+    await p2.waitForFunction(() => !document.documentElement.dataset.intro, null, { timeout: 8000 });
+    const shown = await p2.evaluate(() => getComputedStyle(document.querySelector('[aria-label="Introduction"]')).opacity === '1' && getComputedStyle(document.documentElement).overflow !== 'hidden' && !document.querySelector('.z-\\[1000\\]'));
+    await p2.reload({ waitUntil: 'domcontentloaded' });
+    const again = await p2.evaluate(() => document.documentElement.dataset.intro || 'none');
+    await c2.close();
+    return (flagged && shown && again === 'none') || `flagged ${flagged}, shown ${shown}, again ${again}`;
+  });
   await t('no uncaught page errors', async () => errs.length === 0 ? true : errs[0].slice(0, 100));
   await browser.close();
 }

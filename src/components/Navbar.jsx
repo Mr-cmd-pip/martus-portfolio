@@ -51,7 +51,7 @@ export default function Navbar() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-bg">
+    <header data-intro-hide="fade" className="sticky top-0 z-50 border-b border-line bg-bg">
       <div className="page flex h-16 items-center justify-between gap-6">
         <NavAnchor href="/" className="font-display text-base font-medium tracking-tight">
           {siteData.brand.name}

@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import Footer from './components/Footer';
+import HeroIntro from './components/HeroIntro';
 import Navbar from './components/Navbar';
 import Shortcuts from './components/Shortcuts';
 import SmoothScroll from './components/SmoothScroll';
@@ -60,6 +61,7 @@ export default function App() {
     <div>
       <a href="#main-content" className="skip-link">Skip to content</a>
       <SmoothScroll />
+      <HeroIntro />
       <Shortcuts />
       <Navbar />
       <main id="main-content" tabIndex={-1} className="outline-none">

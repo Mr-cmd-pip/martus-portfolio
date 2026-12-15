@@ -10,7 +10,7 @@ export default function Hero() {
   const linkedin = siteData.contact.socials.find((s) => s.name === 'LinkedIn');
   const words = heading.split(' ');
   return (
-    <section aria-label="Introduction" className="page flex flex-col gap-10 py-12 md:gap-12 md:py-16">
+    <section aria-label="Introduction" data-intro-hide="rise" className="page flex flex-col gap-10 py-12 md:gap-12 md:py-16">
       <div className="reveal flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between" style={{ '--i': 0 }}>
         <StatusBadge>{status}</StatusBadge>
         <LocalTime />

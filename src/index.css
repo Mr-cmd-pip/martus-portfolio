@@ -169,3 +169,13 @@ a:hover > .link-u, a:focus-visible > .link-u, .link-u.is-active { background-siz
 @media (prefers-reduced-motion: no-preference) { .shelf-fade { animation: shelf-fade 350ms var(--ease-entrance); } dialog.shelf-index[open] { animation: shelf-fade 300ms var(--ease-entrance); } }
 dialog.shelf-index { width: min(640px, calc(100% - 2rem)); max-height: min(80vh, 720px); padding: 0; border: 1px solid var(--c-ink); background: var(--c-bg); color: var(--c-ink); }
 dialog.shelf-index::backdrop { background: rgb(0 0 0 / .5); }
+
+/* Load-time intro (HeroIntro). theme-init.js sets data-intro="pending"; the component moves it to playing, settle, then removes it.
+   The hero and nav stay in the DOM (readable, indexable) and are only faded. */
+html[data-intro] [data-intro-hide] { opacity: 0; }
+html[data-intro] [data-intro-hide="rise"] { transform: translateY(8px); }
+html[data-intro="settle"] [data-intro-hide] { opacity: 1; transform: none; transition: opacity 300ms var(--ease-entrance), transform 300ms var(--ease-entrance); }
+html[data-intro="playing"], html[data-intro="settle"] { overflow: hidden; scrollbar-gutter: stable; }
+/* If JS never starts the intro, show everything after 3.5s */
+html[data-intro="pending"] [data-intro-hide] { animation: intro-failsafe 1ms 3.5s forwards; }
+@keyframes intro-failsafe { to { opacity: 1; transform: none; } }
