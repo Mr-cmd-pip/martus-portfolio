@@ -20,10 +20,10 @@ for (const [b, type, opts] of targets) {
   await t('home loads with one h1', async () => { await page.goto(BASE + '/', { waitUntil: 'networkidle' }); return (await page.locator('h1').count()) === 1; });
   await t('hero headline text', async () => (await page.locator('main').innerText()).includes('I design. I build. I lead.'));
   await t('no horizontal overflow', async () => (await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)));
-  const idx = (i) => page.getByRole('button', { name: `Index, project ${i} of 8` });
-  await t('shelf: eight cards, each linking to its case study, and no filter chips', async () => {
+  const idx = (i) => page.getByRole('button', { name: `Index, project ${i} of 7` });
+  await t('shelf: seven cards, each linking to its case study, and no filter chips', async () => {
     const links = await page.locator('.shelf-card a[href^="/work/"]').count();
-    return links === 8 && (await page.getByRole('button', { name: 'All Projects' }).count()) === 0;
+    return links === 7 && (await page.getByRole('button', { name: 'All Projects' }).count()) === 0;
   });
   await t('shelf: focusing the track and pressing ArrowRight moves to project 2 and back', async () => {
     const tr = page.getByRole('list', { name: /Project cards/ }); await tr.scrollIntoViewIfNeeded(); await tr.focus();
@@ -39,14 +39,14 @@ for (const [b, type, opts] of targets) {
     await page.keyboard.press('Home'); await page.waitForTimeout(1500);
     return four === 1 && (await idx(1).count()) === 1;
   });
-  await t('shelf: index dialog lists 8, picking 3 jumps there, Escape closes', async () => {
+  await t('shelf: index dialog lists 7, picking 3 jumps there, Escape closes', async () => {
     await idx(1).click();
     const d = page.getByRole('dialog', { name: /Index/ }); await d.waitFor({ timeout: 2000 });
-    const rows = await d.getByRole('button').count(); // 8 rows + Close
+    const rows = await d.getByRole('button').count(); // 7 rows + Close
     await d.getByRole('button').nth(3).click(); await page.waitForTimeout(1500);
     const three = await idx(3).count();
     await idx(3).click(); await page.keyboard.press('Escape'); await page.waitForTimeout(300);
-    return rows === 9 && three === 1 && (await d.count()) === 0 || `rows ${rows}, three ${three}`;
+    return rows === 8 && three === 1 && (await d.count()) === 0 || `rows ${rows}, three ${three}`;
   });
   await t('shelf: Klase case study keeps Live Demo and Figma links', async () => {
     await page.goto(BASE + '/work/klase', { waitUntil: 'networkidle' });
