@@ -11,7 +11,7 @@ const targets = [
 for (const [b, type, opts] of targets) {
   const browser = await type.launch();
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, ...opts });
-  await ctx.addInitScript(() => sessionStorage.setItem('intro-seen', '1')); // the intro locks scroll for ~2s; it has its own test below
+  await ctx.addInitScript(() => sessionStorage.setItem('intro-off', '1')); // the intro locks scroll for ~2s; it has its own test below
   const page = await ctx.newPage();
   const errs = [];
   page.on('pageerror', (e) => errs.push(e.message));
@@ -107,7 +107,7 @@ for (const [b, type, opts] of targets) {
   });
   await t('unknown URL shows branded 404', async () => { await page.goto(BASE + '/work/nope', { waitUntil: 'networkidle' }); return (await page.locator('h1').innerText()).length > 0; });
   const introDone = () => document.documentElement.dataset.intro === undefined && !document.querySelector('.z-\\[999\\]') && !document.getElementById('app-shell').inert && !document.getElementById('app-shell').style.transform && getComputedStyle(document.documentElement).overflow !== 'hidden' && getComputedStyle(document.querySelector('header')).opacity === '1';
-  await t('intro: plays on first visit, hands the page back, and does not replay in the session', async () => {
+  await t('intro: plays on load, hands the page back, and plays again on every reload', async () => {
     const c2 = await browser.newContext({ viewport: { width: 1280, height: 800 }, ...opts });
     const p2 = await c2.newPage();
     await p2.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
@@ -118,8 +118,10 @@ for (const [b, type, opts] of targets) {
     const scrolled = await p2.evaluate(() => scrollY > 100);
     await p2.reload({ waitUntil: 'domcontentloaded' });
     const again = await p2.evaluate(() => document.documentElement.dataset.intro || 'none');
+    await p2.reload({ waitUntil: 'domcontentloaded' }); // second reload, like a hard refresh
+    const third = await p2.evaluate(() => document.documentElement.dataset.intro || 'none');
     await c2.close();
-    return (flagged && done && scrolled && again === 'none') || `flagged ${flagged}, done ${done}, scrolled ${scrolled}, again ${again}`;
+    return (flagged && done && scrolled && again !== 'none' && third !== 'none') || `flagged ${flagged}, done ${done}, scrolled ${scrolled}, again ${again}, third ${third}`;
   });
   await t('intro: Escape skips it quickly', async () => {
     const c2 = await browser.newContext({ viewport: { width: 1280, height: 800 }, ...opts });

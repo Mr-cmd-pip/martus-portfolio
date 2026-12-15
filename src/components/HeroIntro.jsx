@@ -6,7 +6,6 @@ import { MARK_LETTERS, MARK_VIEWBOX } from './markPaths';
 // Tune the feel here. Times are seconds from the start of the intro.
 const INTRO = {
   name: 'Matthew Rimar Martus',
-  sessionKey: 'intro-seen',
   readyCap: 0.8, // max wait for fonts before starting anyway
   hardStop: 4, // safety: the page is always handed back by now
   ease: [0.76, 0, 0.24, 1], // movement
@@ -28,7 +27,7 @@ const startScale = () => (innerWidth >= 1024 ? INTRO.startScale.desktop : innerW
 const ready = () => Promise.race([Promise.all([document.fonts?.load('500 1em Geist'), document.fonts?.ready]), wait(INTRO.readyCap)]);
 
 /** Logo, then the name, then the real page opens from a small centered window to full screen and its hero settles in.
- *  Plays once per session on "/". Escape or the Skip button jumps to the end. Reduced motion gets a short fade. */
+ *  Plays on every load and reload of "/". Escape or the Skip button jumps to the end. Reduced motion gets a short fade. */
 export default function HeroIntro() {
   const [active, setActive] = useState(false);
   const [showSkip, setShowSkip] = useState(true);
@@ -49,7 +48,6 @@ export default function HeroIntro() {
   useEffect(() => {
     const root = document.documentElement;
     if (root.dataset.intro === 'reduced') {
-      try { sessionStorage.setItem(INTRO.sessionKey, '1'); } catch { /* ignore */ }
       const t = setTimeout(() => delete root.dataset.intro, 400);
       return () => clearTimeout(t);
     }
@@ -65,7 +63,6 @@ export default function HeroIntro() {
     const root = document.documentElement;
     const shell = document.getElementById('app-shell');
     if (!shell) { end(); return undefined; }
-    try { sessionStorage.setItem(INTRO.sessionKey, '1'); } catch { /* storage blocked: it just plays again next time */ }
 
     // The shell is the page: a viewport-sized window, scaled down around its center
     const apply = () => {
