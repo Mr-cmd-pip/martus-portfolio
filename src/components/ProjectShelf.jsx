@@ -13,7 +13,7 @@ const pad = (n) => String(n).padStart(2, '0');
 function can3D(wide, reduce) {
   if (!wide.matches || reduce.matches) return false;
   const nav = navigator;
-  const weak = nav.connection?.saveData || (nav.deviceMemory && nav.deviceMemory <= 4) || (nav.hardwareConcurrency && nav.hardwareConcurrency <= 2);
+  const weak = nav.connection?.saveData || (nav.hardwareConcurrency && nav.hardwareConcurrency <= 2);
   return !weak;
 }
 
@@ -46,13 +46,13 @@ export default function ProjectShelf({ list }) {
   const paint = useCallback(() => {
     const st = s.current, el = stage.current;
     if (!el) return;
-    const gap = Math.min(el.clientWidth * 0.23, 360);
+    const gap = Math.min(el.clientWidth * 0.2, 330);
     cards.current.forEach((c, i) => {
       if (!c) return;
       const d = i - st.pos, ad = Math.abs(d);
-      const y = d < 0 ? ad * 120 : ad * 44;
-      const ry = Math.max(-56, Math.min(56, -d * 30));
-      c.style.transform = `translate3d(calc(-50% + ${(d * gap).toFixed(1)}px),${y.toFixed(1)}px,${(-Math.min(ad, 4) * 110).toFixed(1)}px) rotateY(${ry.toFixed(1)}deg) scale(${(1 - Math.min(ad, 4) * 0.02).toFixed(3)})`;
+      const y = d < 0 ? ad * 90 : ad * 30;
+      const ry = Math.max(-62, Math.min(62, -d * 46));
+      c.style.transform = `translate3d(calc(-50% + ${(d * gap).toFixed(1)}px),${y.toFixed(1)}px,${(-Math.min(ad, 4) * 260).toFixed(1)}px) rotateY(${ry.toFixed(1)}deg) scale(${(1 - Math.min(ad, 4) * 0.06).toFixed(3)})`;
       c.style.opacity = ad > 4.5 ? 0 : Math.max(0, 1 - Math.max(0, ad - 0.2) * (d < 0 ? 0.4 : 0.22)).toFixed(2);
       c.style.zIndex = 100 - Math.round(ad * 10);
       c.style.pointerEvents = ad > 4.5 ? 'none' : 'auto';
@@ -96,7 +96,7 @@ export default function ProjectShelf({ list }) {
   useEffect(() => {
     if (mode !== '3d') return;
     const el = stage.current, st = s.current;
-    const gapPx = () => Math.min(el.clientWidth * 0.23, 360);
+    const gapPx = () => Math.min(el.clientWidth * 0.2, 330);
     const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
     let drag = null;
     const wheel = (e) => {
