@@ -12,19 +12,17 @@ const INTRO = {
   soft: [0.16, 1, 0.3, 1], // fades and entrances
   // The initials become the name: the logo's M, R, M glide to where those letters sit in the name
   // while the other letters rise in around them, then the logo letters hand over to the typeset ones.
-  logo: { at: 0.4, dur: 0.6, from: 0.95 },
-  split: { at: 0.95, dur: 0.6 },
-  fill: { at: 1.05, stagger: 0.012, dur: 0.25, rise: 10 }, // the other letters, one at a time, left to right
-  handoff: { at: 1.5, dur: 0.2 },
-  // The typeset name is one object all the way: it settles into the window's headline spot, follows it while the window grows,
-  // and trades places with the real headline at the end.
-  dock: { at: 1.85, dur: 0.55 },
+  logo: { at: 0.2, dur: 0.5, from: 0.95 },
+  split: { at: 0.65, dur: 0.5 },
+  fill: { at: 0.75, stagger: 0.01, dur: 0.22, rise: 10 }, // the other letters, one at a time, left to right
+  handoff: { at: 1.15, dur: 0.15 },
+  // The typeset name is one object: it moves from the center to the hero headline while the cover fades away,
+  // then trades places with the real headline.
+  dock: { at: 1.3, dur: 0.5 },
+  cover: { at: 1.3, dur: 0.45 },
   stage: { share: 0.4, max: 560, phoneShare: 0.62 }, // width of the name on the stage, as a share of the viewport
-  frame: { fadeAt: 1.85, fadeDur: 0.3, expandAt: 2.0, expandDur: 0.7, radius: 14, hairline: 1.25 },
-  settleAt: 2.7, // the name hands over to the real headline, hero elements stagger in (CSS), then the intro ends
-  endAfter: 0.9,
-  // Starting size of the window, as a share of the viewport (same aspect ratio as the screen)
-  startScale: { desktop: 0.32, tablet: 0.42, phone: 0.56 },
+  settleAt: 1.8, // the name hands over to the real headline and the hero elements stagger in (CSS)
+  endAfter: 0.85,
 };
 
 const wait = (s) => new Promise((r) => setTimeout(r, s * 1000));
@@ -34,12 +32,11 @@ const anchorIndexes = (words) => [0, 1, 2].map((wi) => wordStart(words, wi));
 
 /** Logo height in px: matches clamp(2rem, 6vw, 3.75rem). */
 const logoHeight = () => Math.min(Math.max(32, window.innerWidth * 0.06), 60);
-const startScale = () => (innerWidth >= 1024 ? INTRO.startScale.desktop : innerWidth >= 640 ? INTRO.startScale.tablet : INTRO.startScale.phone);
 
 /** Fonts first, so the name never swaps mid-intro. Never waits longer than the cap. */
 const ready = () => Promise.race([Promise.all([document.fonts?.load('500 1em Geist'), document.fonts?.ready]), wait(INTRO.readyCap)]);
 
-/** Logo, then the name, then the real page opens from a small centered window to full screen and its hero settles in.
+/** Logo, then the name; the name moves into the hero headline as the cover fades and the hero settles in.
  *  Plays on every load and reload of "/". Escape jumps to the end. Reduced motion gets a short fade. */
 export default function HeroIntro() {
   const [active, setActive] = useState(false);
@@ -56,10 +53,6 @@ export default function HeroIntro() {
   const dock = useMotionValue(0);
   const split = useMotionValue(0);
   const handoff = useMotionValue(0);
-  const scale = useMotionValue(1);
-  const radius = useMotionValue(0);
-  const line = useMotionValue(1); // the hairline's strength, fades out as the window nears full screen
-  const shellOpacity = useMotionValue(1);
 
   const end = () => { finish(); setActive(false); };
 
@@ -83,18 +76,7 @@ export default function HeroIntro() {
     const shell = document.getElementById('app-shell');
     if (!shell) { end(); return undefined; }
 
-    // The shell is the page: a viewport-sized window, scaled down around its center
-    const apply = () => {
-      const s = scale.get();
-      shell.style.transform = s < 0.999 ? `scale(${s})` : '';
-      shell.style.borderRadius = s < 0.999 ? `${radius.get() / s}px` : '';
-      shell.style.boxShadow = s < 0.999 ? `0 0 0 ${INTRO.frame.hairline / s}px color-mix(in srgb, var(--c-ink) ${22 * line.get()}%, transparent)` : '';
-    };
-    const subs = [scale.on('change', apply), radius.on('change', apply), line.on('change', apply), shellOpacity.on('change', (v) => { shell.style.opacity = v; })];
-    scale.set(startScale());
-    radius.set(INTRO.frame.radius);
-    shellOpacity.set(0);
-    apply();
+    const subs = [];
     shell.inert = true; // nothing behind the intro is focusable
     root.dataset.intro = 'playing';
     getLenis()?.stop();
@@ -106,8 +88,7 @@ export default function HeroIntro() {
     const anims = [];
     const at = (s, fn) => timers.push(setTimeout(fn, s * 1000));
     const go = (mv, to, opts) => anims.push(animate(mv, to, opts));
-    const { logo, frame } = INTRO;
-    // (subs is declared above; the letter handlers below are added to it)
+    const { logo } = INTRO;
 
     // Logo fades in, tight and centered
     go(logoOpacity, [0, 1], { duration: logo.dur, delay: logo.at, ease: INTRO.soft });
@@ -125,12 +106,11 @@ export default function HeroIntro() {
     const stageS = (vw >= 640 ? Math.min(vw * INTRO.stage.share, INTRO.stage.max) : vw * INTRO.stage.phoneShare) / natW;
     const stageX = vw / 2 - (box.l + natW / 2) * stageS;
     const stageY = vh / 2 - (box.t + natH / 2) * stageS;
-    // Stage: centered and small. Docked: on the headline, at whatever scale the page window has right now.
+    // Stage: centered and small. Docked: on the headline, at full size.
     const place = () => {
       const d = dock.get();
       const h = h1.getBoundingClientRect();
-      const ss = scale.get();
-      nameEl.style.transform = `translate(${stageX + (h.left - stageX) * d}px, ${stageY + (h.top - stageY) * d}px) scale(${stageS + (ss - stageS) * d})`;
+      nameEl.style.transform = `translate(${stageX + (h.left - stageX) * d}px, ${stageY + (h.top - stageY) * d}px) scale(${stageS + (1 - stageS) * d})`;
     };
     place();
     let raf;
@@ -159,29 +139,22 @@ export default function HeroIntro() {
     go(handoff, [0, 1], { duration: INTRO.handoff.dur, delay: INTRO.handoff.at, ease: 'linear' });
     // The other letters rise in around them, left to right
     letters.current.forEach((el, i) => el && !anchorIdx.includes(i) && go(el, { opacity: [0, 1], top: [INTRO.fill.rise, 0] }, { duration: INTRO.fill.dur, delay: INTRO.fill.at + i * INTRO.fill.stagger, ease: INTRO.soft }));
-    // Dock into the window's headline spot, then trade places with the real headline
+    // Move to the headline's spot, then trade places with the real headline
     go(dock, [0, 1], { duration: INTRO.dock.dur, delay: INTRO.dock.at, ease: INTRO.ease });
     go(nameOpacity, 0, { duration: 0.12, delay: INTRO.settleAt, ease: 'linear' });
-    // The page appears in its small window, then grows to the full viewport as the corners straighten
-    go(shellOpacity, [0, 1], { duration: frame.fadeDur, delay: frame.fadeAt, ease: INTRO.soft });
-    go(scale, [startScale(), 1], { duration: frame.expandDur, delay: frame.expandAt, ease: INTRO.ease });
-    go(line, [1, 1, 0], { duration: frame.expandDur, delay: frame.expandAt, times: [0, 0.35, 0.85], ease: 'linear' });
-    go(radius, [frame.radius, 0], { duration: frame.expandDur, delay: frame.expandAt, ease: INTRO.ease });
-    at(frame.expandAt, () => { root.dataset.intro = 'expand'; });
+    go(cover, [1, 0], { duration: INTRO.cover.dur, delay: INTRO.cover.at, ease: 'linear' });
     at(INTRO.settleAt, () => { root.dataset.intro = 'settle'; });
     at(INTRO.settleAt + INTRO.endAfter, end);
 
-    // Skip: show the page now, let the hero elements fade in, then hand back
+    // Escape: show the page now, let the hero elements fade in, then hand back
     let skipped = false;
     skipRef.current = () => {
       if (skipped) return;
       skipped = true;
       timers.forEach(clearTimeout);
       anims.forEach((a) => a.stop());
-      scale.set(1);
-      radius.set(0);
-      animate(shellOpacity, 1, { duration: 0.25, ease: INTRO.soft });
       animate(cover, 0, { duration: 0.2 });
+      animate(nameOpacity, 0, { duration: 0.12 });
       root.dataset.intro = 'settle';
       timers.push(setTimeout(end, 900));
     };
@@ -202,8 +175,8 @@ export default function HeroIntro() {
   if (!active) return null;
   return (
     <>
-      <motion.div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[999] bg-surface" style={{ opacity: cover }} />
-      <motion.div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[1002] flex items-center justify-center text-ink" style={{ opacity: cover }}>
+      <motion.div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[999] bg-bg" style={{ opacity: cover }} />
+      <motion.div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[1002] flex items-center justify-center text-ink">
         <motion.div className="absolute inset-0" style={{ opacity: logoOpacity, scale: logoScale }}>
           {MARK_LETTERS.map((l, i) => {
             const k = logoHeight() / MARK_HEIGHT;
@@ -236,7 +209,6 @@ function finish() {
   const shell = document.getElementById('app-shell');
   if (shell) {
     shell.inert = false;
-    ['transform', 'borderRadius', 'boxShadow', 'opacity'].forEach((p) => { shell.style[p] = ''; });
   }
   if (!root.dataset.intro) return;
   delete root.dataset.intro;
