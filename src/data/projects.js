@@ -1,6 +1,6 @@
 // Edit content here. Components never hold copy.
 // Per project: categories (Front-End Development, UI/UX Design, Project Management, Full-Stack Development). Optional: problem, solution, result, team, timeline. Fields you leave out are simply not shown. Add only true ones.
-export const projects = [
+const allProjects = [
   {
     id: 'resolve',
     year: '2026',
@@ -179,23 +179,8 @@ export const projects = [
     liveLinks: [{ label: 'Live Demo', url: 'https://mentalease-eight.vercel.app/' }],
   },
   {
-    id: 'digihealth',
-    year: '2025',
-    accent: '#34D399', // card glow and highlights
-    categories: ['Developer'], // label on the shelf card; the category filters were removed, so free text is fine
-    title: 'DigiHealth',
-    role: 'Developer',
-    roleNote: 'Patient Android app & staff web dashboard',
-    description:
-      'Clinic appointment system where patients book through an Android app and staff manage records on a web dashboard.',
-    stack: ['Spring Boot', 'React', 'Kotlin', 'MySQL'],
-    repos: [{ label: 'GitHub', url: 'https://github.com/Mr-cmd-pip/DigiHealth-IT342-GO2-Group3' }],
-    screenshot: null, // [ADD: screenshot at public/images/projects/digihealth.webp]
-    screenshotAlt: 'DigiHealth clinic appointment system screenshot',
-    liveLinks: [], // [ADD: live demo URL if deployed]
-  },
-  {
     id: 'discord-bots',
+    hidden: true, // no cover image yet
     year: '2026',
     accent: '#8B9BFF', // card glow and highlights
     categories: ['Full-Stack Development'], // [ADD: confirm category] was the "Bots" tag, which is no longer a filter
@@ -214,3 +199,6 @@ export const projects = [
     liveLinks: [],
   },
 ];
+
+// Set hidden: true on an entry to keep it here but off the site.
+export const projects = allProjects.filter((p) => !p.hidden);
