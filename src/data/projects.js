@@ -19,6 +19,23 @@ const allProjects = [
     liveLinks: [{ label: 'Live Demo', url: 'https://resolve-live.vercel.app/' }],
   },
   {
+    id: 'lore',
+    year: '2026',
+    accent: '#C4FF3D', // card glow and highlights
+    categories: ['Full-Stack Development', 'UI/UX Design'], // filter chips; the first one is the label on the card
+    title: 'Lore',
+    role: 'Designer & Developer',
+    mode: 'solo', // shelf badge: 'solo' | 'team'
+    roleNote: 'Design and development: import parsers, analytics engine, recap viewer, and export studio',
+    description:
+      'Privacy-first, local-first Wrapped-style recap studio. Exports from Spotify, Discord, GitHub, Netflix, ChatGPT and more are parsed in the browser and turned into swipeable recaps. Nothing is uploaded.',
+    stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'IndexedDB', 'Vitest', 'Playwright'],
+    repos: [{ label: 'GitHub', url: 'https://github.com/Mr-cmd-pip/Lore' }],
+    screenshot: '/images/projects/lore.webp',
+    screenshotAlt: 'Lore recap slides on a dark background beside the headline "Your year, as lore."',
+    liveLinks: [{ label: 'Live Demo', url: 'https://lore-teal.vercel.app' }],
+  },
+  {
     id: 'memora',
     year: '2026',
     accent: '#7C8CFF', // card glow and highlights
