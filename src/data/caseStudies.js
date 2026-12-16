@@ -179,6 +179,59 @@ export const caseStudies = {
     ],
   },
 
+  lore: {
+    overview:
+      'Lore turns the data exports you already own into a Wrapped-style, swipeable recap, entirely in your browser. Year-in-review recaps exist only where a company chooses to build one, and they ask you to trust that company with more data. Lore asks whether the recap can be made where the data already is, with nothing sent anywhere. It is a private beta with no real users yet, and every figure here comes from synthetic demo data.',
+    goals: [
+      'Keep every file on the device: parse in the browser, store in IndexedDB, upload nothing',
+      'Never add up numbers that are not comparable (minutes, messages and films stay in their own units)',
+      'Make labels such as "Night Owl" descriptions of data, with the rule and the numbers visible',
+      'Export the same recap as PNG, video, or PDF in several aspect ratios',
+    ],
+    contributions: {
+      designed: [
+        'Recap slides in the story format: one idea per slide, a colour and motif per platform',
+        'Import studio with a step-by-step flow, a preview before anything is saved, and diagnostics for duplicates and skipped rows',
+        'Export Studio with live preview, and native layouts for 9:16, 1:1, 4:5 and 16:9',
+      ],
+      developed: [
+        'Web-worker parsers for Spotify, Discord, GitHub, Netflix, ChatGPT, YouTube, Letterboxd and Strava, plus a column mapper for any CSV or spreadsheet',
+        'Deterministic analytics engine: Life Lore (a chaptered cross-platform story), Timeline, Lore vs. Lore (refuses unfair comparisons), Lore Identity, and Loreprint (seeded generative art)',
+        'One shared slide renderer used by the viewer and by the PNG, video, and PDF exports',
+        'Optional Supabase accounts, sync, and share links, built and tested but switched off in beta and production builds',
+        'Next.js, React, TypeScript, and Tailwind front end, deployed on Vercel',
+      ],
+      others: ['Solo project, built with Claude Code as an AI coding assistant'],
+    },
+    process: [
+      { title: 'Privacy sets the design', text: 'Each visual question went through one rule: if a design needs data we would rather not keep, change the design. Only normalized records (time, platform, a name, a count) are stored, and message text is never kept.' },
+      { title: 'Deterministic by design', text: 'Analytics are rule-based and recaps use seeded generators, so the same data always gives the same slides. That made screenshot and visual-regression tests possible, with motion frozen in test mode.' },
+      { title: 'Claims backed by checks', text: 'The status, limits, and release gates are written down in the repository. The first version of the help text said ChatGPT conversation titles are never stored. A storage and network check with marker strings showed they are, locally, and the text was corrected.' },
+    ],
+    challenges: [
+      { challenge: 'Large imports failed silently', solution: 'Imports above about 120,000 records overflowed the call stack because of Math.min(...array). Benchmarking from 10,000 to 1,000,000 records found it. A loop-based extent function fixed it, with a regression test on a 1M-record fixture.' },
+      { challenge: 'ZIP bombs', solution: 'A first pre-check trusted the sizes a ZIP declares, which an attacker controls. Entries are now inflated as a stream and aborted at the real size, tested with a 30 MB entry forged to claim 1 KB.' },
+      { challenge: 'One 9:16 card looked wrong in other ratios', solution: 'Square, 4:5, and wide exports have their own compositions that share one renderer. A geometry test renders every slide at four ratios and fails on text outside the frame or overlapping.' },
+      { challenge: 'Video export differs per browser', solution: 'The container is chosen from what the browser can really record, the recorded length is checked with a warning, and browsers without MediaRecorder get an honest "unavailable" message.' },
+    ],
+    results: [
+      '233 unit tests pass (17 skipped), covering parsers, analytics, security, hostile inputs, and database row-level security on PGlite',
+      'Parse-to-preview timing on an Apple M1 with synthetic data: 100k records in 0.27 s, 1M in 2.5 s (about 370 MB main-thread peak)',
+      'Playwright end-to-end tests across Chromium, Firefox, WebKit, and a mobile viewport, with automated accessibility scans',
+    ],
+    limits: [
+      'Only the ChatGPT importer has been checked against a real export; the other seven are fixture-tested and labelled Experimental',
+      'Accounts, sync, and share links have never run against a live Supabase project, so they are off',
+      'No testing on physical devices yet; video and PDF export are experimental and depend on the browser',
+    ],
+    gallery: [
+      { src: '/images/projects/lore-import.webp', alt: 'Lore import studio showing a Spotify file detected with a preview of records, duplicates, and date range', caption: 'Import studio' },
+      { src: '/images/projects/lore-dashboard.webp', alt: 'Lore dashboard with demo data', caption: 'Dashboard' },
+      { src: '/images/projects/lore-compare.webp', alt: 'Lore vs. Lore comparison of two periods', caption: 'Lore vs. Lore' },
+      { src: '/images/projects/lore-studio.webp', alt: 'Lore Export Studio with a 9:16 preview, aspect ratio and resolution options, and slide list', caption: 'Export Studio' },
+    ],
+  },
+
   memora: {
     overview:
       'Memora is a study workspace: write notes, turn notes or uploaded files into drafted flashcards, and review them with spaced repetition.',
