@@ -89,6 +89,17 @@ for (const [b, type, opts] of targets) {
     const shortToc = await page.getByRole('navigation', { name: /On this page/ }).count();
     return (glance > 0 && /Fictional demo data/.test(text) && sameUrl && jumped && shortToc === 0) || `glance ${glance}, jumped ${jumped}, shortToc ${shortToc}`;
   });
+  await t('architecture diagrams: four case studies have one; Lore marks the switched-off accounts step; no overflow', async () => {
+    const found = {};
+    for (const id of ['resolve', 'lore', 'memora', 'waypointr']) {
+      await page.goto(BASE + '/work/' + id, { waitUntil: 'networkidle' });
+      found[id] = await page.locator('#architecture figure ol > li').count();
+      if (!(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))) return `overflow on ${id}`;
+    }
+    await page.goto(BASE + '/work/lore', { waitUntil: 'networkidle' });
+    const off = await page.locator('#architecture').getByText('switched off').count();
+    return (found.resolve === 5 && found.lore === 6 && found.memora === 5 && found.waypointr === 4 && off === 1) || JSON.stringify({ found, off });
+  });
   await t('back home', async () => { await page.goto(BASE + '/', { waitUntil: 'networkidle' }); return true; });
   if (!mobile && b !== 'webkit') {
     await t('shelf: mouse drag changes the card without opening a link', async () => {

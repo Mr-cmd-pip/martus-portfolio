@@ -10,12 +10,33 @@
 //   users: string[]                  who it is for
 //   decisions: [{ title, text }]     design decisions and why
 //   flows: { text, images: [{ src, alt, caption }] }   user flows and wireframes
-//   architecture: { text }           how the pieces fit
+//   architecture: { text, caption, steps: [{ label, off?, items: [{ name, note }] }] }   how the pieces fit, top to bottom; off = built but switched off
 //   testing: string[]                how it was tested and validated
 //   planned: string[]                planned, NOT built
 //   lessons: string[] | future: string[]
 export const caseStudies = {
   resolve: {
+    architecture: {
+      text: 'The same screens run on Supabase or on sample data in the browser, through one Repo interface. The rules that matter live in Postgres, not in the client, so a modified client cannot bypass them.',
+      caption: 'Resolve. Demo mode never touches live data.',
+      steps: [
+        { label: 'Screens', items: [{ name: 'React, TypeScript, Tailwind', note: 'TanStack Query and Table; deployed on Vercel' }] },
+        { label: 'Data layer', items: [{ name: 'Repo interface', note: 'one contract with two implementations' }] },
+        { label: 'Implementations', items: [
+          { name: 'Supabase', note: 'live data, sign-in, and a private bucket for attachments' },
+          { name: 'Demo mode', note: 'sample data in the browser, its own cache, and a visible banner' },
+        ] },
+        { label: 'In Postgres (Supabase)', items: [
+          { name: 'Row-level security, triggers, privileges', note: 'incident lifecycle, priority matrix, version lock, credential rejection' },
+          { name: 'SLA engine in SQL', note: 'time zones, holidays, pause and resume; pg_cron runs it every minute' },
+        ] },
+        { label: 'Checked by', items: [
+          { name: 'Database tests on PGlite', note: 'migrations run in PostgreSQL compiled to WASM, switching roles the way Supabase does' },
+          { name: 'A TypeScript copy of the SLA logic', note: 'compared with the SQL results on shared cases' },
+          { name: 'Browser tests', note: 'Chromium, Firefox and WebKit, with an axe-core scan' },
+        ] },
+      ],
+    },
     glance: { data: 'Fictional demo data, no real users' },
     overview:
       'Resolve is an IT service desk in the spirit of ServiceNow and Jira Service Management: incidents, assignment groups, SLA clocks, a service catalog, assets, reports, and a knowledge base. It is a portfolio project with no real users and only fictional data. Its point is that the rules that matter (who sees which ticket, which status changes are legal, what a business-hours deadline means) are correct and provable, not just plausible in the interface.',
@@ -66,6 +87,22 @@ export const caseStudies = {
   },
 
   waypointr: {
+    architecture: {
+      text: 'There is no server. The data is generated at build time and the whole planner runs in the browser.',
+      caption: 'WayPointr. Counts are from the Dec 2, 2026 snapshot.',
+      steps: [
+        { label: 'Source data', items: [{ name: 'OpenStreetMap exports', note: 'ODbL 1.0; the current snapshot was generated Dec 2, 2026' }] },
+        { label: 'Build step', items: [{ name: 'Data pipeline', note: 'turns the exports into static JSON: 154 routes, 2,727 stops, 186 places, 4,011 landmarks' }] },
+        { label: 'In the browser', items: [
+          { name: 'Planner modules', note: 'graph, priority queue, schedule and fare models, covered by unit tests (the whole suite is 119 tests in 14 files)' },
+          { name: 'Map and panels', note: 'MapLibre GL map, route browser, trip planner and terminals; a bottom sheet on phones' },
+        ] },
+        { label: 'Shipped as', items: [
+          { name: 'Installable PWA', note: 'service worker, and hash routing so it runs on GitHub Pages' },
+          { name: 'GitHub Actions', note: 'typecheck, tests and production build on every push' },
+        ] },
+      ],
+    },
     glance: { data: 'OpenStreetMap snapshot generated Dec 2, 2026' },
     overview:
       'Getting around Cebu by jeepney, bus, or ferry usually means asking people which route to take. WayPointr puts the routes on one map and plans a trip between two places, including transfers and ferry legs between Cebu and Bohol.',
@@ -191,6 +228,18 @@ export const caseStudies = {
   },
 
   lore: {
+    architecture: {
+      text: 'Everything happens on the device. One shared renderer draws the slides, so the viewer and every export look the same.',
+      caption: 'Lore. Nothing is uploaded.',
+      steps: [
+        { label: 'Your files', items: [{ name: 'Exports you already own', note: 'Spotify, Discord, GitHub, Netflix, ChatGPT, YouTube, Letterboxd, Strava, or any CSV or spreadsheet' }] },
+        { label: 'In the browser', items: [{ name: 'Web-worker parsers', note: 'eight platforms, plus a column mapper for any CSV or spreadsheet' }] },
+        { label: 'On the device', items: [{ name: 'IndexedDB', note: 'only normalized records (time, platform, a name, a count); message text is never kept' }] },
+        { label: 'Analytics', items: [{ name: 'Deterministic engine', note: 'rule-based, with seeded generators, so the same data always gives the same slides' }] },
+        { label: 'Rendering', items: [{ name: 'One shared slide renderer', note: 'drives the viewer and the PNG, video and PDF exports in 9:16, 1:1, 4:5 and 16:9' }] },
+        { label: 'Accounts and sharing', off: true, items: [{ name: 'Supabase accounts, sync and share links', note: 'built and tested, but never run against a live project' }] },
+      ],
+    },
     glance: { data: 'Synthetic demo data; private beta, no real users yet' },
     overview:
       'Lore turns the data exports you already own into a Wrapped-style, swipeable recap, entirely in your browser. Year-in-review recaps exist only where a company chooses to build one, and they ask you to trust that company with more data. Lore asks whether the recap can be made where the data already is, with nothing sent anywhere. It is a private beta with no real users yet, and every figure here comes from synthetic demo data.',
@@ -245,6 +294,23 @@ export const caseStudies = {
   },
 
   memora: {
+    architecture: {
+      text: 'AI is a helper, not an author: it drafts, and nothing is saved until the user approves the preview.',
+      caption: 'Memora.',
+      steps: [
+        { label: 'Input', items: [
+          { name: 'Notes', note: 'Markdown editor with autosave' },
+          { name: 'Uploaded files', note: 'PDF, Word, PowerPoint, Markdown, text, images, ZIP; checked by content, up to 4 MB' },
+        ] },
+        { label: 'AI generation', items: [
+          { name: 'Gemini, then its cheaper model, then Claude', note: 'refusals and safety blocks are never retried on another provider; per-user limits and a usage log' },
+          { name: 'Capped requests', note: '60,000 characters each; longer files are processed by page range, never silently cut' },
+        ] },
+        { label: 'Preview', items: [{ name: 'Drafted flashcards', note: 'saved only after the user approves them' }] },
+        { label: 'Storage', items: [{ name: 'Prisma and SQLite', note: 'notes, decks and cards, with private, unlisted or public sharing' }] },
+        { label: 'Review', items: [{ name: 'Spaced repetition', note: 'an SM-2 variant with four confidence ratings' }] },
+      ],
+    },
     overview:
       'Memora is a study workspace: write notes, turn notes or uploaded files into drafted flashcards, and review them with spaced repetition.',
     goals: [

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import ArchDiagram from '../components/ArchDiagram';
 import Button from '../components/Button';
 import Carousel from '../components/Carousel';
 import { projectLinks } from '../components/projectLinks';
@@ -121,7 +122,12 @@ function CaseStudyPage({ i }) {
       </>
     )],
     ['decisions', 'Design decisions', cs.decisions, () => <Titled items={cs.decisions} />],
-    ['architecture', 'Technical architecture', cs.architecture, () => <p className="t-base">{cs.architecture.text}</p>],
+    ['architecture', 'Technical architecture', cs.architecture, () => (
+      <>
+        {cs.architecture.text && <p className="t-base">{cs.architecture.text}</p>}
+        {cs.architecture.steps && <ArchDiagram steps={cs.architecture.steps} caption={cs.architecture.caption} />}
+      </>
+    )],
     ['solution', 'Solution', p.solution, () => <p className="t-lg">{p.solution}</p>],
     ['challenges', 'Challenges and solutions', cs.challenges, () => (
       <div className="flex flex-col">
