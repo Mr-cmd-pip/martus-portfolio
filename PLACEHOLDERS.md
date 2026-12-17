@@ -3,7 +3,7 @@
 **Content only you can supply (nothing is invented; empty fields are hidden on the site)**
 - Discord Bots has no screenshot or case study, so it is listed under "More projects" with links to its two repos only. Its category (Full-Stack Development) is a guess; confirm. Add a screenshot and remove `linkOnly` to give it a page.
 - Statuses: only "Live demo" is derived. Add `status` to a project to show anything else.
-- Dates: leadership roles (except Klase) and all certifications have no dates.
+- Dates: leadership roles (except Klase) have no dates.
 - Experience, awards, volunteer entries, "now building/learning", "learning" skills: lists are empty.
 - Testimonials, blog/notes, GitHub contribution graph: not built.
 
