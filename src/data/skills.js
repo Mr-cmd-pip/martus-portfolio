@@ -3,34 +3,33 @@
 export const skills = [
   {
     category: 'Front-End Development',
-    shownIn: ['WayPointr', 'ReadKomi', 'Memora'],
-    items: ['React', 'Next.js', 'JavaScript', 'TypeScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'MapLibre GL', 'Responsive layouts', 'REST API integration'],
+    shownIn: ['Resolve', 'Lore', 'Memora', 'WayPointr'],
+    items: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'MapLibre GL', 'IndexedDB', 'Responsive layouts'],
   },
   {
     category: 'UI/UX Design',
-    shownIn: ['Klase', 'Memora'],
+    shownIn: ['Klase', 'Memora', 'Lore'],
     items: ['Figma', 'Wireframing', 'User flows', 'Layout & visual hierarchy', 'Typography & color systems', 'Design systems'],
   },
   {
+    category: 'Back-End and Data',
+    shownIn: ['Resolve', 'Memora', 'Klase'],
+    items: ['Supabase', 'PostgreSQL', 'SQLite', 'Prisma', 'Node.js', 'Python', 'Django', 'Google Gemini API'],
+  },
+  {
     category: 'Project Management',
-    shownIn: ['Japlearn 2.0', 'MentalEase', 'Klase'],
+    shownIn: ['Japlearn 2.0', 'MentalEase'],
     items: ['Scrum', 'Agile', 'Sprint planning', 'Project planning', 'Risk management', 'Requirements documentation', 'Gantt charts', 'Team coordination'],
   },
   {
-    category: 'Back-End and Databases',
-    shownIn: ['Klase', 'Memora', 'ReadKomi'],
-    items: ['Python', 'Django', 'Node.js', 'Spring Boot', 'Java', 'PHP', 'C / C++', 'MySQL', 'PostgreSQL', 'SQLite', 'Prisma', 'Supabase', 'REST APIs'],
-  },
-  {
-    category: 'Testing and Quality',
-    shownIn: ['WayPointr', 'ReadKomi', 'Memora'],
-    items: ['Vitest', 'Postman', 'Accessibility checks (axe, contrast audits)'],
-  },
-  {
-    category: 'Tools and Platforms',
-    items: ['Git', 'GitHub', 'VS Code', 'Docker', 'Vercel', 'Claude', 'GitHub Copilot', 'Antigravity'],
+    category: 'Testing and Tools',
+    shownIn: ['Resolve', 'Lore', 'WayPointr'],
+    items: ['Vitest', 'Playwright', 'Accessibility checks (axe, contrast audits)', 'Git', 'GitHub', 'VS Code', 'Docker', 'Vercel', 'Claude'],
   },
 ];
+
+// Quiet line under the groups: used, but no portfolio project shows it.
+export const alsoWorkedWith = ['C / C++', 'Java'];
 
 // Optional: things you are learning right now. The list is hidden while empty.
 export const learning = [];

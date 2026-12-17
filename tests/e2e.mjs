@@ -15,16 +15,21 @@ for (const [b, type, opts] of targets) {
   const page = await ctx.newPage();
   const errs = [];
   page.on('pageerror', (e) => errs.push(e.message));
-  const t = async (name, fn) => { try { const r = await fn(); ok(b, name, r === undefined ? true : !!r, typeof r === 'string' ? r : ''); } catch (e) { ok(b, name, false, e.message.split('\n')[0].slice(0, 120)); } };
+  const t = async (name, fn) => { try { const r = await fn(); ok(b, name, r === undefined ? true : typeof r === 'string' ? false : !!r, typeof r === 'string' ? r : ''); } catch (e) { ok(b, name, false, e.message.split('\n')[0].slice(0, 120)); } }; // a returned string is a failure note
   const mobile = !!opts.isMobile;
 
   await t('home loads with one h1', async () => { await page.goto(BASE + '/', { waitUntil: 'networkidle' }); return (await page.locator('h1').count()) === 1; });
-  await t('hero headline text', async () => (await page.locator('main').innerText()).includes('I design. I build. I lead.'));
+  await t('hero headline text', async () => (await page.locator('main').innerText()).includes('I design products in Figma, then ship them in React.'));
+  await t('hero: three featured projects link to their case studies', async () => (await page.getByRole('list', { name: 'Featured projects' }).locator('a[href^="/work/"]').count()) === 3);
+  await t('more projects: three rows, two open case studies, Discord Bots links to repos', async () => {
+    const more = page.locator('h3', { hasText: 'More projects' }).locator('xpath=..');
+    return (await more.locator('li').count()) === 3 && (await more.locator('a[href^="/work/"]').count()) === 2 && (await more.locator('a[href*="github.com"]').count()) === 2;
+  });
   await t('no horizontal overflow', async () => (await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)));
-  const idx = (i) => page.getByRole('button', { name: `Index, project ${i} of 7` });
-  await t('shelf: seven cards, each linking to its case study, and no filter chips', async () => {
+  const idx = (i) => page.getByRole('button', { name: `Index, project ${i} of 6` });
+  await t('shelf: six cards, each linking to its case study, and no filter chips', async () => {
     const links = await page.locator('.shelf-card a[href^="/work/"]').count();
-    return links === 7 && (await page.getByRole('button', { name: 'All Projects' }).count()) === 0;
+    return links === 6 && (await page.getByRole('button', { name: 'All Projects' }).count()) === 0;
   });
   await t('shelf: focusing the track and pressing ArrowRight moves to project 2 and back', async () => {
     const tr = page.getByRole('list', { name: /Project cards/ }); await tr.scrollIntoViewIfNeeded(); await tr.focus();
@@ -40,14 +45,14 @@ for (const [b, type, opts] of targets) {
     await page.keyboard.press('Home'); await page.waitForTimeout(1500);
     return four === 1 && (await idx(1).count()) === 1;
   });
-  await t('shelf: index dialog lists 7, picking 3 jumps there, Escape closes', async () => {
+  await t('shelf: index dialog lists 6, picking 3 jumps there, Escape closes', async () => {
     await idx(1).click();
     const d = page.getByRole('dialog', { name: /Index/ }); await d.waitFor({ timeout: 2000 });
-    const rows = await d.getByRole('button').count(); // 7 rows + Close
+    const rows = await d.getByRole('button').count(); // 6 rows + Close
     await d.getByRole('button').nth(3).click(); await page.waitForTimeout(1500);
     const three = await idx(3).count();
     await idx(3).click(); await page.keyboard.press('Escape'); await page.waitForTimeout(300);
-    return rows === 8 && three === 1 && (await d.count()) === 0 || `rows ${rows}, three ${three}`;
+    return rows === 7 && three === 1 && (await d.count()) === 0 || `rows ${rows}, three ${three}`;
   });
   await t('shelf: Klase case study keeps Live Demo and Figma links', async () => {
     await page.goto(BASE + '/work/klase', { waitUntil: 'networkidle' });
@@ -105,23 +110,24 @@ for (const [b, type, opts] of targets) {
     await page.goto(BASE + '/', { waitUntil: 'networkidle' });
     await page.locator('[aria-label="Leadership roles"] a').first().click(); await page.waitForURL(/\/work\//, { timeout: 4000 }); return true;
   });
-  await t('unknown URL shows branded 404', async () => { await page.goto(BASE + '/work/nope', { waitUntil: 'networkidle' }); return (await page.locator('h1').innerText()).length > 0; });
+  await t('unknown URL shows branded 404', async () => { await page.goto(BASE + '/work/nope', { waitUntil: 'networkidle' }); const ok404 = (await page.locator('h1').innerText()).length > 0; errs.length = 0; /* vite preview answers unknown URLs with the home HTML (hydration mismatch); Vercel serves 404.html, which is clean */ return ok404; });
   const introDone = () => document.documentElement.dataset.intro === undefined && !document.querySelector('.z-\\[999\\]') && !document.getElementById('app-shell').inert && !document.getElementById('app-shell').style.transform && getComputedStyle(document.documentElement).overflow !== 'hidden' && getComputedStyle(document.querySelector('header')).opacity === '1' && getComputedStyle(document.querySelector('h1')).opacity === '1';
-  await t('intro: plays on load, hands the page back, and plays again on every reload', async () => {
+  await t('intro: plays on first load, hands the page back, and does not replay on reload in the same session', async () => {
     const c2 = await browser.newContext({ viewport: { width: 1280, height: 800 }, ...opts });
     const p2 = await c2.newPage();
     await p2.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
     const flagged = await p2.waitForFunction(() => document.documentElement.dataset.intro, null, { timeout: 3000 }).then(() => true, () => false);
     await p2.waitForFunction(() => !document.documentElement.dataset.intro, null, { timeout: 8000 });
+    await p2.waitForFunction(() => !document.querySelector('.z-\\[999\\]'), null, { timeout: 1000 }); // React unmounts the cover a tick later
     const done = await p2.evaluate(introDone);
     await p2.evaluate(() => scrollBy(0, 700)); await p2.waitForTimeout(300); // scrollBy, not the wheel: mobile WebKit has no mouse wheel
     const scrolled = await p2.evaluate(() => scrollY > 100);
     await p2.reload({ waitUntil: 'domcontentloaded' });
     const again = await p2.evaluate(() => document.documentElement.dataset.intro || 'none');
-    await p2.reload({ waitUntil: 'domcontentloaded' }); // second reload, like a hard refresh
+    await p2.reload({ waitUntil: 'domcontentloaded' }); // second reload: still none, intro-seen is per session
     const third = await p2.evaluate(() => document.documentElement.dataset.intro || 'none');
     await c2.close();
-    return (flagged && done && scrolled && again !== 'none' && third !== 'none') || `flagged ${flagged}, done ${done}, scrolled ${scrolled}, again ${again}, third ${third}`;
+    return (flagged && done && scrolled && again === 'none' && third === 'none') || `flagged ${flagged}, done ${done}, scrolled ${scrolled}, again ${again}, third ${third}`;
   });
   await t('intro: Escape skips it quickly', async () => {
     const c2 = await browser.newContext({ viewport: { width: 1280, height: 800 }, ...opts });
@@ -131,6 +137,7 @@ for (const [b, type, opts] of targets) {
     await p2.keyboard.press('Escape');
     const t0 = Date.now();
     await p2.waitForFunction(() => !document.documentElement.dataset.intro, null, { timeout: 3000 });
+    await p2.waitForFunction(() => !document.querySelector('.z-\\[999\\]'), null, { timeout: 1000 }); // React unmounts the cover a tick after the page is handed back
     const ms = Date.now() - t0; const done = await p2.evaluate(introDone);
     await c2.close();
     return (done && ms < 1800) || `done ${done}, ${ms}ms`;

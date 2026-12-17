@@ -4,7 +4,7 @@ export const SITE = 'https://martus-portfolio.vercel.app';
 const OG_IMAGE = `${SITE}/og-preview.png`;
 
 const HOME = {
-  title: 'Matthew Rimar Martus — UI/UX Designer, Front-end Developer & Project Management',
+  title: 'Matthew Rimar Martus — UI/UX Designer & Front-end Developer',
   description:
     'Portfolio of Matthew Rimar Martus, a fourth-year BS Information Technology student at Cebu Institute of Technology – University. Open to internships and freelance work.',
 };

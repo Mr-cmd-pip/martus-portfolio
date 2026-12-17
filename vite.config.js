@@ -18,8 +18,8 @@ const siteHeaders = Object.fromEntries(
 const sitemap = () => ({
   name: 'sitemap',
   apply: 'build',
-  closeBundle() {
-    const ids = [...readFileSync(new URL('./src/data/projects.js', import.meta.url), 'utf8').matchAll(/^\s+id: '([^']+)'/gm)].map((m) => m[1]);
+  async closeBundle() {
+    const ids = (await import('./src/data/projects.js')).projects.map((p) => p.id); // only projects that get a page
     const urls = ['/', ...ids.map((id) => `/work/${id}`)].map((u) => `  <url><loc>https://martus-portfolio.vercel.app${u}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>`);
     copyFileSync(new URL('./dist/404/index.html', import.meta.url), new URL('./dist/404.html', import.meta.url)); // Vercel looks for /404.html
     rmSync(new URL('./dist/404', import.meta.url), { recursive: true }); // so /404 itself is not a 200 page

@@ -1,7 +1,7 @@
-/** 16:10 screenshot slot. Fixed aspect ratio so images never shift layout. */
-export default function ProjectMedia({ project, className = '', eager = false, sizes = '(min-width: 1024px) 480px, (min-width: 640px) 50vw, 100vw' }) {
+/** Screenshot slot, 16:10 unless `aspect` says otherwise. Fixed aspect ratio so images never shift layout. */
+export default function ProjectMedia({ project, className = '', aspect = 'aspect-[16/10]', eager = false, sizes = '(min-width: 1024px) 480px, (min-width: 640px) 50vw, 100vw' }) {
   return (
-    <div className={`relative aspect-[16/10] overflow-hidden border border-line bg-surface ${className}`}>
+    <div className={`relative ${aspect} overflow-hidden border border-line bg-surface ${className}`}>
       {project.screenshot ? (
         <img
           src={project.screenshot}

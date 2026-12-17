@@ -37,7 +37,7 @@ const logoHeight = () => Math.min(Math.max(32, window.innerWidth * 0.06), 60);
 const ready = () => Promise.race([Promise.all([document.fonts?.load('500 1em Geist'), document.fonts?.ready]), wait(INTRO.readyCap)]);
 
 /** Logo, then the name; the name moves into the hero headline as the cover fades and the hero settles in.
- *  Plays on every load and reload of "/". Escape jumps to the end. Reduced motion gets a short fade. */
+ *  Plays once per browser session on "/" (theme-init.js sets intro-seen). Escape jumps to the end. Reduced motion gets a short fade. */
 export default function HeroIntro() {
   const [active, setActive] = useState(false);
   const skipRef = useRef(null);

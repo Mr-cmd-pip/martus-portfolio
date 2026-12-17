@@ -19,16 +19,18 @@ Components never hold copy. Edit these files in `src/data/`:
 
 | File | What |
 | --- | --- |
-| `hero.js` | headline, rotating roles, subtitle, flashcards, resume path |
+| `hero.js` | role line, headline, subtitle, featured project ids (hero thumbnails), calls to action, resume path |
 | `about.js` | heading, paragraphs, facts, optional `now: { building, learning }` |
 | `projects.js` | projects (see below) |
-| `skills.js` | skill groups, optional `learning` list |
+| `skills.js` | skill groups, `alsoWorkedWith` line, optional `learning` list |
 | `leadership.js`, `certifications.js` | tables in Credentials |
 | `experience.js`, `education.js`, `awards.js`, `volunteer.js` | tables in About. **Empty list = section hidden.** |
 | `profile.js` | name, location, email, socials, footer facts |
 | `nav.js` | nav links |
 
-**Add a project:** add an object to `projects.js` (`id` becomes the URL `/work/<id>`; a page and sitemap entry are generated at build). It appears on the Projects shelf automatically. Fields the shelf uses: `title`, `categories` (the first is shown), `year` (a four-digit string; anything else shows as a dash), `description`, `stack` (first five shown), `screenshot` (leave `null` and a styled placeholder cover appears), `accent` (the soft glow colour), and optional `mode: 'solo' | 'team'` (otherwise `team` or any role other than "Solo Project" means Team), `status` (otherwise "Live demo" shows when there is a live link), `order` (a number pins the project earlier on the shelf; the rest go newest year first, then in file order). Optional `problem`, `solution`, `result`, `team`, `timeline`, `screenshots: [{ src, alt }]` appear on the case-study page only when present. Role, live and GitHub links appear on the case-study page, not the shelf. Never add numbers you can't back up.
+**Add a project:** add an object to `projects.js` (`id` becomes the URL `/work/<id>`; a page and sitemap entry are generated at build). It appears on the Projects shelf automatically. Fields the shelf uses: `title`, `categories` (the first is shown), `year` (a four-digit string; anything else shows as a dash), `description`, `stack` (first five shown), `screenshot` (leave `null` and a styled placeholder cover appears), `accent` (the soft glow colour), and optional `mode: 'solo' | 'team'` (otherwise `team` or any role other than "Solo Project" means Team), `status` (otherwise "Live demo" shows when there is a live link), `order` (a number pins the project earlier on the shelf; the rest go newest year first, then in file order), `more: true` (leave it off the shelf and list it under "More projects", still with its case-study page), `linkOnly: true` (list it under "More projects" with links to its repos and no case-study page). Optional `problem`, `solution`, `result`, `team`, `timeline`, `screenshots: [{ src, alt }]` appear on the case-study page only when present. Role, live and GitHub links appear on the case-study page, not the shelf. Never add numbers you can't back up.
+
+**Hero:** the three thumbnails beside the headline are the ids in `hero.featured`; each needs a `screenshot`.
 
 **Projects shelf:** `ProjectShelf.jsx` is a CSS-3D coverflow (wheel, drag, arrow keys, click a side card, numbered Index). It switches to a plain swipe row below 861px wide, with reduced motion, when Save-Data is on, or on low-memory or 2-core devices (`can3D` in that file). Spring feel is `STIFFNESS` and `DAMPING` at the top of the file.
 
@@ -41,6 +43,7 @@ No form: visitors copy the email or open their mail app (`src/data/profile.js` â
 ## Interactions
 
 - **âŒ˜K / Ctrl+K** palette; `g h` home, `g p` projects, `t` theme, `?` help (`Shortcuts.jsx`).
+- **Intro:** plays once per browser session on `/` (`intro-seen` in sessionStorage; see `public/theme-init.js`). Escape skips it.
 - **Easter egg:** Konami code opens Snake.
 - Smooth scroll (Lenis) only on fine pointers without reduced motion. All motion is transform/opacity and off under `prefers-reduced-motion`.
 

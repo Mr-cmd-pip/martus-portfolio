@@ -2,7 +2,7 @@ import { siteData } from '../data/portfolio';
 import Section from './Section';
 
 export default function Skills() {
-  const { skills, learning } = siteData;
+  const { skills, learning, alsoWorkedWith } = siteData;
   return (
     <Section id="skills" title="Skills">
       <div className="flex flex-col gap-16 overflow-x-clip">
@@ -21,6 +21,10 @@ export default function Skills() {
             </div>
           ))}
         </div>
+
+        {alsoWorkedWith.length > 0 && (
+          <p className="t-label-sm text-muted">Also worked with: {alsoWorkedWith.join(', ')}</p>
+        )}
 
         {learning.length > 0 && (
           <div className="flex flex-col gap-3 border border-line bg-surface p-6">

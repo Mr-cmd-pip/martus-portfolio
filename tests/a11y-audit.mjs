@@ -11,6 +11,7 @@ const out = { overflow: [], axe: [], console: [] };
 
 for (const theme of ['light', 'dark']) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, colorScheme: theme, bypassCSP: true });
+  await ctx.addInitScript(() => sessionStorage.setItem('intro-off', '1')); // the intro makes the page inert for ~2s; scan the page itself
   const page = await ctx.newPage();
   page.on('console', (m) => { if (m.type() === 'error') out.console.push(`${theme} ${page.url()} ${m.text().slice(0, 140)}`); });
   for (const r of routes) {

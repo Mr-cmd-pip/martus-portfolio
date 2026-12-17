@@ -3,6 +3,7 @@
 const allProjects = [
   {
     id: 'resolve',
+    order: 1,
     year: '2026',
     accent: '#F59E0B', // card glow and highlights
     categories: ['Full-Stack Development'], // filter chips; the first one is the label on the card
@@ -20,6 +21,7 @@ const allProjects = [
   },
   {
     id: 'lore',
+    order: 2,
     year: '2026',
     accent: '#C4FF3D', // card glow and highlights
     categories: ['Full-Stack Development', 'UI/UX Design'], // filter chips; the first one is the label on the card
@@ -37,6 +39,7 @@ const allProjects = [
   },
   {
     id: 'memora',
+    order: 3,
     year: '2026',
     accent: '#7C8CFF', // card glow and highlights
     categories: ['Full-Stack Development', 'UI/UX Design'], // filter chips; the first one is the label on the card
@@ -54,6 +57,7 @@ const allProjects = [
   },
   {
     id: 'waypointr',
+    order: 4,
     year: '2026',
     accent: '#FF6B6B', // card glow and highlights
     categories: ['Front-End Development'], // filter chips; the first one is the label on the card
@@ -83,6 +87,7 @@ const allProjects = [
   },
   {
     id: 'japlearn-2',
+    order: 5,
     year: '2026',
     accent: '#A855F7', // card glow and highlights
     categories: ['Project Management'], // filter chips; the first one is the label on the card
@@ -122,6 +127,7 @@ const allProjects = [
   },
   {
     id: 'klase',
+    order: 6,
     year: '2024',
     accent: '#38BDF8', // card glow and highlights
     categories: ['UI/UX Design'], // filter chips; the first one is the label on the card
@@ -150,6 +156,7 @@ const allProjects = [
   },
   {
     id: 'readkomi',
+    more: true, // listed under More projects, not on the shelf
     year: '2026',
     accent: '#FF5FA2', // card glow and highlights
     categories: ['Front-End Development', 'Full-Stack Development'], // filter chips; the first one is the label on the card
@@ -176,6 +183,7 @@ const allProjects = [
   },
   {
     id: 'mentalease',
+    more: true,
     year: '2025',
     accent: '#4FD1A5', // card glow and highlights
     categories: ['Project Management'], // filter chips; the first one is the label on the card
@@ -197,7 +205,7 @@ const allProjects = [
   },
   {
     id: 'discord-bots',
-    hidden: true, // no cover image yet
+    linkOnly: true, // no case-study page yet: listed under More projects with links to its repos
     year: '2026',
     accent: '#8B9BFF', // card glow and highlights
     categories: ['Full-Stack Development'], // [ADD: confirm category] was the "Bots" tag, which is no longer a filter
@@ -217,5 +225,6 @@ const allProjects = [
   },
 ];
 
-// Set hidden: true on an entry to keep it here but off the site.
-export const projects = allProjects.filter((p) => !p.hidden);
+// hidden: true keeps an entry here but off the site. linkOnly: true lists it under More projects with repo links and no case-study page.
+export const projects = allProjects.filter((p) => !p.hidden && !p.linkOnly);
+export const linkOnlyProjects = allProjects.filter((p) => p.linkOnly && !p.hidden);
