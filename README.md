@@ -43,7 +43,7 @@ No form: visitors copy the email or open their mail app (`src/data/profile.js` â
 ## Interactions
 
 - **âŒ˜K / Ctrl+K** palette; `g h` home, `g p` projects, `t` theme, `?` help (`Shortcuts.jsx`).
-- **Intro:** about 2 s, once per browser session on `/` (`intro-seen` in sessionStorage; see `public/theme-init.js`). Any key, wheel, touch or click skips it, and the page stays readable to assistive tech while it plays.
+- **Intro:** about 2 s, once per browser session on `/`, skipped on phones (under 640px) and with Save-Data (`intro-seen` in sessionStorage; see `public/theme-init.js`). Any key, wheel, touch or click skips it, and the page stays readable to assistive tech while it plays.
 - **Projects view:** Carousel (default) or Grid, with Prev/Next buttons and a position counter on the carousel.
 - **Easter egg:** Konami code opens Snake.
 - Smooth scroll (Lenis) only on fine pointers without reduced motion. All motion is transform/opacity and off under `prefers-reduced-motion`.

@@ -128,8 +128,9 @@ for (const [b, type, opts] of targets) {
     await page.locator('[aria-label="Leadership roles"] a').first().click(); await page.waitForURL(/\/work\//, { timeout: 4000 }); return true;
   });
   await t('unknown URL shows branded 404', async () => { await page.goto(BASE + '/work/nope', { waitUntil: 'networkidle' }); const ok404 = (await page.locator('h1').innerText()).length > 0; errs.length = 0; /* vite preview answers unknown URLs with the home HTML (hydration mismatch); Vercel serves 404.html, which is clean */ return ok404; });
+  const ti = mobile ? async () => {} : t; // the intro is skipped on phones; they get their own test below
   const introDone = () => document.documentElement.dataset.intro === undefined && !document.querySelector('.z-\\[999\\]') && !document.getElementById('app-shell').inert && !document.getElementById('app-shell').style.transform && getComputedStyle(document.documentElement).overflow !== 'hidden' && getComputedStyle(document.querySelector('header')).opacity === '1' && getComputedStyle(document.querySelector('h1')).opacity === '1';
-  await t('intro: plays on first load, hands the page back, and does not replay on reload in the same session', async () => {
+  await ti('intro: plays on first load, hands the page back, and does not replay on reload in the same session', async () => {
     const c2 = await browser.newContext({ viewport: { width: 1280, height: 800 }, ...opts });
     const p2 = await c2.newPage();
     await p2.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
@@ -146,7 +147,7 @@ for (const [b, type, opts] of targets) {
     await c2.close();
     return (flagged && done && scrolled && again === 'none' && third === 'none') || `flagged ${flagged}, done ${done}, scrolled ${scrolled}, again ${again}, third ${third}`;
   });
-  await t('intro: Escape skips it quickly', async () => {
+  await ti('intro: Escape skips it quickly', async () => {
     const c2 = await browser.newContext({ viewport: { width: 1280, height: 800 }, ...opts });
     const p2 = await c2.newPage();
     await p2.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
@@ -159,7 +160,15 @@ for (const [b, type, opts] of targets) {
     await c2.close();
     return (done && ms < 1800) || `done ${done}, ${ms}ms`;
   });
-  await t('intro: reduced motion gets a short fade and no overlay', async () => {
+  if (mobile) await t('intro: skipped on phones, the hero is visible at once', async () => {
+    const c2 = await browser.newContext({ ...opts });
+    const p2 = await c2.newPage();
+    await p2.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
+    const r = await p2.evaluate(() => ({ intro: document.documentElement.dataset.intro ?? 'none', h1: getComputedStyle(document.querySelector('h1')).opacity, shell: getComputedStyle(document.getElementById('app-shell')).opacity }));
+    await c2.close();
+    return (r.intro === 'none' && r.h1 === '1' && r.shell === '1') || JSON.stringify(r);
+  });
+  await ti('intro: reduced motion gets a short fade and no overlay', async () => {
     const c2 = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce', ...opts });
     const p2 = await c2.newPage();
     await p2.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
