@@ -6,23 +6,24 @@ import { MARK_HEIGHT, MARK_LETTERS, MARK_WIDTH } from './markPaths';
 
 // Tune the feel here. Times are seconds from the start of the intro.
 const INTRO = {
-  readyCap: 0.8, // max wait for fonts before starting anyway
-  hardStop: 4, // safety: the page is always handed back by now
+  readyCap: 0.5, // max wait for fonts before starting anyway
+  hardStop: 3, // safety: the page is always handed back by now
   ease: [0.76, 0, 0.24, 1], // movement
   soft: [0.16, 1, 0.3, 1], // fades and entrances
   // The initials become the name: the logo's M, R, M glide to where those letters sit in the name
   // while the other letters rise in around them, then the logo letters hand over to the typeset ones.
-  logo: { at: 0.2, dur: 0.5, from: 0.95 },
-  split: { at: 0.65, dur: 0.5 },
-  fill: { at: 0.75, stagger: 0.01, dur: 0.22, rise: 10 }, // the other letters, one at a time, left to right
-  handoff: { at: 1.15, dur: 0.15 },
+  logo: { at: 0.1, dur: 0.35, from: 0.95 },
+  split: { at: 0.45, dur: 0.4 },
+  fill: { at: 0.5, stagger: 0.008, dur: 0.18, rise: 10 }, // the other letters, one at a time, left to right
+  handoff: { at: 0.85, dur: 0.12 },
   // The typeset name is one object: it moves from the center to the hero headline while the cover fades away,
   // then trades places with the real headline.
-  dock: { at: 1.3, dur: 0.5 },
-  cover: { at: 1.3, dur: 0.45 },
+  dock: { at: 0.9, dur: 0.45 },
+  cover: { at: 0.9, dur: 0.4 },
   stage: { share: 0.4, max: 560, phoneShare: 0.62 }, // width of the name on the stage, as a share of the viewport
-  settleAt: 1.8, // the name hands over to the real headline and the hero elements stagger in (CSS)
-  endAfter: 0.85,
+  settleAt: 1.4, // the name hands over to the real headline and the hero elements stagger in (CSS)
+  endAfter: 0.6,
+  skipEnd: 0.5, // after any input: the page is handed back this soon
 };
 
 const wait = (s) => new Promise((r) => setTimeout(r, s * 1000));
@@ -37,7 +38,7 @@ const logoHeight = () => Math.min(Math.max(32, window.innerWidth * 0.06), 60);
 const ready = () => Promise.race([Promise.all([document.fonts?.load('500 1em Geist'), document.fonts?.ready]), wait(INTRO.readyCap)]);
 
 /** Logo, then the name; the name moves into the hero headline as the cover fades and the hero settles in.
- *  Plays once per browser session on "/" (theme-init.js sets intro-seen). Escape jumps to the end. Reduced motion gets a short fade. */
+ *  Plays once per browser session on "/" (theme-init.js sets intro-seen). Any input (key, wheel, touch, click) jumps to the end. Reduced motion gets a short fade. */
 export default function HeroIntro() {
   const [active, setActive] = useState(false);
   const skipRef = useRef(null);
@@ -77,13 +78,9 @@ export default function HeroIntro() {
     if (!shell) { end(); return undefined; }
 
     const subs = [];
-    shell.inert = true; // nothing behind the intro is focusable
     root.dataset.intro = 'playing';
     getLenis()?.stop();
 
-    const block = (e) => e.preventDefault(); // Lenis scrolls programmatically, so overflow: hidden alone is not enough
-    window.addEventListener('wheel', block, { passive: false });
-    window.addEventListener('touchmove', block, { passive: false });
     const timers = [];
     const anims = [];
     const at = (s, fn) => timers.push(setTimeout(fn, s * 1000));
@@ -146,7 +143,7 @@ export default function HeroIntro() {
     at(INTRO.settleAt, () => { root.dataset.intro = 'settle'; });
     at(INTRO.settleAt + INTRO.endAfter, end);
 
-    // Escape: show the page now, let the hero elements fade in, then hand back
+    // Any input: show the page now, let the hero elements fade in, then hand back
     let skipped = false;
     skipRef.current = () => {
       if (skipped) return;
@@ -156,18 +153,18 @@ export default function HeroIntro() {
       animate(cover, 0, { duration: 0.2 });
       animate(nameOpacity, 0, { duration: 0.12 });
       root.dataset.intro = 'settle';
-      timers.push(setTimeout(end, 900));
+      timers.push(setTimeout(end, INTRO.skipEnd * 1000));
     };
-    const onKey = (e) => { if (e.key === 'Escape') skipRef.current?.(); };
-    window.addEventListener('keydown', onKey);
+    // Any input skips it: the intro never makes anyone wait or fights their scrolling
+    const onInput = () => skipRef.current?.();
+    const inputs = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+    inputs.forEach((t) => window.addEventListener(t, onInput, { passive: true }));
 
     return () => {
       timers.forEach(clearTimeout);
       anims.forEach((a) => a.stop());
       subs.forEach((u) => u());
-      window.removeEventListener('wheel', block);
-      window.removeEventListener('touchmove', block);
-      window.removeEventListener('keydown', onKey);
+        inputs.forEach((t) => window.removeEventListener(t, onInput));
       skipRef.current = null;
     };
   }, [active]);
@@ -207,9 +204,6 @@ export default function HeroIntro() {
 function finish() {
   const root = document.documentElement;
   const shell = document.getElementById('app-shell');
-  if (shell) {
-    shell.inert = false;
-  }
   if (!root.dataset.intro) return;
   delete root.dataset.intro;
   getLenis()?.start();

@@ -34,7 +34,7 @@ Components never hold copy. Edit these files in `src/data/`:
 
 **Projects shelf:** `ProjectShelf.jsx` is a CSS-3D coverflow (wheel, drag, arrow keys, click a side card, numbered Index). It switches to a plain swipe row below 861px wide, with reduced motion, when Save-Data is on, or on low-memory or 2-core devices (`can3D` in that file). Spring feel is `STIFFNESS` and `DAMPING` at the top of the file.
 
-**Images:** run `node scripts/optimize-images.mjs path/to/image.png` (makes a 1200px WebP), put it in `public/images/projects/`, point the project at it, delete the original. Resume: replace `public/Matthew-Rimar-Martus-Resume.pdf`. Link preview: replace `public/og-preview.png` (1200×630).
+**Images:** run `node scripts/optimize-images.mjs path/to/image.png` (makes a 1200px WebP), put it in `public/images/projects/`, point the project at it, delete the original. Resume: edit `scripts/resume.html`, then `node scripts/build-resume.mjs` (writes `public/Matthew-Rimar-Martus-Resume.pdf`). Social images (1200×630): `node scripts/build-og.mjs` rebuilds the Resolve and Lore images and the home image (`public/og-preview.png`, from `scripts/og.html`); the other projects' images in `public/images/og/` are screenshots cropped by hand.
 
 ## Contact
 
@@ -43,7 +43,8 @@ No form: visitors copy the email or open their mail app (`src/data/profile.js` �
 ## Interactions
 
 - **⌘K / Ctrl+K** palette; `g h` home, `g p` projects, `t` theme, `?` help (`Shortcuts.jsx`).
-- **Intro:** plays once per browser session on `/` (`intro-seen` in sessionStorage; see `public/theme-init.js`). Escape skips it.
+- **Intro:** about 2 s, once per browser session on `/` (`intro-seen` in sessionStorage; see `public/theme-init.js`). Any key, wheel, touch or click skips it, and the page stays readable to assistive tech while it plays.
+- **Projects view:** Carousel (default) or Grid, with Prev/Next buttons and a position counter on the carousel.
 - **Easter egg:** Konami code opens Snake.
 - Smooth scroll (Lenis) only on fine pointers without reduced motion. All motion is transform/opacity and off under `prefers-reduced-motion`.
 

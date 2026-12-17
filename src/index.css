@@ -174,7 +174,7 @@ dialog.shelf-index::backdrop { background: rgb(0 0 0 / .5); }
    playing and settle, then removes it. The page stays in the DOM the whole time (readable, indexable) under a cover
    that fades away; the hero's own elements stagger in at settle. */
 html[data-intro="pending"] #app-shell { opacity: 0; animation: intro-failsafe 1ms 3.5s forwards; } /* never leave the page hidden if JS fails */
-html[data-intro="playing"], html[data-intro="settle"] { overflow: hidden; scrollbar-gutter: stable; }
+html[data-intro="playing"] { overflow: hidden; scrollbar-gutter: stable; }
 html[data-intro] [data-intro-hide], html[data-intro] [data-intro-name] { opacity: 0; } /* the intro carries the name until it lands on the headline */
 html[data-intro] [data-intro-hide="rise"] { transform: translateY(12px); }
 html[data-intro="settle"] [data-intro-hide] {

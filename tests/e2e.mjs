@@ -54,6 +54,23 @@ for (const [b, type, opts] of targets) {
     await idx(3).click(); await page.keyboard.press('Escape'); await page.waitForTimeout(300);
     return rows === 7 && three === 1 && (await d.count()) === 0 || `rows ${rows}, three ${three}`;
   });
+  await t('shelf: Prev is disabled on the first project; Next and Prev buttons move the position', async () => {
+    const tr = page.getByRole('list', { name: /Project cards/ }); await tr.focus(); await page.keyboard.press('Home'); await page.waitForTimeout(1500);
+    const prev = page.getByRole('button', { name: 'Previous project' });
+    const disabledAtStart = await prev.isDisabled();
+    await page.getByRole('button', { name: 'Next project' }).click(); await page.waitForTimeout(1200);
+    const two = await idx(2).count();
+    await prev.click(); await page.waitForTimeout(1200);
+    return (disabledAtStart && two === 1 && (await idx(1).count()) === 1) || `disabledAtStart ${disabledAtStart}, two ${two}`;
+  });
+  await t('projects: Grid view lists six projects with case-study links; Carousel brings the shelf back', async () => {
+    await page.getByRole('button', { name: 'Grid' }).click();
+    const grid = page.getByRole('list', { name: 'All projects' });
+    const six = (await grid.locator('> li').count()) === 6 && (await grid.getByRole('link', { name: 'Case study' }).count()) === 6;
+    const pressed = (await page.getByRole('button', { name: 'Grid' }).getAttribute('aria-pressed')) === 'true';
+    await page.getByRole('button', { name: 'Carousel' }).click();
+    return (six && pressed && (await page.locator('.shelf').count()) === 1) || `six ${six}, pressed ${pressed}`;
+  });
   await t('shelf: Klase case study keeps Live Demo and Figma links', async () => {
     await page.goto(BASE + '/work/klase', { waitUntil: 'networkidle' });
     return (await page.getByRole('link', { name: /Live Demo/ }).count()) >= 1 && (await page.getByRole('link', { name: /Figma/ }).count()) >= 1;

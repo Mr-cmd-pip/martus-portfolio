@@ -237,11 +237,18 @@ export default function ProjectShelf({ list }) {
         </div>
       </div>
 
-      <div className="shelf-count">
+      <div className="shelf-count flex flex-wrap items-center gap-x-8 gap-y-2">
         <button ref={idxBtn} type="button" onClick={() => setIndexOpen(true)} aria-haspopup="dialog" aria-label={`Index, project ${cur + 1} of ${n}`} className="flex min-h-11 items-baseline gap-3">
           <span className="shelf-count-num" aria-hidden="true">{pad(cur + 1)}<span className="text-muted">/{pad(n)}</span></span>
           <span className="t-label-sm hover:underline" aria-hidden="true">Index</span>
         </button>
+        <div className="flex gap-2">
+          {[['Previous project', '← Prev', -1, cur === 0], ['Next project', 'Next →', 1, cur === n - 1]].map(([label, text, step, off]) => (
+            <button key={label} type="button" aria-label={label} disabled={off} onClick={() => go(Math.round(s.current.target) + step)} className="t-label-sm inline-flex min-h-11 items-center border border-control px-4 transition-colors hover:border-ink disabled:pointer-events-none disabled:opacity-40">
+              <span aria-hidden="true">{text}</span>
+            </button>
+          ))}
+        </div>
       </div>
       <p className="shelf-hint t-label-sm text-muted" aria-hidden="true">Scroll, drag or use ← →</p>
       <div ref={pill} className="shelf-pill t-label-sm" aria-hidden="true" data-on="false">View</div>
