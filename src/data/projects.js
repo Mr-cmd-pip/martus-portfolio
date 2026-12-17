@@ -25,6 +25,7 @@ const allProjects = [
     year: '2026',
     accent: '#C4FF3D', // card glow and highlights
     categories: ['Full-Stack Development', 'UI/UX Design'], // filter chips; the first one is the label on the card
+    status: 'Live demo, private beta',
     title: 'Lore',
     role: 'Designer & Developer',
     mode: 'solo', // shelf badge: 'solo' | 'team'
@@ -43,6 +44,7 @@ const allProjects = [
     year: '2026',
     accent: '#7C8CFF', // card glow and highlights
     categories: ['Full-Stack Development', 'UI/UX Design'], // filter chips; the first one is the label on the card
+    timeline: 'Commits Dec 3 – 10, 2026',
     title: 'Memora',
     role: 'Designer & Developer',
     mode: 'solo', // shelf badge: 'solo' | 'team'
@@ -61,6 +63,7 @@ const allProjects = [
     year: '2026',
     accent: '#FF6B6B', // card glow and highlights
     categories: ['Front-End Development'], // filter chips; the first one is the label on the card
+    timeline: 'Commits Nov 28 – Dec 3, 2026',
     title: 'WayPointr',
     role: 'Solo Project',
     roleNote: 'Map, route browser, trip planner, and OpenStreetMap data pipeline',
@@ -131,6 +134,8 @@ const allProjects = [
     year: '2024',
     accent: '#38BDF8', // card glow and highlights
     categories: ['UI/UX Design'], // filter chips; the first one is the label on the card
+    team: 'Team of three, including me',
+    timeline: 'Sep – Dec 2024',
     title: 'Klase',
     role: 'UI/UX Designer',
     mode: 'team', // team class project
@@ -160,6 +165,7 @@ const allProjects = [
     year: '2026',
     accent: '#FF5FA2', // card glow and highlights
     categories: ['Front-End Development', 'Full-Stack Development'], // filter chips; the first one is the label on the card
+    timeline: 'Commits Nov 19 – Dec 9, 2026',
     title: 'ReadKomi',
     role: 'Solo Project',
     roleNote: 'Home, series, and chapter-reader pages',
@@ -187,6 +193,8 @@ const allProjects = [
     year: '2025',
     accent: '#4FD1A5', // card glow and highlights
     categories: ['Project Management'], // filter chips; the first one is the label on the card
+    team: 'Team of six, including me',
+    timeline: 'Sep – Dec 2025',
     title: 'MentalEase',
     role: 'Scrum Master',
     roleNote: 'Sprint planning, Agile, task coordination',

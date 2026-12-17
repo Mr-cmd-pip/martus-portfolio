@@ -75,6 +75,20 @@ for (const [b, type, opts] of targets) {
     await page.goto(BASE + '/work/klase', { waitUntil: 'networkidle' });
     return (await page.getByRole('link', { name: /Live Demo/ }).count()) >= 1 && (await page.getByRole('link', { name: /Figma/ }).count()) >= 1;
   });
+  await t('case study: at-a-glance facts, a table of contents that scrolls without changing the URL, and no TOC on a short page', async () => {
+    await page.goto(BASE + '/work/resolve', { waitUntil: 'networkidle' });
+    const glance = await page.locator('dl[aria-label="At a glance"]').count();
+    const text = await page.locator('dl[aria-label="At a glance"]').innerText();
+    const url = page.url();
+    const nav = mobile ? page.locator('details', { hasText: 'On this page' }) : page.getByRole('navigation', { name: 'On this page', exact: true });
+    if (mobile) await nav.locator('summary').click();
+    await nav.getByRole('link', { name: 'Verified results' }).click(); await page.waitForTimeout(1200);
+    const jumped = await page.evaluate(() => document.getElementById('results').getBoundingClientRect().top < innerHeight);
+    const sameUrl = page.url() === url;
+    await page.goto(BASE + '/work/mentalease', { waitUntil: 'networkidle' });
+    const shortToc = await page.getByRole('navigation', { name: /On this page/ }).count();
+    return (glance > 0 && /Fictional demo data/.test(text) && sameUrl && jumped && shortToc === 0) || `glance ${glance}, jumped ${jumped}, shortToc ${shortToc}`;
+  });
   await t('back home', async () => { await page.goto(BASE + '/', { waitUntil: 'networkidle' }); return true; });
   if (!mobile && b !== 'webkit') {
     await t('shelf: mouse drag changes the card without opening a link', async () => {
@@ -117,7 +131,7 @@ for (const [b, type, opts] of targets) {
   }
   await t('waypointr: challenge <details> expands', async () => {
     await page.goto(BASE + '/work/waypointr', { waitUntil: 'networkidle' });
-    const d = page.locator('details').first(); await d.locator('summary').click(); return d.evaluate((e) => e.open);
+    const d = page.locator('#challenges details').first(); await d.locator('summary').click(); return d.evaluate((e) => e.open);
   });
   await t('waypointr: carousel next works', async () => {
     const next = page.getByRole('button', { name: 'Next screenshot' }); await next.click(); await page.waitForTimeout(700);

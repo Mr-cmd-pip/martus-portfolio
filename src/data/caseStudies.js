@@ -5,8 +5,18 @@
 //   process: [{ title, text }] | challenges: [{ challenge, solution }]
 //   results: string[] | limits: string[] (honest scope notes)
 //   gallery: [{ src, alt, caption, portrait? }]
+// Optional, each hidden until filled in (only true, checkable statements):
+//   glance: { data }                 one line on what data the project runs on (demo vs real)
+//   users: string[]                  who it is for
+//   decisions: [{ title, text }]     design decisions and why
+//   flows: { text, images: [{ src, alt, caption }] }   user flows and wireframes
+//   architecture: { text }           how the pieces fit
+//   testing: string[]                how it was tested and validated
+//   planned: string[]                planned, NOT built
+//   lessons: string[] | future: string[]
 export const caseStudies = {
   resolve: {
+    glance: { data: 'Fictional demo data, no real users' },
     overview:
       'Resolve is an IT service desk in the spirit of ServiceNow and Jira Service Management: incidents, assignment groups, SLA clocks, a service catalog, assets, reports, and a knowledge base. It is a portfolio project with no real users and only fictional data. Its point is that the rules that matter (who sees which ticket, which status changes are legal, what a business-hours deadline means) are correct and provable, not just plausible in the interface.',
     goals: [
@@ -56,6 +66,7 @@ export const caseStudies = {
   },
 
   waypointr: {
+    glance: { data: 'OpenStreetMap snapshot generated Dec 2, 2026' },
     overview:
       'Getting around Cebu by jeepney, bus, or ferry usually means asking people which route to take. WayPointr puts the routes on one map and plans a trip between two places, including transfers and ferry legs between Cebu and Bohol.',
     goals: [
@@ -180,6 +191,7 @@ export const caseStudies = {
   },
 
   lore: {
+    glance: { data: 'Synthetic demo data; private beta, no real users yet' },
     overview:
       'Lore turns the data exports you already own into a Wrapped-style, swipeable recap, entirely in your browser. Year-in-review recaps exist only where a company chooses to build one, and they ask you to trust that company with more data. Lore asks whether the recap can be made where the data already is, with nothing sent anywhere. It is a private beta with no real users yet, and every figure here comes from synthetic demo data.',
     goals: [
