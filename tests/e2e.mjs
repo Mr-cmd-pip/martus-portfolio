@@ -100,6 +100,13 @@ for (const [b, type, opts] of targets) {
     const off = await page.locator('#architecture').getByText('switched off').count();
     return (found.resolve === 5 && found.lore === 6 && found.memora === 5 && found.waypointr === 4 && off === 1) || JSON.stringify({ found, off });
   });
+  await t('skills: core skills link to case studies; Spring Boot and PHP are gone', async () => {
+    await page.goto(BASE + '/', { waitUntil: 'networkidle' });
+    const sk = page.locator('#skills');
+    const links = await sk.locator('a[href^="/work/"]').count();
+    const text = await sk.innerText();
+    return (links > 20 && /Shown in/.test(text) && !/Spring Boot|PHP|MySQL/.test(text)) || `links ${links}`;
+  });
   await t('back home', async () => { await page.goto(BASE + '/', { waitUntil: 'networkidle' }); return true; });
   if (!mobile && b !== 'webkit') {
     await t('shelf: mouse drag changes the card without opening a link', async () => {

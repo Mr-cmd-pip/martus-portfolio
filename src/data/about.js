@@ -4,9 +4,17 @@ export const about = {
   now: { building: null, learning: null },
   heading: 'Student, designer, team lead',
   paragraphs: [
-    'I am a fourth-year BS Information Technology student at Cebu Institute of Technology – University in Cebu City. I design interfaces in Figma and build them in React and Django, from Memora\'s flashcard study flow to the Figma screens for Klase.',
-    'On team projects I take on leadership and design: Project Manager on Japlearn 2.0 and UI/UX Designer on Klase. Outside coursework, I run Minecraft servers and tinker with developer tooling.',
+    'I am a fourth-year BS Information Technology student at Cebu Institute of Technology – University in Cebu City. I design interfaces, build them, and coordinate the people building them.',
+    'Outside coursework, I run Minecraft servers, tinker with developer tooling, and built a transit map for Cebu.',
   ],
+  // The three strengths, each backed by projects (ids from projects.js; ids with a page link to their case study). Facts only.
+  strengths: [
+    { label: 'I design interfaces', text: 'The Figma screens for Klase, and the layouts, flows and recap slides in my own projects.', projects: ['klase', 'resolve', 'lore', 'memora'] },
+    { label: 'I build working software', text: 'Four live projects built solo, from the design to the deployed code.', projects: ['resolve', 'lore', 'memora', 'waypointr'] },
+    { label: 'I coordinate projects and teams', text: 'Project Manager for a team of five, and Scrum Master for a team of six.', projects: ['japlearn-2', 'mentalease'] },
+  ],
+  // Optional: a short statement of how you design or build. Leave null until you have one; it is hidden while empty.
+  approach: null,
   focusItems: [
     {
       label: 'Open to internships',

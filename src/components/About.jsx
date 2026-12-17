@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { siteData } from '../data/portfolio';
 import Button from './Button';
 import Section from './Section';
@@ -25,6 +26,23 @@ export default function About() {
             {about.paragraphs.map((t, i) => (
               <p key={t} className={`t-lg ${i ? 'text-muted' : ''}`}>{t}</p>
             ))}
+            <ul aria-label="What I do">
+              {about.strengths.map((x) => (
+                <li key={x.label} className="flex flex-col gap-1 border-t border-line py-3 sm:grid sm:grid-cols-[13rem_1fr] sm:gap-4">
+                  <strong className="t-base font-medium">{x.label}</strong>
+                  <div className="flex flex-col">
+                    <p className="t-base text-muted">{x.text}</p>
+                    <p className="t-label-sm">
+                      {x.projects.map((id, i) => {
+                        const p = siteData.projects.find((q) => q.id === id);
+                        return p && <span key={id}>{i > 0 && ', '}<Link to={`/work/${id}`} className="inline-flex min-h-8 items-center"><span className="link-u">{p.title}</span></Link></span>;
+                      })}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            {about.approach && <p className="t-lg">{about.approach}</p>}
             <dl>
               {about.focusItems.map((f) => (
                 <div key={f.label} className="flex flex-col gap-1 border-t border-line py-3 sm:flex-row sm:gap-4">
