@@ -146,6 +146,52 @@ export const caseStudies = {
     ],
   },
 
+  freq: {
+    glance: { data: 'Live site uses Jamendo Creative Commons tracks; screenshots here use the built-in offline demo catalog' },
+    overview:
+      'Freq is a web music player that pairs a browsable catalog with lyrics that follow the song word by word. It only streams audio its sources allow (Creative Commons tracks from Jamendo), and every lyric view says where the lyrics came from and how well they are synced.',
+    goals: [
+      'Play full-length tracks in the browser with search, queue, crossfade, and a full-screen player',
+      'Show lyrics in sync, and say in words whether the timing is word-synced, line-synced, or not synced',
+      'Keep every API key on the server and never rip or scrape audio',
+      'Install as a PWA and run the API and database on one Cloudflare Pages project',
+    ],
+    contributions: {
+      designed: ['Layout of the home, search, library, queue, and full-screen player, with a focus mode and an immersive lyrics view'],
+      developed: [
+        'Lyrics engine: LRC, Enhanced LRC, and TTML parsers, a word-timing estimator for line-only sources, and a playback clock the lyrics follow',
+        'Hono API on a Cloudflare Pages Function with D1, a provider layer (Jamendo, MusicBrainz, LRCLIB, optional Musixmatch), and cached lookups',
+        'Spotify sign-in with PKCE; refresh tokens are stored AES-GCM encrypted and sessions are hashed bearer tokens',
+        'Library: likes, saved albums, drag-to-reorder playlists, and history',
+        'Service worker for the app shell, and local-file playback with the user\'s own lyric files',
+      ],
+      others: ['Solo project: all 28 commits are mine (Dec 18, 2026)'],
+    },
+    process: [
+      { title: 'Lyrics as one normalized shape', text: 'Every source is parsed into the same structure of lines and words with a sync-quality label, so the lyrics view does not care where they came from. Line-only timing gets estimated word timings, and is labelled as estimated.' },
+      { title: 'Keys stay on the server', text: 'The browser only calls /api. Provider calls, secrets, and the lyrics fallback chain (cache, LRCLIB, then Musixmatch if keyed) run in the Pages Function.' },
+      { title: 'Measure, then fix', text: 'An animated blur backdrop was measured at about 11 fps against 60 fps without it under software compositing, so it was replaced with gradient blobs stepped at about 4 Hz.' },
+    ],
+    challenges: [
+      { challenge: 'Lyric timing differs by source', solution: 'Parsers cover word-timed TTML, Enhanced LRC, LRC, and plain text. The panel states the sync quality and the source, and lets the listener nudge timing in 0.1 s steps.' },
+      { challenge: 'Cloudflare D1 has no transactions and Workers Free has a 10 ms CPU limit', solution: 'Multi-step writes are ordered so a partial failure is harmless. Email passwords were dropped for Spotify sign-in because a safe password hash costs more CPU than the limit allows.' },
+      { challenge: 'Spotify\'s developer tier is restricted', solution: 'Spotify results are never put in the shared cache, the 403 and 429 cases are surfaced with their likely causes, and Spotify stays off if its settings are invalid.' },
+    ],
+    results: [
+      '124 unit and API tests across 12 files pass (run Dec 18, 2026)',
+      'Per the project QA report: Chromium end-to-end 78 of 78 and WebKit 75 of 75, with no axe violations on the screens the suite visits; Firefox 74 of 75, with the one failure passing 3 of 3 when repeated alone',
+    ],
+    limits: [
+      'Not verified against live services: Spotify login and playback, Musixmatch. Spotify playback needs Premium, and only allow-listed users can sign in while the Spotify app is in Development Mode.',
+      'Lighthouse performance on the live site was 64–78 on mobile for catalog pages (stage 5 build), below the 90 target. The cause was slow third-party cover images; later fixes were not re-measured.',
+      'Screenshots use the offline demo catalog, not real artists.',
+    ],
+    gallery: [
+      { src: '/images/projects/freq.webp', alt: 'Freq home screen with the lyrics panel open beside a demo track list and the player bar', caption: 'Home with word-synced lyrics (demo catalog)' },
+      { src: '/images/projects/freq-player.webp', alt: 'Freq full-screen player with artwork, seek bar, and controls on a purple backdrop', caption: 'Full-screen player (demo catalog)' },
+    ],
+  },
+
   'japlearn-2': {
     overview:
       'Japlearn 2.0 is the second iteration of a Japanese learning platform, built for the IT411 Capstone 2 course by a team of five. I was the Project Manager.',

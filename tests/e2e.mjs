@@ -26,10 +26,10 @@ for (const [b, type, opts] of targets) {
     return (await more.locator('li').count()) === 3 && (await more.locator('a[href^="/work/"]').count()) === 2 && (await more.locator('a[href*="github.com"]').count()) === 2;
   });
   await t('no horizontal overflow', async () => (await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)));
-  const idx = (i) => page.getByRole('button', { name: `Index, project ${i} of 6` });
-  await t('shelf: six cards, each linking to its case study, and no filter chips', async () => {
+  const idx = (i) => page.getByRole('button', { name: `Index, project ${i} of 7` });
+  await t('shelf: seven cards, each linking to its case study, and no filter chips', async () => {
     const links = await page.locator('.shelf-card a[href^="/work/"]').count();
-    return links === 6 && (await page.getByRole('button', { name: 'All Projects' }).count()) === 0;
+    return links === 7 && (await page.getByRole('button', { name: 'All Projects' }).count()) === 0;
   });
   await t('shelf: focusing the track and pressing ArrowRight moves to project 2 and back', async () => {
     const tr = page.getByRole('list', { name: /Project cards/ }); await tr.scrollIntoViewIfNeeded(); await tr.focus();
@@ -45,14 +45,14 @@ for (const [b, type, opts] of targets) {
     await page.keyboard.press('Home'); await page.waitForTimeout(1500);
     return four === 1 && (await idx(1).count()) === 1;
   });
-  await t('shelf: index dialog lists 6, picking 3 jumps there, Escape closes', async () => {
+  await t('shelf: index dialog lists 7, picking 3 jumps there, Escape closes', async () => {
     await idx(1).click();
     const d = page.getByRole('dialog', { name: /Index/ }); await d.waitFor({ timeout: 2000 });
-    const rows = await d.getByRole('button').count(); // 6 rows + Close
+    const rows = await d.getByRole('button').count(); // 7 rows + Close
     await d.getByRole('button').nth(3).click(); await page.waitForTimeout(1500);
     const three = await idx(3).count();
     await idx(3).click(); await page.keyboard.press('Escape'); await page.waitForTimeout(300);
-    return rows === 7 && three === 1 && (await d.count()) === 0 || `rows ${rows}, three ${three}`;
+    return rows === 8 && three === 1 && (await d.count()) === 0 || `rows ${rows}, three ${three}`;
   });
   await t('shelf: Prev is disabled on the first project; Next and Prev buttons move the position', async () => {
     const tr = page.getByRole('list', { name: /Project cards/ }); await tr.focus(); await page.keyboard.press('Home'); await page.waitForTimeout(1500);
@@ -63,10 +63,10 @@ for (const [b, type, opts] of targets) {
     await prev.click(); await page.waitForTimeout(1200);
     return (disabledAtStart && two === 1 && (await idx(1).count()) === 1) || `disabledAtStart ${disabledAtStart}, two ${two}`;
   });
-  await t('projects: Grid view lists six projects with case-study links; Carousel brings the shelf back', async () => {
+  await t('projects: Grid view lists seven projects with case-study links; Carousel brings the shelf back', async () => {
     await page.getByRole('button', { name: 'Grid' }).click();
     const grid = page.getByRole('list', { name: 'All projects' });
-    const six = (await grid.locator('> li').count()) === 6 && (await grid.getByRole('link', { name: 'Case study' }).count()) === 6;
+    const six = (await grid.locator('> li').count()) === 7 && (await grid.getByRole('link', { name: 'Case study' }).count()) === 7;
     const pressed = (await page.getByRole('button', { name: 'Grid' }).getAttribute('aria-pressed')) === 'true';
     await page.getByRole('button', { name: 'Carousel' }).click();
     return (six && pressed && (await page.locator('.shelf').count()) === 1) || `six ${six}, pressed ${pressed}`;
@@ -138,7 +138,7 @@ for (const [b, type, opts] of targets) {
       return seen >= 6 && styled === seen ? true : `seen ${seen}, styled ${styled}`;
     });
   }
-  for (const id of ['waypointr', 'japlearn-2', 'klase', 'readkomi', 'memora', 'mentalease']) {
+  for (const id of ['waypointr', 'freq', 'japlearn-2', 'klase', 'readkomi', 'memora', 'mentalease']) {
     await t(`case study /work/${id}`, async () => {
       await page.goto(`${BASE}/work/${id}`, { waitUntil: 'networkidle' });
       const h = await page.locator('h1').innerText();

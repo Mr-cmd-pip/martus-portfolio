@@ -89,8 +89,28 @@ const allProjects = [
     ],
   },
   {
-    id: 'japlearn-2',
+    id: 'freq',
     order: 5,
+    year: '2026',
+    accent: '#A78BFA', // card glow and highlights
+    categories: ['Full-Stack Development'], // filter chips; the first one is the label on the card
+    status: 'Live demo',
+    timeline: 'Commits Dec 18, 2026',
+    title: 'Freq',
+    role: 'Solo Project',
+    mode: 'solo', // shelf badge: 'solo' | 'team'
+    roleNote: 'Catalog, playback, synced-lyrics engine, Spotify sign-in, library, and Cloudflare deploy',
+    description:
+      'Web music streaming with a Spotify-style catalog and Apple Music-style synced lyrics. Plays Creative Commons tracks, parses word-timed lyrics, and installs as an offline-ready PWA.',
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Hono', 'Cloudflare Pages', 'D1', 'Vitest', 'Playwright'],
+    repos: [{ label: 'GitHub', url: 'https://github.com/Mr-cmd-pip/freq' }],
+    screenshot: '/images/projects/freq.webp',
+    screenshotAlt: 'Freq home screen with the lyrics panel open beside a demo track list and the player bar',
+    liveLinks: [{ label: 'Live Demo', url: 'https://freq-2h2.pages.dev/' }],
+  },
+  {
+    id: 'japlearn-2',
+    order: 6,
     year: '2026',
     accent: '#A855F7', // card glow and highlights
     categories: ['Project Management'], // filter chips; the first one is the label on the card
@@ -130,7 +150,7 @@ const allProjects = [
   },
   {
     id: 'klase',
-    order: 6,
+    order: 7,
     year: '2024',
     accent: '#38BDF8', // card glow and highlights
     categories: ['UI/UX Design'], // filter chips; the first one is the label on the card
