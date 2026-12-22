@@ -19,7 +19,7 @@ export default function SpecTable({ label, columns, rows }) {
           <div key={i} role="row" className="grid-12 gap-y-1 border-b border-line py-5">
             {columns.map((c) => (
               <div key={c.key} role="cell" className={`col-span-4 sm:col-span-12 ${SPANS[c.span]} ${c.strong ? 't-h3' : 't-base text-muted'}`}>
-                <span className="t-label-sm mb-2 block text-muted md:hidden">{c.label}</span>
+                <span className="sr-only md:hidden">{c.label}</span>
                 {c.render ? c.render(r) : r[c.key] ?? '—'}
               </div>
             ))}

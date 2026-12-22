@@ -16,7 +16,7 @@ export default function ThemeToggle({ className = '' }) {
       onClick={toggle}
       className={`t-label-sm inline-flex min-h-11 items-center border border-control px-3 transition-colors duration-150 hover:bg-surface ${className}`}
     >
-      Theme:&nbsp;
+      <span className="max-sm:sr-only">Theme:&nbsp;</span>
       <span className="theme-label-light">Light</span>
       <span className="theme-label-dark">Dark</span>
     </button>

@@ -52,8 +52,8 @@ export default function Navbar() {
 
   return (
     <header data-intro-hide="fade" style={{ '--ii': 0 }} className="sticky top-0 z-50 border-b border-line bg-bg">
-      <div className="page flex h-16 items-center justify-between gap-6">
-        <NavAnchor href="/" className="font-display text-base font-medium tracking-tight">
+      <div className="page flex h-16 items-center justify-between gap-3 md:gap-6">
+        <NavAnchor href="/" className="min-[360px]:whitespace-nowrap font-display text-base font-medium tracking-tight">
           {siteData.brand.name}
         </NavAnchor>
         <nav aria-label="Primary" className="hidden md:block">

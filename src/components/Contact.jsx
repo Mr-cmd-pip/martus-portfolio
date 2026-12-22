@@ -21,7 +21,7 @@ export default function Contact() {
         <div className="col-span-4 flex flex-col gap-8 sm:col-span-12 md:col-span-7 lg:col-span-6">
           <h3 className="t-h2">{contact.heading}</h3>
           <p className="t-lg text-muted">{contact.description}</p>
-          <div className="flex flex-col gap-3 sm:flex-row md:flex-col lg:flex-row">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-start md:flex-col lg:flex-row">
             <Button onClick={copy} magnetic>{copied ? 'Copied ✓' : 'Copy email'}</Button>
             <Button href={`mailto:${contact.email}`} variant="secondary">Open mail app</Button>
           </div>
