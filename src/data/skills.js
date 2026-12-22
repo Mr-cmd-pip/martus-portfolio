@@ -36,13 +36,13 @@ export const skills = [
     category: 'Back-End and Data',
     core: [
       { name: 'Python', how: 'Discord bots, and the Django app behind Klase', projects: ['discord-bots', 'klase'] },
+      { name: 'Node.js', how: 'An AFK voice bot, and the real-time server behind a drawing game', projects: ['discord-bots', 'marginalia'] },
     ],
     single: [
       { name: 'Supabase', project: 'resolve', how: 'Sign-in, private attachment storage, and the Postgres rules' },
       { name: 'PostgreSQL', project: 'resolve', how: 'Row-level security, triggers, and an SLA engine in SQL' },
       { name: 'Prisma and SQLite', project: 'memora', how: 'Notes, decks and cards' },
       { name: 'Google Gemini API', project: 'memora', how: 'Drafts flashcards, with a Claude fallback' },
-      { name: 'Node.js', project: 'discord-bots', how: 'An AFK voice bot with discord.js' },
       { name: 'Django', project: 'klase', how: 'The learning management system' },
     ],
   },
@@ -65,11 +65,11 @@ export const skills = [
       { name: 'Vitest', how: 'Unit tests for parsers, the trip planner and the reader', projects: ['lore', 'waypointr', 'readkomi'] },
       { name: 'Playwright', how: 'Browser tests across Chromium, Firefox and WebKit', projects: ['resolve', 'lore'] },
       { name: 'Accessibility checks (axe)', how: 'Automated axe scans of the interface', projects: ['resolve', 'lore'] },
+      { name: 'Claude Code', how: 'Used as an AI coding assistant; stated on both case studies', projects: ['lore', 'marginalia'] },
       { name: 'Vercel', how: 'Hosting for the live demos', projects: ['resolve', 'lore', 'memora', 'readkomi'] },
     ],
     single: [
       { name: 'Docker', project: 'discord-bots', how: 'Packages the bots' },
-      { name: 'Claude Code', project: 'lore', how: 'Used as an AI coding assistant; stated on the case study' },
     ],
     base: ['Git', 'GitHub', 'VS Code'],
   },

@@ -192,6 +192,48 @@ export const caseStudies = {
     ],
   },
 
+  marginalia: {
+    glance: { data: 'No accounts or database; rooms live in server memory' },
+    overview:
+      'Marginalia is a draw-and-guess game for 2 to 12 friends. The host shares an invite link, one player draws one of three offered words, and the others guess in the chat. The server owns the game: the word, the timer, the turns and the scores.',
+    goals: [
+      'Get friends into a private room from one link, with no sign-up',
+      'Keep the secret word off the screens of players who are still guessing',
+      'Keep every canvas showing the same drawing',
+      'Survive a refresh or a bad signal without losing a seat or a score',
+    ],
+    contributions: {
+      designed: ['School-notebook look for the home, lobby, game and results screens, with phone layouts for portrait and landscape'],
+      developed: [
+        'Node.js, Express and Socket.IO server that runs rooms, turns, hints and scoring',
+        'Canvas with brush, eraser, fill, 12 colors, 4 sizes, undo and clear, synced live',
+        'Guess checking that reports close guesses privately and hides messages that give the word away',
+        'Input validation, rate limits per connection and per IP address, and security headers',
+      ],
+      others: ['Solo project, built with Claude Code as an AI coding assistant: all 8 commits are mine and co-authored by Claude (Dec 22, 2026)'],
+    },
+    process: [
+      { title: 'Phased build', text: 'Rooms and lobby, canvas sync, turns with words and a timer, guessing and scoring, reconnects and mobile, then polish and deployment.' },
+      { title: 'One drawing model on both sides', text: 'The server and the browsers run the same stroke-history code on the same events, so their canvases stay identical.' },
+      { title: 'Server decides', text: 'Each player gets their own view of the room, so the word is only sent to those allowed to see it.' },
+    ],
+    challenges: [
+      { challenge: 'A refused drawing event leaves one canvas out of step', solution: 'The server sends that player the real history and refuses more drawing until the browser confirms it has it.' },
+      { challenge: 'A guess or chat message can leak the word', solution: 'Messages that contain the word or nearly spell it are not relayed, and players who already guessed talk only among themselves.' },
+      { challenge: 'Phones drop the connection', solution: 'A dropped player is skipped after 10 seconds and keeps their seat and score for 60.' },
+    ],
+    results: ['31 unit and server tests pass (run Dec 23, 2026)'],
+    limits: [
+      'Hosted on a free plan that sleeps after 15 minutes without traffic, so the first visit can take about a minute.',
+      'Rooms are kept in the memory of a single server, so a restart or new release ends games in progress.',
+      'Drawing needs a mouse, pen or touch screen; the rest of the game works from the keyboard.',
+    ],
+    gallery: [
+      { src: '/images/projects/marginalia.webp', alt: 'Marginalia from a guesser: a drawing of a house, a blank five-letter word and wrong guesses in the chat', caption: 'Guessing' },
+      { src: '/images/projects/marginalia-drawing.webp', alt: 'Marginalia from the drawer: the word house, the canvas, tools and colors', caption: 'Drawing' },
+    ],
+  },
+
   'japlearn-2': {
     overview:
       'Japlearn 2.0 is the second iteration of a Japanese learning platform, built for the IT411 Capstone 2 course by a team of five. I was the Project Manager.',

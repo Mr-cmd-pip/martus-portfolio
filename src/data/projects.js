@@ -109,8 +109,28 @@ const allProjects = [
     liveLinks: [{ label: 'Live Demo', url: 'https://freq-2h2.pages.dev/' }],
   },
   {
-    id: 'japlearn-2',
+    id: 'marginalia',
     order: 6,
+    year: '2026',
+    accent: '#FB923C', // card glow and highlights
+    categories: ['Full-Stack Development'], // filter chips; the first one is the label on the card
+    status: 'Live demo',
+    timeline: 'Commits Dec 22, 2026',
+    title: 'Marginalia',
+    role: 'Solo Project',
+    mode: 'solo', // shelf badge: 'solo' | 'team'
+    roleNote: 'Game server, synced canvas, guessing and scoring, reconnects, and Render deploy',
+    description:
+      'Real-time draw-and-guess game for 2 to 12 friends, styled like the edges of a school notebook. One player draws a secret word while everyone else races to guess it in the chat.',
+    stack: ['React', 'Tailwind CSS', 'Node.js', 'Express', 'Socket.IO', 'Vite'],
+    repos: [{ label: 'GitHub', url: 'https://github.com/Mr-cmd-pip/marginalia' }],
+    screenshot: '/images/projects/marginalia.webp',
+    screenshotAlt: 'Marginalia game screen on lined paper: a drawing of a house, a blank five-letter word, the guess chat and the player list',
+    liveLinks: [{ label: 'Play', url: 'https://marginalia-kopq.onrender.com/' }],
+  },
+  {
+    id: 'japlearn-2',
+    order: 7,
     year: '2026',
     accent: '#A855F7', // card glow and highlights
     categories: ['Project Management'], // filter chips; the first one is the label on the card
@@ -150,7 +170,7 @@ const allProjects = [
   },
   {
     id: 'klase',
-    order: 7,
+    order: 8,
     year: '2024',
     accent: '#38BDF8', // card glow and highlights
     categories: ['UI/UX Design'], // filter chips; the first one is the label on the card
