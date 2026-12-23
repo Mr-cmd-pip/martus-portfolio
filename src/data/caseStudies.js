@@ -234,6 +234,43 @@ export const caseStudies = {
     ],
   },
 
+  chronos: {
+    glance: { data: 'No accounts or server; progress is saved in the browser' },
+    overview:
+      'Chronos is a browser game that teaches Git. You type commands into a terminal to repair broken timelines, watch the commits and branches on a map, and get hints from a robot called Pip. The repository is simulated, so nothing on your computer is touched.',
+    goals: [
+      'Practice Git by typing the commands, not by picking answers',
+      'Show what each command does to commits, branches and files',
+      'Accept any route that reaches the goal, judged by the result and not by the messages',
+    ],
+    contributions: {
+      developed: [
+        'Git simulation in plain JavaScript: staging, commits, branches, merge and conflicts, rebase, revert, stash, reflog, and a simulated remote',
+        'Eight missions and a sandbox, with three levels of hints, stars, badges, move targets and timed challenges',
+        'Terminal with Tab completion, a timeline map, a file panel, undo, and saved unfinished missions',
+      ],
+      others: ['Solo project, built with Claude Code as an AI coding assistant (commits dated Dec 23, 2026)'],
+    },
+    process: [
+      { title: 'Engine apart from the screen', text: 'The simulation has one entry point that takes a repository and a command line and returns a new repository, without changing the old one.' },
+      { title: 'Missions as data', text: 'Each mission is a setup, a list of goals and hints. Tests check that no mission starts already won and that following its exact-command hints wins it.' },
+    ],
+    challenges: [
+      { challenge: 'Players should be able to take a mistake back', solution: 'The whole repository, remote included, is one plain object, so undo is a list of earlier copies.' },
+      { challenge: 'A goal could be faked with look-alike files', solution: 'Missions about recovering or merging a commit look for that exact commit.' },
+    ],
+    results: ['92 engine and level tests pass (run Dec 23, 2026)'],
+    limits: [
+      'It is a simulation of Git, not Git itself: one flat folder, and one command at a time with no pipes.',
+      'Not included: cherry-pick, tags, config, and reverting merge commits. Rebase has no -i or --onto.',
+      'Undo and reset are game features; they also reverse a push, which real Git cannot do that easily.',
+    ],
+    gallery: [
+      { src: '/images/projects/chronos.webp', alt: 'Chronos sandbox: a timeline map with a merged branch, the terminal with Git output, and the file panel', caption: 'Sandbox after a merge' },
+      { src: '/images/projects/chronos-menu.webp', alt: 'Chronos mission list with the first mission unlocked and the rest locked', caption: 'Missions' },
+    ],
+  },
+
   'japlearn-2': {
     overview:
       'Japlearn 2.0 is the second iteration of a Japanese learning platform, built for the IT411 Capstone 2 course by a team of five. I was the Project Manager.',

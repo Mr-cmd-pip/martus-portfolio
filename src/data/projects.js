@@ -129,8 +129,27 @@ const allProjects = [
     liveLinks: [{ label: 'Play', url: 'https://marginalia-kopq.onrender.com/' }],
   },
   {
-    id: 'japlearn-2',
+    id: 'chronos',
     order: 7,
+    year: '2026',
+    accent: '#FFC857', // card glow and highlights
+    categories: ['Front-End Development'], // filter chips; the first one is the label on the card
+    status: 'Live demo',
+    timeline: 'Commits Dec 23, 2026',
+    title: 'Chronos',
+    role: 'Solo Project',
+    mode: 'solo', // shelf badge: 'solo' | 'team'
+    roleNote: 'Git simulation engine, missions, timeline map, and in-game terminal',
+    description:
+      'Browser game that teaches Git by typing commands. You repair broken timelines in a simulated repository while a robot called Pip gives hints.',
+    stack: ['React', 'Vite', 'Vitest'],
+    screenshot: '/images/projects/chronos.webp',
+    screenshotAlt: 'Chronos sandbox: a timeline map with a merged branch, the terminal with Git output, and the file panel',
+    liveLinks: [{ label: 'Play', url: 'https://chronos-git-learning.vercel.app/' }],
+  },
+  {
+    id: 'japlearn-2',
+    order: 8,
     year: '2026',
     accent: '#A855F7', // card glow and highlights
     categories: ['Project Management'], // filter chips; the first one is the label on the card
@@ -170,7 +189,7 @@ const allProjects = [
   },
   {
     id: 'klase',
-    order: 8,
+    order: 9,
     year: '2024',
     accent: '#38BDF8', // card glow and highlights
     categories: ['UI/UX Design'], // filter chips; the first one is the label on the card

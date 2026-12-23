@@ -65,7 +65,7 @@ export const skills = [
       { name: 'Vitest', how: 'Unit tests for parsers, the trip planner and the reader', projects: ['lore', 'waypointr', 'readkomi'] },
       { name: 'Playwright', how: 'Browser tests across Chromium, Firefox and WebKit', projects: ['resolve', 'lore'] },
       { name: 'Accessibility checks (axe)', how: 'Automated axe scans of the interface', projects: ['resolve', 'lore'] },
-      { name: 'Claude Code', how: 'Used as an AI coding assistant; stated on both case studies', projects: ['lore', 'marginalia'] },
+      { name: 'Claude Code', how: 'Used as an AI coding assistant; stated on each case study', projects: ['lore', 'marginalia', 'chronos'] },
       { name: 'Vercel', how: 'Hosting for the live demos', projects: ['resolve', 'lore', 'memora', 'readkomi'] },
     ],
     single: [
