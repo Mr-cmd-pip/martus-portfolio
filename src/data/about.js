@@ -11,7 +11,7 @@ export const about = {
   strengths: [
     { label: 'I design interfaces', text: 'The Figma screens for Klase, and the layouts, flows and recap slides in my own projects.', projects: ['klase', 'resolve', 'lore', 'memora'] },
     { label: 'I build working software', text: 'Six live projects built solo, from the design to the deployed code.', projects: ['resolve', 'lore', 'memora', 'waypointr', 'freq', 'marginalia'] },
-    { label: 'I coordinate projects and teams', text: 'Project Manager for a team of five, and Scrum Master for a team of six.', projects: ['japlearn-2', 'mentalease'] },
+    { label: 'I coordinate projects and teams', text: 'Project Manager for a team of five, and Scrum Master for a team of five.', projects: ['japlearn-2', 'mentalease'] },
   ],
   // Optional: a short statement of how you design or build. Leave null until you have one; it is hidden while empty.
   approach: null,

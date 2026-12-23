@@ -233,8 +233,9 @@ const allProjects = [
     year: '2025',
     accent: '#4FD1A5', // card glow and highlights
     categories: ['Project Management'], // filter chips; the first one is the label on the card
-    team: 'Team of six, including me',
+    team: 'Team of five, including me',
     timeline: 'Sep – Dec 2025',
+    status: 'Live demo, sign-in needed',
     title: 'MentalEase',
     role: 'Scrum Master',
     roleNote: 'Sprint planning, Agile, task coordination',

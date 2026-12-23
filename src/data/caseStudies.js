@@ -426,11 +426,23 @@ export const caseStudies = {
 
   mentalease: {
     overview:
-      'MentalEase is a mental wellness web app: a daily mood log, mood history, a reflective journal, and a community feed. It was built by a team of six for a course project.',
+      'MentalEase is a mental wellness web app: a daily mood log, mood history, a reflective journal, and a community feed. It was built by a team of five for a course project.',
     contributions: {
-      managed: ['Scrum Master for the team of six (three developers, a Product Owner, a Business Analyst, and me)'],
+      managed: [
+        'Scrum Master for the team of five (two developers, a Product Owner, a Business Analyst, and me)',
+        'Ran five two-week sprints (Sep 22 – Nov 30, 2025) and prepared the sprint planning, review and retrospective reports',
+      ],
       others: ['Developers built the Django and Supabase application'],
     },
-    limits: ['I do not have sprint records for this project, so this page does not claim sprint counts or velocity.'],
+    process: [
+      { title: 'Sprint 1 (Sep 22 – Oct 5)', text: 'Repository and hosting setup, student sign-up and login, campus hotlines and wellness links.' },
+      { title: 'Sprint 2 (Oct 6 – 19)', text: 'Mood logging with history and charts, and journaling.' },
+      { title: 'Sprint 3 (Oct 20 – Nov 2)', text: 'Anonymous posting and a community feed with reactions and comments.' },
+      { title: 'Sprint 4 (Nov 3 – 16)', text: 'Admin dashboard with post moderation, action logging and a resource manager.' },
+      { title: 'Sprint 5 (Nov 17 – 30)', text: 'Live resource updates, search and filters, anonymous posting edge cases and password recovery.' },
+    ],
+    limits: [
+      'The live demo needs sign-in: it opens on a login page, so you need to sign up to see the app.',
+    ],
   },
 };

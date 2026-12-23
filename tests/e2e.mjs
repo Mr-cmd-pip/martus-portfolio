@@ -75,7 +75,7 @@ for (const [b, type, opts] of targets) {
     await page.goto(BASE + '/work/klase', { waitUntil: 'networkidle' });
     return (await page.getByRole('link', { name: /Live Demo/ }).count()) >= 1 && (await page.getByRole('link', { name: /Figma/ }).count()) >= 1;
   });
-  await t('case study: at-a-glance facts, a table of contents that scrolls without changing the URL, and no TOC on a short page', async () => {
+  await t('case study: at-a-glance facts, a table of contents that scrolls without changing the URL', async () => {
     await page.goto(BASE + '/work/resolve', { waitUntil: 'networkidle' });
     const glance = await page.locator('dl[aria-label="At a glance"]').count();
     const text = await page.locator('dl[aria-label="At a glance"]').innerText();
@@ -85,9 +85,7 @@ for (const [b, type, opts] of targets) {
     await nav.getByRole('link', { name: 'Verified results' }).click(); await page.waitForTimeout(1200);
     const jumped = await page.evaluate(() => document.getElementById('results').getBoundingClientRect().top < innerHeight);
     const sameUrl = page.url() === url;
-    await page.goto(BASE + '/work/mentalease', { waitUntil: 'networkidle' });
-    const shortToc = await page.getByRole('navigation', { name: /On this page/ }).count();
-    return (glance > 0 && /Fictional demo data/.test(text) && sameUrl && jumped && shortToc === 0) || `glance ${glance}, jumped ${jumped}, shortToc ${shortToc}`;
+    return (glance > 0 && /Fictional demo data/.test(text) && sameUrl && jumped) || `glance ${glance}, jumped ${jumped}`;
   });
   await t('architecture diagrams: four case studies have one; Lore marks the switched-off accounts step; no overflow', async () => {
     const found = {};

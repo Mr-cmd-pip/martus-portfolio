@@ -53,7 +53,7 @@ export const skills = [
       { name: 'Requirements documentation', how: 'Functional requirements for Klase; re-baselined requirements on Japlearn', projects: ['klase', 'japlearn-2'] },
     ],
     single: [
-      { name: 'Scrum, Agile and sprint planning', project: 'mentalease', how: 'Scrum Master for a team of six' },
+      { name: 'Scrum, Agile and sprint planning', project: 'mentalease', how: 'Scrum Master for a team of five' },
       { name: 'Project planning', project: 'japlearn-2', how: 'The project management plan (SPMP) and budget' },
       { name: 'Risk management', project: 'japlearn-2', how: 'A risk register scored by probability and impact' },
       { name: 'Gantt charts', project: 'klase', how: 'A Gantt chart with an owner per task' },
