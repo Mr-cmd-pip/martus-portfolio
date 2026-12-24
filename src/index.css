@@ -27,6 +27,11 @@
 }
 
 :root {
+  /* Motion: one scale for the whole site */
+  --dur-fast: 180ms; /* hover, buttons */
+  --dur-base: 250ms; /* navigation, theme */
+  --dur-image: 400ms; /* image transitions */
+  --dur-reveal: 500ms; /* section reveals */
   color-scheme: light;
   --c-bg: #FBFAF7;
   --c-surface: #F4F2EC;
@@ -62,7 +67,7 @@ html { background: var(--c-bg); scroll-padding-top: 5rem; }
 body { background: var(--c-bg); color: var(--c-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 /* Short color cross-fade when the theme changes; skipped for reduced motion */
 @media (prefers-reduced-motion: no-preference) {
-  body, header, footer, section { transition: background-color 250ms var(--ease-micro), color 250ms var(--ease-micro), border-color 250ms var(--ease-micro); }
+  body, header, footer, section { transition: background-color var(--dur-base) var(--ease-micro), color var(--dur-base) var(--ease-micro), border-color var(--dur-base) var(--ease-micro); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
@@ -71,14 +76,14 @@ body { background: var(--c-bg); color: var(--c-ink); font-family: var(--font-san
 ::selection { background: var(--c-ink); color: var(--c-bg); }
 
 /* Type scale (Figma text styles). Display and H1 are fluid between the mobile and 1440 desktop sizes. */
-.t-display { font-family: var(--font-display); font-weight: 500; font-size: clamp(3.5rem, 8.333vw, 7.5rem); line-height: 1; letter-spacing: -0.04em; }
+.t-display { font-family: var(--font-display); font-weight: 500; font-size: clamp(3.25rem, 1.5rem + 6.9vw, 7.25rem); line-height: 1; letter-spacing: -0.04em; }
 .t-h1 { font-family: var(--font-display); font-weight: 500; font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1.04; letter-spacing: -0.03em; }
 .t-h2 { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.75rem, 2.78vw, 2.5rem); line-height: 1.15; letter-spacing: -0.02em; }
 .t-h3 { font-family: var(--font-display); font-weight: 500; font-size: 1.5rem; line-height: 1.25; letter-spacing: -0.01em; }
 .t-lg { font-size: 1.125rem; line-height: 1.6; }
 .t-base { font-size: 1rem; line-height: 1.6; }
-.t-label { font-family: var(--font-mono); font-weight: 500; font-size: 0.75rem; line-height: 1.4; letter-spacing: 0; }
-.t-label-sm { font-family: var(--font-mono); font-weight: 400; font-size: 0.6875rem; line-height: 1.4; letter-spacing: 0; }
+.t-label { font-family: var(--font-mono); font-weight: 500; font-size: 0.8125rem; line-height: 1.4; letter-spacing: 0; }
+.t-label-sm { font-family: var(--font-mono); font-weight: 400; font-size: 0.75rem; line-height: 1.4; letter-spacing: 0; }
 
 /* Layout: 12 columns desktop (margin 48, gutter 24), 12 columns tablet (32 / 16), 4 columns mobile (16 / 16) */
 .page { margin-inline: auto; width: 100%; max-width: 1440px; padding-inline: 1rem; }
@@ -123,7 +128,7 @@ a:hover > .link-u, a:focus-visible > .link-u, .link-u.is-active { background-siz
 /* Scroll reveal: elements start visible (works without JS); JS marks off-screen ones pending, then in. 400ms rise. */
 @media (prefers-reduced-motion: no-preference) {
   [data-reveal="pending"] { opacity: 0; transform: translateY(24px); }
-  [data-reveal="in"] { transition: opacity 400ms var(--ease-entrance), transform 400ms var(--ease-entrance); }
+  [data-reveal="in"] { transition: opacity var(--dur-reveal) var(--ease-entrance), transform var(--dur-reveal) var(--ease-entrance); }
 }
 .scroll-thin { scrollbar-width: thin; scrollbar-color: var(--c-control) transparent; }
 
@@ -188,3 +193,25 @@ html[data-intro="pending"] [data-intro-hide], html[data-intro="pending"] [data-i
 html[data-intro="reduced"] #app-shell { animation: intro-fade 300ms ease both; }
 @keyframes intro-failsafe { to { opacity: 1; transform: none; } }
 @keyframes intro-fade { from { opacity: 0; } }
+
+/* Image zoom and arrow nudge: hover and keyboard focus alike */
+.zoom { transition: transform var(--dur-image) var(--ease-entrance), opacity var(--dur-image) var(--ease-entrance); }
+.arrow { display: inline-block; transition: transform var(--dur-fast) var(--ease-micro); }
+@media (prefers-reduced-motion: no-preference) {
+  .group:hover .zoom, .group:focus-within .zoom { transform: scale(1.03); }
+  a:hover .arrow, button:hover .arrow, a:focus-visible .arrow { transform: translate(2px, -2px); }
+  a:hover .arrow-down, a:focus-visible .arrow-down { transform: translateY(2px); }
+}
+@media (prefers-reduced-motion: reduce) { .zoom, .arrow { transition: none; } }
+
+/* Hero showcase: slides are stacked and crossfade; the text blocks share one grid cell so switching never shifts the layout */
+.stack { display: grid; }
+.stack > * { grid-area: 1 / 1; }
+.stack > :not([data-on="true"]) { opacity: 0; visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .stack > * { transition: opacity var(--dur-image) var(--ease-entrance), visibility var(--dur-image); }
+}
+
+dialog.lightbox { width: min(96vw, 1600px); max-height: 94vh; padding: 0; margin: auto; border: 1px solid var(--c-ink); background: var(--c-bg); color: var(--c-ink); }
+dialog.lightbox::backdrop { background: rgb(0 0 0 / .8); }
+@media (prefers-reduced-motion: no-preference) { dialog.lightbox[open] { animation: shelf-fade 300ms var(--ease-entrance); } }
