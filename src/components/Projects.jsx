@@ -41,7 +41,7 @@ export default function Projects() {
               <Toggle label="Filter the archive" options={FILTERS.map((f) => [f, `${f.replace(' Development', '')} (${count(f)})`])} value={filter} onChange={setFilter} />
             </div>
             <p className="sr-only" role="status">{shown.length} projects shown</p>
-            <ProjectGrid key={filter} list={shown} label="Project archive" />
+            <div key={filter} className="reveal"><ProjectGrid list={shown} label="Project archive" /></div>
           </div>
         </div>
       )}

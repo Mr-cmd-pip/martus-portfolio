@@ -18,11 +18,11 @@ const INTRO = {
   handoff: { at: 0.85, dur: 0.12 },
   // The typeset name is one object: it moves from the center to the hero headline while the cover fades away,
   // then trades places with the real headline.
-  dock: { at: 0.9, dur: 0.45 },
-  cover: { at: 0.9, dur: 0.4 },
+  dock: { at: 0.8, dur: 0.45 },
+  cover: { at: 0.8, dur: 0.4 },
   stage: { share: 0.4, max: 560, phoneShare: 0.62 }, // width of the name on the stage, as a share of the viewport
-  settleAt: 1.4, // the name hands over to the real headline and the hero elements stagger in (CSS)
-  endAfter: 0.6,
+  settleAt: 1.25, // the name hands over to the real headline and the hero elements stagger in (CSS)
+  endAfter: 0.5,
   skipEnd: 0.5, // after any input: the page is handed back this soon
 };
 
@@ -196,6 +196,10 @@ export default function HeroIntro() {
           ))}
         </motion.div>
       </motion.div>
+      {/* Any key or pointer press already skips; this makes that visible */}
+      <button type="button" data-intro-skip onClick={() => skipRef.current?.()} className="t-label fixed bottom-6 right-6 z-[1003] min-h-11 px-4 text-muted hover:text-ink">
+        Skip intro
+      </button>
     </>
   );
 }
@@ -203,7 +207,6 @@ export default function HeroIntro() {
 /** Give the page back: drop every inline style the intro set, unlock scroll, restart smooth scroll, focus main. Safe to call twice. */
 function finish() {
   const root = document.documentElement;
-  const shell = document.getElementById('app-shell');
   if (!root.dataset.intro) return;
   delete root.dataset.intro;
   getLenis()?.start();

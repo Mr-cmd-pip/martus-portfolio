@@ -6,7 +6,7 @@ import HeroIntro from './components/HeroIntro';
 import Navbar from './components/Navbar';
 import Shortcuts from './components/Shortcuts';
 import SmoothScroll from './components/SmoothScroll';
-import CaseStudy from './pages/CaseStudy';
+import CaseStudyRoute, { loadCaseStudy } from './pages/CaseStudyRoute';
 import Home from './pages/Home';
 import NotFound from './pages/NotFound';
 import { applyMeta, pageMeta } from './seo';
@@ -60,7 +60,7 @@ function Pages() {
         <Routes location={location}>
           <Route path="/" element={<Home />} />
           {SECTIONS.map((id) => <Route key={id} path={`/${id}`} element={<Home />} />)}
-          <Route path="/work/:slug" element={<CaseStudy />} />
+          <Route path="/work/:slug" element={<CaseStudyRoute />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </motion.div>
@@ -73,6 +73,8 @@ export default function App() {
   useEffect(() => applyMeta(pageMeta(isHomePath(pathname) ? '/' : pathname)), [pathname]);
   useEffect(() => {
     document.addEventListener('click', onDocumentClick);
+    const idle = window.requestIdleCallback ?? ((fn) => setTimeout(fn, 1500));
+    idle(() => loadCaseStudy()); // so the first case study opens without a wait
     return () => document.removeEventListener('click', onDocumentClick);
   }, []);
   return (
