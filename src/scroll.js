@@ -11,7 +11,10 @@ export const getLenis = () => lenis;
 export function scrollToSection(id) {
   const el = id ? document.getElementById(id) : null;
   if (id && !el) return false;
-  if (lenis) lenis.scrollTo(el ?? 0);
+  if (lenis) {
+    lenis.resize(); // its cached page height can be stale, which stops the jump short
+    lenis.scrollTo(el ?? 0);
+  }
   else {
     const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
     if (el) el.scrollIntoView({ behavior });

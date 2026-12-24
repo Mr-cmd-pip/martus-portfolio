@@ -107,7 +107,7 @@ a:hover > .link-u, a:focus-visible > .link-u, .link-u.is-active { background-siz
 :root[data-theme="dark"] .theme-label-dark { display: inline; }
 
 /* Entrance: 400ms rise, staggered with --i (60ms steps). CSS-only so prerendered HTML is visible without JS. */
-@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes rise { from { transform: translateY(16px); } } /* movement only: text that starts transparent is not counted for LCP */
 .reveal { animation: rise 400ms var(--ease-entrance) both; animation-delay: calc(var(--i, 0) * 60ms); }
 @media (prefers-reduced-motion: reduce) { .reveal { animation: none; } }
 

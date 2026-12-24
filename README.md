@@ -19,24 +19,27 @@ Components never hold copy. Edit these files in `src/data/`:
 
 | File | What |
 | --- | --- |
-| `hero.js` | role line, headline, subtitle, featured project ids (hero thumbnails), calls to action, resume path |
-| `about.js` | heading, paragraphs, facts, optional `now: { building, learning }` |
-| `projects.js` | projects (see below) |
-| `skills.js` | skill groups, `alsoWorkedWith` line, optional `learning` list |
-| `leadership.js`, `certifications.js` | tables in Credentials |
-| `experience.js`, `education.js`, `awards.js`, `volunteer.js` | tables in About. **Empty list = section hidden.** |
-| `profile.js` | name, location, email, socials, footer facts |
-| `nav.js` | nav links |
+| `hero.js` | role line, headline, subtitle, calls to action, résumé path |
+| `about.js` | heading, paragraphs, fact list, optional `portrait` |
+| `projects.js` | projects, and `selectedWork` (the hero showcase and Selected Work) |
+| `caseStudies.js` | long-form case-study text and media; the header comment lists every section |
+| `skills.js` | five groups; a skill with `projects` and `how` can be opened |
+| `leadership.js`, `education.js`, `experience.js` | the About timeline |
+| `awards.js`, `volunteer.js` | extra tables in About, hidden while empty |
+| `certifications.js` | Credentials, newest first |
+| `profile.js` | name, email, socials, contact copy |
 
-**Add a project:** add an object to `projects.js` (`id` becomes the URL `/work/<id>`; a page and sitemap entry are generated at build). It appears on the Projects shelf automatically. Fields the shelf uses: `title`, `categories` (the first is shown), `year` (a four-digit string; anything else shows as a dash), `description`, `stack` (first five shown), `screenshot` (leave `null` and a styled placeholder cover appears), `accent` (the soft glow colour), and optional `mode: 'solo' | 'team'` (otherwise `team` or any role other than "Solo Project" means Team), `status` (otherwise "Live demo" shows when there is a live link), `order` (a number pins the project earlier on the shelf; the rest go newest year first, then in file order), `more: true` (leave it off the shelf and list it under "More projects", still with its case-study page), `linkOnly: true` (list it under "More projects" with links to its repos and no case-study page). Optional `problem`, `solution`, `result`, `team`, `timeline`, `screenshots: [{ src, alt }]` appear on the case-study page only when present. Role, live and GitHub links appear on the case-study page, not the shelf. Never add numbers you can't back up.
+**Add a project:** add an object to `projects.js` with `id`, `title`, `kind`, `pitch`, `myRole`, `categories`, `description`, `stack` and `screenshot`. It gets a page at `/work/<id>`, a sitemap entry and a card in the archive. Never add numbers you can't back up.
 
-**Case studies:** `caseStudies.js` has the long-form text; the header comment lists every optional section (`users`, `decisions`, `flows`, `architecture`, `testing`, `planned`, `lessons`, `future`, `glance.data`). A section with no data is not shown, and a table of contents appears on pages with 5 or more sections. The at-a-glance band comes from `role`, `team`, `timeline`, `status`, `deliverables` and `stack` in `projects.js`.
+**Images:** `node scripts/images.mjs name=path/to/shot.png` writes AVIF and WebP at 640, 1200 and up to 2400 wide into `public/images/projects/` and updates `src/data/images.json`. Capture screenshots at 16:10. Videos go in `public/media/`. Social images: `node scripts/build-og.mjs`. Résumé: edit `scripts/resume.html`, then `node scripts/build-resume.mjs`.
 
-**Hero:** the three thumbnails beside the headline are the ids in `hero.featured`; each needs a `screenshot`.
+## Test
 
-**Projects shelf:** `ProjectShelf.jsx` is a CSS-3D coverflow (wheel, drag, arrow keys, click a side card, numbered Index). It switches to a plain swipe row below 861px wide, with reduced motion, when Save-Data is on, or on low-memory or 2-core devices (`can3D` in that file). Spring feel is `STIFFNESS` and `DAMPING` at the top of the file.
-
-**Images:** run `node scripts/optimize-images.mjs path/to/image.png` (makes a 1200px WebP), put it in `public/images/projects/`, point the project at it, delete the original. Resume: edit `scripts/resume.html`, then `node scripts/build-resume.mjs` (writes `public/Matthew-Rimar-Martus-Resume.pdf`). Social images (1200×630): `node scripts/build-og.mjs` rebuilds the Resolve and Lore images and the home image (`public/og-preview.png`, from `scripts/og.html`); the other projects' images in `public/images/og/` are screenshots cropped by hand.
+```bash
+npm run build && npm run preview
+npm run test:e2e    # Chromium, Firefox, WebKit, iPhone and Pixel profiles
+npm run test:a11y   # axe in both themes and overflow at 11 widths (prints JSON; read it)
+```
 
 ## Contact
 
@@ -45,8 +48,10 @@ No form: visitors copy the email or open their mail app (`src/data/profile.js` �
 ## Interactions
 
 - **⌘K / Ctrl+K** palette; `g h` home, `g p` projects, `t` theme, `?` help (`Shortcuts.jsx`).
-- **Intro:** about 2 s, once per browser session on `/`, skipped on phones (under 640px) and with Save-Data (`intro-seen` in sessionStorage; see `public/theme-init.js`). Any key, wheel, touch or click skips it, and the page stays readable to assistive tech while it plays.
-- **Projects view:** Carousel (default) or Grid, with Prev/Next buttons and a position counter on the carousel.
+- **Intro:** under 2 s, once per browser session on `/`, skipped on phones (under 640px) and with Save-Data. A Skip button, any key, wheel, touch or click ends it.
+- **Hero showcase:** tabs, arrow keys or swipe. It never rotates on its own.
+- **Projects:** Grid (default) or Carousel. The view, the archive filter and the scroll position are restored when you come back.
+- **Case studies:** screenshots open in a lightbox (arrow keys, Esc). The page is a separate chunk, awaited before hydration (`src/pages/CaseStudyRoute.jsx`).
 - **Easter egg:** Konami code opens Snake.
 - Smooth scroll (Lenis) only on fine pointers without reduced motion. All motion is transform/opacity and off under `prefers-reduced-motion`.
 

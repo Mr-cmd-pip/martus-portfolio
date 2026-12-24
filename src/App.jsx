@@ -32,6 +32,7 @@ function Pages() {
     const saved = navType === 'POP' ? positions.current[location.key] : undefined;
     if (saved !== undefined) {
       window.scrollTo(0, saved);
+      getLenis()?.resize();
       getLenis()?.scrollTo(saved, { immediate: true, force: true });
       return;
     }

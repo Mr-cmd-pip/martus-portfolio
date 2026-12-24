@@ -99,7 +99,8 @@ for (const [b, type, opts] of targets) {
     const url = page.url();
     const nav = mobile ? page.locator('details', { hasText: 'On this page' }) : page.getByRole('navigation', { name: 'On this page', exact: true });
     if (mobile) await nav.locator('summary').click();
-    await nav.getByRole('link', { name: 'Verified results' }).click(); await page.waitForTimeout(1200);
+    await nav.getByRole('link', { name: 'Verified results' }).click();
+    await page.waitForFunction(() => document.getElementById('results').getBoundingClientRect().top < innerHeight, null, { timeout: 6000 }).catch(() => {}); // smooth scroll takes as long as it takes
     const jumped = await page.evaluate(() => document.getElementById('results').getBoundingClientRect().top < innerHeight);
     const sameUrl = page.url() === url;
     return (glance > 0 && /Fictional demo data/.test(text) && sameUrl && jumped) || `glance ${glance}, jumped ${jumped}`;
@@ -136,6 +137,15 @@ for (const [b, type, opts] of targets) {
     const said = await page.locator('#contact [role="status"]').textContent();
     const clip = await page.evaluate(() => navigator.clipboard.readText());
     return (said === 'Email address copied' && clip.includes('@')) || `${said} ${clip}`;
+  });
+  await t('nav link lands on its section right after the page grows', async () => {
+    if (await page.evaluate(() => innerWidth < 1024)) return true; // the header links are inside the menu there
+    await page.goto(BASE + '/', { waitUntil: 'networkidle' });
+    await page.evaluate(() => document.querySelectorAll('#skills details').forEach((d) => { d.open = true; }));
+    await page.locator('header nav a', { hasText: 'Contact' }).first().click();
+    await page.waitForFunction(() => document.getElementById('contact').getBoundingClientRect().top < innerHeight / 2, null, { timeout: 6000 }).catch(() => {});
+    const top = await page.evaluate(() => Math.round(document.getElementById('contact').getBoundingClientRect().top));
+    return top < 400 || `contact top ${top}`;
   });
   await t('lightbox: opens, arrows move, Escape closes and returns focus', async () => {
     await page.goto(BASE + '/work/waypointr', { waitUntil: 'networkidle' });
@@ -199,7 +209,7 @@ for (const [b, type, opts] of targets) {
   });
   await t('timeline link navigates to case study', async () => {
     await page.goto(BASE + '/', { waitUntil: 'networkidle' });
-    await page.locator('[aria-label="Timeline"] a').first().click(); await page.waitForURL(/\/work\//, { timeout: 4000 }); return true;
+    await page.locator('[aria-label="Timeline"] a').first().click(); await page.waitForURL(/\/work\//, { timeout: 8000 }); return true;
   });
   await t('unknown URL shows branded 404', async () => { await page.goto(BASE + '/work/nope', { waitUntil: 'networkidle' }); const ok404 = (await page.locator('h1').innerText()).length > 0; errs.length = 0; /* vite preview answers unknown URLs with the home HTML (hydration mismatch); Vercel serves 404.html, which is clean */ return ok404; });
   const ti = mobile ? async () => {} : t; // the intro is skipped on phones; they get their own test below

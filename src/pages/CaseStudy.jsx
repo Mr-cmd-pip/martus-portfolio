@@ -39,7 +39,10 @@ function jump(e, id) {
   e.preventDefault();
   el.querySelectorAll('details[data-section]').forEach((d) => { d.open = true; });
   const lenis = getLenis();
-  if (lenis) lenis.scrollTo(el, { offset: -96 });
+  if (lenis) {
+    lenis.resize(); // its cached page height can be stale, which stops the jump short
+    lenis.scrollTo(el, { offset: -96 });
+  }
   else el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   el.focus({ preventScroll: true });
 }

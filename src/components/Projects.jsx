@@ -33,7 +33,7 @@ export default function Projects() {
         <div className="flex flex-col gap-16 md:gap-20">
           <div className="flex flex-col gap-6">
             <h3 className="t-label uppercase tracking-wide">Selected work</h3>
-            <ProjectGrid list={selected} label="Selected work" large eager={2} />
+            <ProjectGrid list={selected} label="Selected work" large />
           </div>
           <div className="flex flex-col gap-6 border-t border-ink pt-6">
             <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">

@@ -19,6 +19,7 @@ export const skills = [
     s('React', ['resolve', 'lore', 'waypointr', 'chronos'], 'A service desk, a recap studio, a transit map and a Git game'),
     s('Next.js', ['lore', 'memora', 'readkomi'], 'The recap studio, the study workspace, and a reader with proxy routes'),
     s('Tailwind CSS', ['resolve', 'lore', 'waypointr', 'readkomi'], 'Layouts and themes'),
+    s('IndexedDB', ['lore'], 'Keeps imported records on the device'),
     s('MapLibre GL', ['waypointr'], 'Map and route layers'),
   ] },
   { category: 'Back-End and Data', items: [
@@ -28,6 +29,7 @@ export const skills = [
     s('Supabase', ['resolve'], 'Sign-in, private attachment storage and the Postgres rules'),
     s('PostgreSQL', ['resolve'], 'Row-level security, triggers and an SLA engine in SQL'),
     s('SQLite and Prisma', ['memora'], 'Notes, decks and cards'),
+    s('Google Gemini API', ['memora'], 'Drafts flashcards, with a Claude fallback'),
     s('REST APIs', ['freq', 'readkomi'], 'A Hono API with a provider layer, and rate-limited proxy routes'),
   ] },
   { category: 'Testing and Tools', items: [
