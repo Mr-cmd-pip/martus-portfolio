@@ -5,3 +5,9 @@ export function projectLinks(project) {
     ...(project.repos ?? []).map((l) => ({ ...l, kind: 'repo' })),
   ];
 }
+
+/** The short list for a card: the live links, then the first public GitHub repository. */
+export function cardLinks(project) {
+  const repo = (project.repos ?? []).find((l) => l.url.startsWith('https://github.com/'));
+  return [...(project.liveLinks ?? []), ...(repo ? [{ url: repo.url, label: 'GitHub' }] : [])];
+}

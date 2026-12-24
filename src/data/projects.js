@@ -3,6 +3,9 @@
 const allProjects = [
   {
     id: 'resolve',
+    kind: 'IT service management platform',
+    pitch: 'A service desk that helps IT teams manage incidents, track deadlines and coordinate resolutions.',
+    myRole: 'Product design · Full-stack · Solo',
     order: 1,
     year: '2026',
     accent: '#F59E0B', // card glow and highlights
@@ -16,11 +19,14 @@ const allProjects = [
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'PostgreSQL', 'Playwright'],
     repos: [{ label: 'GitHub', url: 'https://github.com/Mr-cmd-pip/Resolve' }],
     screenshot: '/images/projects/resolve.webp',
-    screenshotAlt: 'Resolve service desk dashboard',
+    screenshotAlt: 'Resolve dashboard: a Needs you next list with SLA states, incident counters and an SLA performance panel',
     liveLinks: [{ label: 'Live Demo', url: 'https://resolve-live.vercel.app/' }],
   },
   {
     id: 'lore',
+    kind: 'Local-first recap studio',
+    pitch: 'Turns the data exports you already own into a swipeable year in review, without uploading anything.',
+    myRole: 'UI/UX design · Data visualization · Solo',
     order: 2,
     year: '2026',
     accent: '#C4FF3D', // card glow and highlights
@@ -35,11 +41,14 @@ const allProjects = [
     stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'IndexedDB', 'Vitest', 'Playwright'],
     repos: [{ label: 'GitHub', url: 'https://github.com/Mr-cmd-pip/Lore' }],
     screenshot: '/images/projects/lore.webp',
-    screenshotAlt: 'Lore recap slides on a dark background beside the headline "Your year, as lore."',
+    screenshotAlt: 'Lore landing page: the headline "Your year, as lore." over pink and violet rings',
     liveLinks: [{ label: 'Live Demo', url: 'https://lore-teal.vercel.app' }],
   },
   {
     id: 'memora',
+    kind: 'AI study workspace',
+    pitch: 'Drafts flashcards from your notes and files, then schedules them for review.',
+    myRole: 'Design · Full-stack · Solo',
     order: 3,
     year: '2026',
     accent: '#7C8CFF', // card glow and highlights
@@ -59,6 +68,9 @@ const allProjects = [
   },
   {
     id: 'waypointr',
+    kind: 'Cebu transit explorer',
+    pitch: 'Puts Cebu’s jeepney, bus and ferry routes on one map and plans the trip between two places.',
+    myRole: 'Product design · Front-end · Solo',
     order: 4,
     year: '2026',
     accent: '#FF6B6B', // card glow and highlights
@@ -80,7 +92,7 @@ const allProjects = [
     // Optional: which part of the screenshot to keep if it has to be cropped
     // (any CSS object-position, e.g. 'top', 'left top', 'center'). Defaults to 'top'.
     screenshotPosition: 'top',
-    screenshotAlt: 'WayPointr map of Cebu transit routes with the route list sidebar',
+    screenshotAlt: 'WayPointr map of Cebu with color-coded transit routes and the route list',
     liveLinks: [
       {
         label: 'Live Demo',
@@ -90,6 +102,9 @@ const allProjects = [
   },
   {
     id: 'freq',
+    kind: 'Music player with synced lyrics',
+    pitch: 'Streams Creative Commons tracks with lyrics that follow the song word by word.',
+    myRole: 'Design · Full-stack · Solo',
     order: 5,
     year: '2026',
     accent: '#A78BFA', // card glow and highlights
@@ -110,6 +125,9 @@ const allProjects = [
   },
   {
     id: 'marginalia',
+    kind: 'Multiplayer drawing game',
+    pitch: 'A draw-and-guess game for friends, styled like the margins of a school notebook.',
+    myRole: 'Design · Full-stack · Solo',
     order: 6,
     year: '2026',
     accent: '#FB923C', // card glow and highlights
@@ -130,12 +148,15 @@ const allProjects = [
   },
   {
     id: 'chronos',
+    kind: 'Git learning game',
+    pitch: 'Teaches Git by having you type the commands that repair a broken timeline.',
+    myRole: 'Learning design · Front-end · Solo',
     order: 7,
     year: '2026',
     accent: '#FFC857', // card glow and highlights
     categories: ['Front-End Development'], // filter chips; the first one is the label on the card
     status: 'Live demo',
-    timeline: 'Commits Dec 23, 2026',
+    timeline: 'Commits from Dec 23, 2026',
     title: 'Chronos',
     role: 'Solo Project',
     mode: 'solo', // shelf badge: 'solo' | 'team'
@@ -144,11 +165,14 @@ const allProjects = [
       'Browser game that teaches Git by typing commands. You repair broken timelines in a simulated repository while a robot called Pip gives hints.',
     stack: ['React', 'Vite', 'Vitest'],
     screenshot: '/images/projects/chronos.webp',
-    screenshotAlt: 'Chronos sandbox: a timeline map with a merged branch, the terminal with Git output, and the file panel',
+    screenshotAlt: 'Chronos sandbox: the Pip hint panel, a timeline map after a merge, a Git terminal and a file panel',
     liveLinks: [{ label: 'Play', url: 'https://chronos-git-learning.vercel.app/' }],
   },
   {
     id: 'japlearn-2',
+    kind: 'Japanese learning platform',
+    pitch: 'A gamified Japanese learning platform, built by a capstone team of five.',
+    myRole: 'Project Manager · Team of 5',
     order: 8,
     year: '2026',
     accent: '#A855F7', // card glow and highlights
@@ -189,6 +213,9 @@ const allProjects = [
   },
   {
     id: 'klase',
+    kind: 'Learning management system',
+    pitch: 'Courses, assignments and study tools in one place, designed in Figma and built in Django.',
+    myRole: 'UI/UX design and documentation lead · Team of 3',
     order: 9,
     year: '2024',
     accent: '#38BDF8', // card glow and highlights
@@ -196,7 +223,7 @@ const allProjects = [
     team: 'Team of three, including me',
     timeline: 'Sep – Dec 2024',
     title: 'Klase',
-    role: 'UI/UX Designer',
+    role: 'UI/UX Designer and Documentation Lead',
     mode: 'team', // team class project
     roleNote: 'Figma UI/UX design for the original and redesigned interface',
     description:
@@ -208,8 +235,8 @@ const allProjects = [
         url: 'https://github.com/Mr-cmd-pip/Klase',
       },
     ],
-    screenshot: '/images/projects/klase.webp',
-    screenshotAlt: 'Klase features: courses, assignments and grading, quizzes, study planner, flashcards and study groups, and messaging',
+    screenshot: '/images/projects/klase-figma-dashboard.webp',
+    screenshotAlt: 'Klase student dashboard design: assignments due, progress figures, courses, calendar and grades',
     liveLinks: [
       { label: 'Live Demo', url: 'https://klase-two.vercel.app/' },
       {
@@ -220,7 +247,9 @@ const allProjects = [
   },
   {
     id: 'readkomi',
-    more: true, // listed under More projects, not on the shelf
+    kind: 'Manga reader',
+    pitch: 'An ad-free reader for manga, manhwa and manhua on the public MangaDex API.',
+    myRole: 'Design · Front-end · Solo',
     year: '2026',
     accent: '#FF5FA2', // card glow and highlights
     categories: ['Front-End Development', 'Full-Stack Development'], // filter chips; the first one is the label on the card
@@ -248,7 +277,9 @@ const allProjects = [
   },
   {
     id: 'mentalease',
-    more: true,
+    kind: 'Student wellness web app',
+    pitch: 'Mood logging, journaling and anonymous posts for students, built by a team of five.',
+    myRole: 'Scrum Master · Team of 5',
     year: '2025',
     accent: '#4FD1A5', // card glow and highlights
     categories: ['Project Management'], // filter chips; the first one is the label on the card
@@ -273,10 +304,12 @@ const allProjects = [
   },
   {
     id: 'discord-bots',
-    linkOnly: true, // no case-study page yet: listed under More projects with links to its repos
+    kind: 'Discord utilities',
+    pitch: 'A modular server bot, and a second bot that stays in your voice channel.',
+    myRole: 'Development · Solo',
     year: '2026',
     accent: '#8B9BFF', // card glow and highlights
-    categories: ['Full-Stack Development'], // [ADD: confirm category] was the "Bots" tag, which is no longer a filter
+    categories: ['Full-Stack Development'],
     title: 'Discord Bots',
     role: 'Solo Project',
     roleNote: 'Modular utility bot & AFK voice bot',
@@ -287,12 +320,25 @@ const allProjects = [
       { label: 'discord-bot', url: 'https://github.com/Mr-cmd-pip/discord-bot' },
       { label: 'afk-bot', url: 'https://github.com/Mr-cmd-pip/afk-bot' },
     ],
-    screenshot: null, // [ADD: screenshot at public/images/projects/discord-bots.webp]
-    screenshotAlt: 'Discord Bots showcase screenshot',
+    screenshot: null,
+    screenshotAlt: '',
     liveLinks: [],
   },
 ];
 
-// hidden: true keeps an entry here but off the site. linkOnly: true lists it under More projects with repo links and no case-study page.
-export const projects = allProjects.filter((p) => !p.hidden && !p.linkOnly);
-export const linkOnlyProjects = allProjects.filter((p) => p.linkOnly && !p.hidden);
+// hidden: true keeps an entry here but off the site.
+const visible = allProjects.filter((p) => !p.hidden);
+
+/** The four on the hero and under Selected Work, in this order. */
+export const selectedWork = ['resolve', 'lore', 'chronos', 'waypointr'];
+/** Archive order: Klase first (the Figma work), then the order above. */
+const archiveFirst = ['klase', 'memora'];
+
+const rank = (p) => {
+  const s = selectedWork.indexOf(p.id);
+  if (s >= 0) return s;
+  const a = archiveFirst.indexOf(p.id);
+  return selectedWork.length + (a >= 0 ? a : archiveFirst.length);
+};
+/** Every project, selected work first. This is the order of the carousel, the palette and next/previous. */
+export const projects = [...visible].sort((a, b) => rank(a) - rank(b));

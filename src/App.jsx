@@ -1,6 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Route, Routes, useLocation } from 'react-router-dom';
+import { Route, Routes, useLocation, useNavigationType } from 'react-router-dom';
 import Footer from './components/Footer';
 import HeroIntro from './components/HeroIntro';
 import Navbar from './components/Navbar';
@@ -10,13 +10,31 @@ import CaseStudy from './pages/CaseStudy';
 import Home from './pages/Home';
 import NotFound from './pages/NotFound';
 import { applyMeta, pageMeta } from './seo';
-import { isHomePath, onDocumentClick, SECTIONS, sectionOf } from './scroll';
+import { getLenis, isHomePath, onDocumentClick, SECTIONS, sectionOf } from './scroll';
 
 /** Route changes: 300ms out, 400ms in (opacity + 8px rise). Instant under reduced motion. */
 function Pages() {
   const location = useLocation();
   const reduce = useReducedMotion();
+  const navType = useNavigationType();
+  const last = useRef(location.key);
+  const positions = useRef({}); // scroll offset per history entry, so Back returns to the same spot
+  const useBeforePaint = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+  useBeforePaint(() => {
+    history.scrollRestoration = 'manual';
+  }, []);
+  useBeforePaint(() => {
+    if (last.current === location.key) return;
+    positions.current[last.current] = window.scrollY; // the old page is still on screen while it fades out
+    last.current = location.key;
+  }, [location.key]);
   const settle = () => {
+    const saved = navType === 'POP' ? positions.current[location.key] : undefined;
+    if (saved !== undefined) {
+      window.scrollTo(0, saved);
+      getLenis()?.scrollTo(saved, { immediate: true, force: true });
+      return;
+    }
     // After the new page mounts: go to /section (or a legacy #hash, which is cleaned from the URL), otherwise the top
     const legacy = location.hash.slice(1);
     const id = sectionOf(location.pathname) || (legacy === 'top' ? '' : legacy);

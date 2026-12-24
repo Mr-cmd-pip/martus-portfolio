@@ -7,6 +7,3 @@ export const modeOf = (p) => p.mode ?? (p.team || p.role !== 'Solo Project' ? 't
 /** Optional `status` wins; otherwise "Live demo" when there is a live link, else nothing. */
 export const statusOf = (p) => p.status ?? (p.liveLinks?.length ? 'Live demo' : null);
 
-/** Shelf order: an explicit `order` first, then newest year, then data order (sort is stable). */
-export const byShelfOrder = (list) =>
-  [...list].sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity) || (yearOf(b) ?? 0) - (yearOf(a) ?? 0));
