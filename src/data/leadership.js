@@ -1,13 +1,7 @@
 // Edit content here. Components never hold copy.
-// projectId links the row to its case study at /work/:projectId. Roles come from the project entries and the resume. Add dates only when true.
+// Academic project roles, newest first (not employment). projectId links the row to its case study.
 export const leadership = [
-  {
-    role: 'UI/UX Designer',
-    project: 'Klase',
-    projectId: 'klase',
-    detail: 'Figma UI/UX design, original and redesigned interface',
-    dates: 'Sep – Dec 2024',
-  },
-  { role: 'Scrum Master', project: 'MentalEase', projectId: 'mentalease', detail: 'Sprint planning, Agile, task coordination', dates: 'Sep – Dec 2025' },
-  { role: 'Project Manager', project: 'Japlearn 2.0', projectId: 'japlearn-2', detail: 'Planning, risk list, SPMP, budget', dates: 'Feb – Dec 2026' },
+  { role: 'Project Manager', project: 'Japlearn 2.0', projectId: 'japlearn-2', context: 'Capstone project', detail: 'Project plan, risk register and budget for a team of five.', dates: 'Feb – Dec 2026' },
+  { role: 'Scrum Master', project: 'MentalEase', projectId: 'mentalease', context: 'Course project', detail: 'Five two-week sprints with planning, review and retrospective reports.', dates: 'Sep – Dec 2025' },
+  { role: 'UI/UX Designer and Documentation Lead', project: 'Klase', projectId: 'klase', context: 'Course project', detail: 'Figma design of the interface, and the functional requirements behind it.', dates: 'Sep – Dec 2024' },
 ];

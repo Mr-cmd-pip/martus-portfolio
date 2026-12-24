@@ -8,9 +8,9 @@ export const brand = {
 };
 
 export const contact = {
-  heading: 'Open to internships and freelance work.',
+  heading: 'Let’s build something together.',
   description:
-    'Looking for a UI/UX design, front-end development, or project management internship, and taking on freelance web projects. Email is the fastest way to reach me.',
+    'I’m open to internships in UI/UX design, front-end development and project management, and to freelance web projects. Email is the fastest way to reach me.',
   email: 'matthewrimar1102@gmail.com',
   socials: [
     {
@@ -28,13 +28,5 @@ export const contact = {
       handle: '_mateohere',
       url: 'https://www.instagram.com/_mateohere/',
     },
-  ],
-};
-
-export const footer = {
-  facts: [
-    'I run Minecraft servers',
-    'I tinker with developer tooling',
-    'I built a transit map for Cebu',
   ],
 };

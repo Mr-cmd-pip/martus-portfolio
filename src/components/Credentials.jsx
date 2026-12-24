@@ -1,53 +1,26 @@
-import { Link } from 'react-router-dom';
 import { siteData } from '../data/portfolio';
 import Section from './Section';
-import SpecTable from './SpecTable';
 
-/** Leadership roles and certifications. A Dates column appears only if at least one row has a date. */
+/** Certifications, newest first. Project roles live in the About timeline. */
 export default function Credentials() {
-  const { leadership, certifications } = siteData;
-  const leadDates = leadership.some((l) => l.dates);
-  const certDates = certifications.some((c) => c.issuedDate);
+  const { certifications } = siteData;
   return (
     <Section id="credentials" title="Credentials">
-      <div className="flex flex-col gap-16">
-        <div className="flex flex-col gap-4">
-          <h3 className="t-label">Leadership</h3>
-          <SpecTable
-            label="Leadership roles"
-            columns={[
-              { key: 'role', label: 'Role', span: 4, strong: true },
-              { key: 'project', label: 'Project', span: 2, render: (r) => (r.projectId ? <Link to={`/work/${r.projectId}`} className="inline-flex min-h-11 items-center"><span className="link-u">{r.project}</span></Link> : r.project) },
-              { key: 'detail', label: 'Focus', span: leadDates ? 4 : 6 },
-              ...(leadDates ? [{ key: 'dates', label: 'Dates', span: 2 }] : []),
-            ]}
-            rows={leadership}
-          />
-        </div>
-        <div className="flex flex-col gap-4">
-          <h3 className="t-label">Certifications</h3>
-          <SpecTable
-            label="Certifications"
-            columns={[
-              { key: 'title', label: 'Title', span: 5, strong: true },
-              { key: 'issuer', label: 'Issuer', span: certDates ? 3 : 5 },
-              ...(certDates ? [{ key: 'issuedDate', label: 'Issued', span: 2 }] : []),
-              {
-                key: 'verify',
-                label: 'Verify',
-                span: 2,
-                render: (r) => (
-                  <a href={r.credentialUrl} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center font-medium text-ink">
-                    <span className="link-u">Verify</span>
-                    <span className="sr-only"> {r.title} credential (opens in a new tab)</span>
-                  </a>
-                ),
-              },
-            ]}
-            rows={certifications}
-          />
-        </div>
-      </div>
+      <ul aria-label="Certifications">
+        {certifications.map((c) => (
+          <li key={c.title} className="border-t border-line last:border-b">
+            <a href={c.credentialUrl} target="_blank" rel="noopener" className="grid-12 min-h-11 items-baseline gap-y-1 py-4 transition-colors hover:bg-surface focus-visible:bg-surface">
+              <span className="t-label col-span-4 text-muted sm:col-span-3 md:col-span-3">{c.issuedDate}</span>
+              <strong className="t-h3 col-span-4 sm:col-span-9 md:col-span-5">{c.title}</strong>
+              <span className="t-base col-span-2 text-muted sm:col-span-6 sm:col-start-4 md:col-span-2 md:col-start-auto">{c.issuer}</span>
+              <span className="t-label col-span-2 text-right sm:col-span-3 md:col-span-2">
+                <span className="link-u">Verify</span> <span aria-hidden="true" className="arrow">↗</span>
+                <span className="sr-only"> (opens in a new tab)</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </Section>
   );
 }
