@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import ArchDiagram from '../components/ArchDiagram';
 import Button from '../components/Button';
-import Carousel from '../components/Carousel';
+import Figure from '../components/Figure';
+import Lightbox from '../components/Lightbox';
 import { projectLinks } from '../components/projectLinks';
 import { modeOf, statusOf } from '../components/shelfMeta';
 import { caseStudies } from '../data/caseStudies';
@@ -24,11 +25,19 @@ const Titled = ({ items }) => (
   </ol>
 );
 
+const Expand = ({ label, children }) => (
+  <details data-section>
+    <summary className="t-label min-h-11 cursor-pointer py-3">{label}</summary>
+    <div className="flex flex-col gap-4 pt-2">{children}</div>
+  </details>
+);
+
 /** Scroll to a section without touching the URL (no hash, no history entry). */
 function jump(e, id) {
   const el = document.getElementById(id);
   if (!el) return;
   e.preventDefault();
+  el.querySelectorAll('details[data-section]').forEach((d) => { d.open = true; });
   const lenis = getLenis();
   if (lenis) lenis.scrollTo(el, { offset: -96 });
   else el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
@@ -68,7 +77,7 @@ function Toc({ items, active }) {
 export default function CaseStudy() {
   const { slug } = useParams();
   const i = siteData.projects.findIndex((p) => p.id === slug);
-  return i < 0 ? <NotFound /> : <CaseStudyPage i={i} />;
+  return i < 0 ? <NotFound /> : <CaseStudyPage key={slug} i={i} />;
 }
 
 /** One case study. Only fields present in data/projects.js and data/caseStudies.js are shown; a section with no data is not rendered. */
@@ -79,10 +88,25 @@ function CaseStudyPage({ i }) {
   const prev = projects[(i - 1 + projects.length) % projects.length];
   const cs = caseStudies[p.id] ?? {};
   const gallery = cs.gallery ?? [];
-  const slides = p.screenshots ?? (p.screenshot ? [{ src: p.screenshot, alt: p.screenshotAlt }] : []);
   const links = projectLinks(p);
+  const [cover, ...screens] = gallery.filter((g) => !g.portrait);
+  const hero = cover ?? (p.screenshot ? { src: p.screenshot, alt: p.screenshotAlt, caption: p.title } : null);
   const phone = gallery.filter((g) => g.portrait);
   const flows = cs.flows;
+  const compare = cs.compare?.pairs ?? [];
+
+  // Every screenshot on the page, in reading order, for the lightbox
+  const shots = [
+    hero,
+    cs.annotated && { src: cs.annotated.src, alt: cs.annotated.alt, caption: 'Dashboard, annotated' },
+    ...compare.flatMap((x) => [x.before, x.after].map((i) => ({ ...i, caption: `${x.caption} ${i.label}` }))),
+    ...screens,
+    ...phone,
+  ].filter((x, n, all) => x && all.findIndex((y) => y && y.src === x.src) === n);
+  const [shot, setShot] = useState(null);
+  const opener = useRef(null);
+  const openShot = (src, el) => { opener.current = el; setShot(shots.findIndex((x) => x.src === src)); };
+  const closeShot = () => { setShot(null); opener.current?.focus({ preventScroll: true }); };
 
   // At a glance: one row of facts, each from the data. Rows without data are left out.
   const glance = [
@@ -99,34 +123,79 @@ function CaseStudyPage({ i }) {
   const sections = [
     ['overview', 'Overview', cs.overview, () => <p className="t-lg">{cs.overview}</p>],
     ['problem', 'Problem', p.problem, () => <p className="t-lg">{p.problem}</p>],
-    ['users', 'Target users', cs.users, () => <List items={cs.users} />],
-    ['goals', 'Goals', cs.goals, () => <List items={cs.goals} />],
-    ['role', 'My role', p.roleNote, () => <p className="t-lg">{p.roleNote}</p>],
-    ['contribution', 'My contribution', cs.contributions, () => (
-      <div className="grid gap-8 sm:grid-cols-2">
-        {who.filter(([k]) => cs.contributions[k]).map(([k, label]) => (
-          <div key={k} className="flex flex-col gap-3"><h3 className="t-label-sm text-muted">{label}</h3><List items={cs.contributions[k]} /></div>
-        ))}
+    ['users', 'Who it is for', cs.users, () => <List items={cs.users} />],
+    ['role', 'My role and responsibilities', p.roleNote || cs.contributions, () => (
+      <>
+        {p.roleNote && <p className="t-lg">{p.roleNote}</p>}
+        {cs.contributions && (
+          <div className="flex flex-col gap-6">
+            {who.filter(([k]) => cs.contributions[k]).map(([k, label]) => (
+              <div key={k} className="flex flex-col gap-3"><h3 className="t-label-sm text-muted">{label}</h3><List items={cs.contributions[k]} /></div>
+            ))}
+          </div>
+        )}
+      </>
+    )],
+    ['goals', 'Goals and constraints', cs.goals || cs.constraints, () => (
+      <div className="flex flex-col gap-6">
+        {cs.goals && <div className="flex flex-col gap-3"><h3 className="t-label-sm text-muted">Goals</h3><List items={cs.goals} /></div>}
+        {cs.constraints && <div className="flex flex-col gap-3"><h3 className="t-label-sm text-muted">Constraints</h3><List items={cs.constraints} /></div>}
       </div>
     )],
     ['process', 'Process', cs.process, () => <Titled items={cs.process} />],
-    ['flows', 'User flows and wireframes', flows, () => (
+    ['flows', 'User flow', cs.flow || flows, () => (
       <>
-        {flows.text && <p className="t-base">{flows.text}</p>}
-        {flows.images?.map((g) => (
-          <figure key={g.src} className="flex flex-col gap-2">
-            <img src={g.src} alt={g.alt} loading="lazy" decoding="async" className="h-auto w-full border border-line" />
-            {g.caption && <figcaption className="t-label-sm text-muted">{g.caption}</figcaption>}
-          </figure>
+        {cs.flow && <><p className="t-base">{cs.flow.text}</p><ArchDiagram steps={cs.flow.steps} caption={cs.flow.caption} /></>}
+        {flows?.text && <p className="t-base">{flows.text}</p>}
+        {flows?.images?.map((g) => <Figure key={g.src} {...g} onOpen={openShot} />)}
+      </>
+    )],
+    ['iterations', cs.compare?.label, compare.length, () => (
+      <>
+        <p className="t-base">{cs.compare.text}</p>
+        {compare.map((x) => (
+          <div key={x.before.src} className="grid gap-4 sm:grid-cols-2">
+            {[x.before, x.after].map((i) => <Figure key={i.src} src={i.src} alt={i.alt} caption={i.label} onOpen={openShot} sizes="(min-width: 640px) 30vw, 100vw" />)}
+          </div>
         ))}
       </>
     )],
-    ['decisions', 'Design decisions', cs.decisions, () => <Titled items={cs.decisions} />],
-    ['architecture', 'Technical architecture', cs.architecture, () => (
-      <>
+    ['decisions', 'Key design decisions', cs.decisions, () => <Titled items={cs.decisions} />],
+    ['interface', 'Final interface', cs.annotated || screens.length, () => (
+      <div className="flex flex-col gap-10">
+        {cs.annotated && (
+          <div className="flex flex-col gap-4">
+            <div className="relative">
+              <Figure src={cs.annotated.src} alt={cs.annotated.alt} onOpen={openShot} />
+              {cs.annotated.notes.map((n, k) => (
+                <span key={n.title} aria-hidden="true" className="t-label-sm pointer-events-none absolute grid size-6 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-inverse text-on-inverse ring-2 ring-bg" style={{ left: `${n.x}%`, top: `${n.y}%` }}>{k + 1}</span>
+              ))}
+            </div>
+            <Titled items={cs.annotated.notes} />
+          </div>
+        )}
+        {screens.filter((g) => g.src !== cs.annotated?.src).map((g) => <Figure key={g.src} {...g} onOpen={openShot} />)}
+      </div>
+    )],
+    ['phone', 'On a phone', phone.length, () => (
+      <div className="flex flex-wrap items-start gap-6">
+        {phone.map((g) => <Figure key={g.src} {...g} onOpen={openShot} className="w-full max-w-60" />)}
+      </div>
+    )],
+    ['walkthrough', 'Walkthrough', cs.video, () => (
+      <figure className="flex flex-col gap-2">
+        {/* shortcut: no caption track; both recordings are silent. Add <track> if audio is ever added. */}
+        <video controls muted playsInline preload="none" poster={cs.video.poster} aria-label={cs.video.label} className="h-auto w-full border border-line bg-surface" width="1280" height={cs.video.src.includes('chronos') ? 819 : 720}>
+          <source src={cs.video.src} type="video/mp4" />
+        </video>
+        <figcaption className="t-label-sm text-muted">{cs.video.caption}</figcaption>
+      </figure>
+    )],
+    ['architecture', 'Technical implementation', cs.architecture, () => (
+      <Expand label="Show the architecture">
         {cs.architecture.text && <p className="t-base">{cs.architecture.text}</p>}
         {cs.architecture.steps && <ArchDiagram steps={cs.architecture.steps} caption={cs.architecture.caption} />}
-      </>
+      </Expand>
     )],
     ['solution', 'Solution', p.solution, () => <p className="t-lg">{p.solution}</p>],
     ['challenges', 'Challenges and solutions', cs.challenges, () => (
@@ -139,17 +208,7 @@ function CaseStudyPage({ i }) {
         ))}
       </div>
     )],
-    ['phone', 'On a phone', phone.length, () => (
-      <div className="flex flex-wrap gap-6">
-        {phone.map((g) => (
-          <figure key={g.src} className="flex max-w-60 flex-col gap-2">
-            <img src={g.src} alt={g.alt} width="390" height="844" loading="lazy" decoding="async" className="h-auto w-full border border-line" />
-            <figcaption className="t-label-sm text-muted">{g.caption}</figcaption>
-          </figure>
-        ))}
-      </div>
-    )],
-    ['testing', 'Testing and validation', cs.testing, () => <List items={cs.testing} />],
+    ['testing', 'Testing and validation', cs.testing, () => <Expand label="Show the test details"><List items={cs.testing} /></Expand>],
     ['results', 'Verified results', cs.results || p.result, () => (
       <>
         {p.result && <p className="t-lg">{p.result}</p>}
@@ -170,31 +229,34 @@ function CaseStudyPage({ i }) {
         <Link to="/projects" className="inline-flex min-h-11 items-center"><span className="link-u">← All projects</span></Link>
         <span aria-hidden="true" className="inline-flex min-h-11 items-center text-muted">/ {p.title}</span>
       </nav>
+      <header className="flex flex-col gap-4">
+        <p className="t-label text-muted">Case study · {p.kind}</p>
+        <h1 className="t-h1">{p.title}</h1>
+        <p className="t-lg max-w-[46rem] text-muted">{p.description}</p>
+      </header>
+      {hero && <Figure src={hero.src} alt={hero.alt} onOpen={openShot} sizes="(min-width: 1440px) 1344px, 100vw" priority />}
+      <dl aria-label="At a glance" className="grid gap-x-8 sm:grid-cols-2 md:grid-cols-3">
+        {glance.map(([k, v]) => (
+          <div key={k} className="flex gap-4 border-t border-line py-3">
+            <dt className="t-label w-24 shrink-0 text-muted">{k}</dt>
+            <dd className="t-base">{v}</dd>
+          </div>
+        ))}
+      </dl>
       <div className="grid-12 items-start gap-y-12">
-        <div className="col-span-4 flex flex-col gap-12 sm:col-span-12 md:col-span-8">
-          <header className="flex flex-col gap-6">
-            <p className="t-label text-muted">Case study</p>
-            <h1 className="t-h1">{p.title}</h1>
-            <p className="t-lg text-muted">{p.description}</p>
-          </header>
-          <dl aria-label="At a glance" className="grid gap-x-8 sm:grid-cols-2">
-            {glance.map(([k, v]) => (
-              <div key={k} className="flex gap-4 border-t border-line py-3">
-                <dt className="t-label w-24 shrink-0 text-muted">{k}</dt>
-                <dd className="t-base">{v}</dd>
-              </div>
-            ))}
-          </dl>
-          <Carousel slides={gallery.length ? gallery.filter((g) => !g.portrait) : slides} title={p.title} />
+        <div className="col-span-4 flex flex-col gap-14 sm:col-span-12 md:col-span-8">
           {toc.length >= TOC_MIN && (
             <details className="border-y border-line md:hidden">
               <summary className="t-label min-h-11 cursor-pointer py-3">On this page</summary>
               <nav aria-label="On this page, mobile" className="pb-3"><Toc items={toc} active={active} /></nav>
             </details>
           )}
-          {sections.map(([id, label, , body]) => (
-            <section key={id} id={id} tabIndex={-1} aria-labelledby={`${id}-h`} className="flex scroll-mt-24 flex-col gap-4 border-t border-line pt-4 outline-none">
-              <h2 id={`${id}-h`} className="t-label">{label}</h2>
+          {sections.map(([id, label, , body], n) => (
+            <section key={id} id={id} tabIndex={-1} aria-labelledby={`${id}-h`} className="flex scroll-mt-24 flex-col gap-5 border-t border-line pt-4 outline-none">
+              <div className="flex items-baseline gap-4">
+                <span aria-hidden="true" className="t-label-sm text-muted">{String(n + 1).padStart(2, '0')}</span>
+                <h2 id={`${id}-h`} className="t-h3">{label}</h2>
+              </div>
               {body()}
             </section>
           ))}
@@ -227,6 +289,7 @@ function CaseStudyPage({ i }) {
           <span className="t-h3 link-u self-start sm:self-end">{next.title} →</span>
         </Link>
       </nav>
+      <Lightbox items={shots} index={shot} onIndex={setShot} onClose={closeShot} />
     </article>
   );
 }

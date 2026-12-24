@@ -4,7 +4,11 @@
 //   contributions: { designed, developed, managed, others }: string[] each
 //   process: [{ title, text }] | challenges: [{ challenge, solution }]
 //   results: string[] | limits: string[] (honest scope notes)
-//   gallery: [{ src, alt, caption, portrait? }]
+//   gallery: [{ src, alt, caption, portrait? }]   the first landscape image is the cover, the rest are "Final interface"; portrait ones are "On a phone"
+//   annotated: { src, alt, notes: [{ x, y, title, text }] }   numbered markers on a screenshot (x, y in percent)
+//   compare: { label, text, pairs: [{ before: { src, alt, label }, after: {...}, caption }] }
+//   video: { src, poster, label, caption }
+//   constraints: string[] | flow: { text, caption, steps } (drawn like architecture)
 // Optional, each hidden until filled in (only true, checkable statements):
 //   glance: { data }                 one line on what data the project runs on (demo vs real)
 //   users: string[]                  who it is for
@@ -16,6 +20,42 @@
 //   lessons: string[] | future: string[]
 export const caseStudies = {
   resolve: {
+    users: [
+      'Requesters, who report incidents and follow their own tickets',
+      'Agents, who triage, work and resolve them',
+      'Group managers and administrators, who handle assignment groups, assets, people and reports',
+    ],
+    constraints: [
+      'A portfolio project with no real users, so every account and ticket is fictional',
+      'The rules have to hold even against a modified client',
+      'Anyone should be able to review it without creating an account',
+    ],
+    flow: {
+      text: 'An incident follows one lifecycle table. The board and the database both read from it, so a move that is not listed is not offered and not accepted.',
+      caption: 'The incident lifecycle as shipped. Cancelled can be reached from any stage before Resolved.',
+      steps: [
+        { label: 'Raised', items: [{ name: 'New', note: 'can be assigned or started' }] },
+        { label: 'Triage', items: [{ name: 'Assigned', note: 'needs an assignment group' }] },
+        { label: 'Work', items: [{ name: 'In progress', note: 'the SLA clock runs' }, { name: 'On hold', note: 'needs a hold reason; the clock pauses' }] },
+        { label: 'Finish', items: [{ name: 'Resolved', note: 'needs a resolution; can be reopened' }, { name: 'Closed', note: 'final' }] },
+      ],
+    },
+    annotated: {
+      src: '/images/projects/resolve.webp',
+      alt: 'Resolve dashboard with three numbered areas',
+      notes: [
+        { x: 9.5, y: 17.5, title: 'Needs you next', text: 'The dashboard leads with the tickets that need attention, each row carrying its priority and both SLA clocks.' },
+        { x: 9.5, y: 48.5, title: 'Totals second', text: 'Critical, breached and unassigned counts sit underneath, with the urgent ones in red.' },
+        { x: 9.5, y: 59, title: 'SLA performance', text: 'Compliance and open incidents by priority. When there is nothing to measure yet, it says so instead of showing 100%.' },
+      ],
+    },
+    decisions: [
+      { title: 'SLA state in words', text: 'Each clock reads Met, On track, At risk or Breached beside a short bar, so the state does not depend on color.' },
+      { title: 'Invalid moves are never offered', text: 'The board offers only the moves the lifecycle allows, and asks for a group, hold reason or resolution before it submits.' },
+      { title: 'The database is the authority', text: 'Lifecycle, privacy and tenant rules live in Postgres. The cost: some rules exist twice, in SQL and TypeScript, so parity tests compare them.' },
+      { title: 'One interface, two backends', text: 'Demo mode makes the app reviewable with no setup. The cost: two implementations to keep in step, and a separate cache so demo mode can never show live data.' },
+      { title: 'Work notes look different', text: 'On the ticket page an internal work note is boxed and labelled, and requesters cannot read it.' },
+    ],
     architecture: {
       text: 'The same screens run on Supabase or on sample data in the browser, through one Repo interface. The rules that matter live in Postgres, not in the client, so a modified client cannot bypass them.',
       caption: 'Resolve. Demo mode never touches live data.',
@@ -79,14 +119,36 @@ export const caseStudies = {
       'In-app notifications only, no email; the phone layout scrolls the incident table sideways; the live Supabase smoke checks cannot currently be rerun because that dev project was deleted.',
     ],
     gallery: [
-      { src: '/images/projects/resolve.webp', alt: 'Resolve service desk dashboard', caption: 'Dashboard' },
-      { src: '/images/projects/resolve-board.webp', alt: 'Resolve Kanban board with lifecycle rules', caption: 'Kanban board' },
-      { src: '/images/projects/resolve-ticket.webp', alt: 'Resolve ticket page', caption: 'Ticket page' },
-      { src: '/images/projects/resolve-mobile.webp', alt: 'Resolve on a phone', caption: 'Mobile layout', portrait: true },
+      { src: '/images/projects/resolve.webp', alt: 'Resolve dashboard: a Needs you next list with SLA states, counters and an SLA performance panel', caption: 'Dashboard' },
+      { src: '/images/projects/resolve-queue.webp', alt: 'Resolve incident table with priority, status, group, assignee and SLA columns', caption: 'Incident table' },
+      { src: '/images/projects/resolve-board.webp', alt: 'Resolve board with New, Assigned, In progress, On hold and Resolved columns', caption: 'Board: each card offers only its allowed moves' },
+      { src: '/images/projects/resolve-ticket.webp', alt: 'Resolve ticket page with activity, an internal work note, attachments and assignment fields', caption: 'Ticket page with an internal work note' },
+      { src: '/images/projects/resolve-mobile.webp', alt: 'Resolve dashboard on a phone with the counters in two columns', caption: 'Dashboard on a phone', portrait: true },
     ],
   },
 
   waypointr: {
+    users: ['People getting around Cebu and Bohol by jeepney, bus and ferry who would otherwise ask someone which one to take'],
+    constraints: [
+      'All transit data comes from OpenStreetMap, which is incomplete: some routes have no mapped stops, and few have schedules',
+      'No official fare table for some modes, so those fares are marked unverified',
+      'No live vehicle feed, so the app never shows a position it does not have',
+    ],
+    flow: {
+      text: 'A trip is planned in the browser from two places to a leg-by-leg route.',
+      caption: 'Route discovery.',
+      steps: [
+        { label: 'Ask', items: [{ name: 'Set A and B', note: 'search, tap the map, or use your location' }] },
+        { label: 'Compare', items: [{ name: 'Up to three options', note: 'fastest, fewest transfers, least walking' }] },
+        { label: 'Follow', items: [{ name: 'Leg by leg', note: 'walk, board, ride, ferry, with where to get off' }] },
+      ],
+    },
+    decisions: [
+      { title: 'Mode is never color alone', text: 'Routes are colored by mode and also carry an icon, a code and text, with a legend. Ferries draw as dashed lines.' },
+      { title: 'Say what is unknown', text: 'Times are labelled "est.", fares can read "unverified", and sampled pick-up points are called unofficial.' },
+      { title: 'Map first on a phone', text: 'The map takes the whole screen and the controls sit in a draggable bottom sheet with four tabs.' },
+      { title: 'No backend', text: 'Data is built into static files, so the app installs, needs no account and keeps working on a poor connection once loaded.' },
+    ],
     architecture: {
       text: 'There is no server. The data is generated at build time and the whole planner runs in the browser.',
       caption: 'WayPointr. Counts are from the Dec 2, 2026 snapshot.',
@@ -126,7 +188,7 @@ export const caseStudies = {
     process: [
       { title: 'Data first', text: 'Route and stop data comes from OpenStreetMap and is generated into static files, so the app needs no server. The current snapshot has 154 routes, 2,727 stops, 186 places, and 4,011 landmarks (generated Dec 2, 2026, ODbL 1.0).' },
       { title: 'Planner as pure modules', text: 'The planner is split into a graph, a priority queue, a schedule model, and a fare model, so each piece can be tested without a browser.' },
-      { title: 'Ship with checks', text: 'CI runs the typecheck, the test suite, and the production build on every push. A separate script audits colour contrast.' },
+      { title: 'Ship with checks', text: 'CI runs the typecheck, the test suite, and the production build on every push. A separate script audits color contrast.' },
     ],
     challenges: [
       { challenge: 'Fares are not fully known for every mode', solution: 'Jeepney and bus fares use the LTFRB matrix effective Sep 28, 2026. Ferry and city-bus fares are marked unverified in the interface, and a "Report a correction" link is on the page.' },
@@ -140,9 +202,9 @@ export const caseStudies = {
     ],
     limits: ['Lighthouse scores are lab results on a throttled, simulated phone; real devices and networks will vary. The map library is about 300 kB gzipped and loads after the route list so the panel appears first.'],
     gallery: [
-      { src: '/images/projects/waypointr.webp', alt: 'WayPointr map of Cebu transit routes with the route list sidebar', caption: 'Route browser' },
-      { src: '/images/projects/waypointr-plan.webp', alt: 'WayPointr trip plan from SM City Cebu to Tubigon Transport Terminal showing three options and the ferry leg on the map', caption: 'Trip planner' },
-      { src: '/images/projects/waypointr-mobile.webp', alt: 'WayPointr on a phone: map above, a bottom sheet with the trip planner form below', caption: 'Mobile layout', portrait: true },
+      { src: '/images/projects/waypointr.webp', alt: 'WayPointr map of Cebu with color-coded transit routes and the route list', caption: 'Route browser' },
+      { src: '/images/projects/waypointr-plan.webp', alt: 'WayPointr trip plan from SM City Cebu to Tubigon Transport Terminal with three options and the ferry leg on the map', caption: 'Trip planner: jeepney, then ferry to Bohol' },
+      { src: '/images/projects/waypointr-mobile.webp', alt: 'WayPointr on a phone: map above, a bottom sheet with the route list below', caption: 'Bottom sheet on a phone', portrait: true },
     ],
   },
 
@@ -237,19 +299,49 @@ export const caseStudies = {
   chronos: {
     glance: { data: 'No accounts or server; progress is saved in the browser' },
     overview:
-      'Chronos is a browser game that teaches Git. You type commands into a terminal to repair broken timelines, watch the commits and branches on a map, and get hints from a robot called Pip. The repository is simulated, so nothing on your computer is touched.',
+      'Chronos is a browser game that teaches Git. A broken timeline has to be repaired by typing real Git commands into a terminal, while commits and branches appear on a map and a robot called Pip gives hints. It has 29 missions in six chapters, from git init to git rebase. The repository is simulated, so nothing on your computer is touched.',
+    users: ['Students learning Git, from people who have never used it to people who copy a few commands for coursework'],
     goals: [
       'Practice Git by typing the commands, not by picking answers',
       'Show what each command does to commits, branches and files',
       'Accept any route that reaches the goal, judged by the result and not by the messages',
     ],
+    constraints: ['No account and no server; progress stays in the browser and can be exported', 'A simulation that is honest about where it differs from real Git', 'Playable by keyboard, with reduced motion supported'],
+    flow: {
+      text: 'Every mission runs the same loop. The player types, sees what moved, and asks for only as much help as needed.',
+      caption: 'The mission loop.',
+      steps: [
+        { label: 'Learn', items: [{ name: 'Lesson and goals', note: 'what broke and what finished looks like' }] },
+        { label: 'Act', items: [{ name: 'Type a command', note: 'with Tab completion' }] },
+        { label: 'Feedback', items: [{ name: 'Timeline map', note: 'commits and branches' }, { name: 'Files panel', note: 'working folder, staging area, repository' }, { name: 'Pip', note: 'explains what happened' }] },
+        { label: 'Stuck', items: [{ name: 'Hints in four steps', note: 'idea, command, syntax, solution' }] },
+        { label: 'Finish', items: [{ name: 'Goals checked by outcome', note: 'stars reflect how much help was used' }] },
+      ],
+    },
+    compare: {
+      label: 'Before and after',
+      text: 'The home screen at an early commit, and as it is now. The redesign added one clear way to start, chapter progress and totals above the mission list.',
+      pairs: [{
+        before: { src: '/images/projects/chronos-before-home.webp', alt: 'Earlier Chronos home screen: a title and a plain list of missions', label: 'Before' },
+        after: { src: '/images/projects/chronos-home.webp', alt: 'Current Chronos home screen with a logo, a Start learning button, chapter steps and a progress panel', label: 'After' },
+        caption: 'Mission list to guided home screen.',
+      }],
+    },
+    decisions: [
+      { title: 'Time travel as the metaphor', text: 'Every commit is a moment and every branch is another way it could have gone.' },
+      { title: 'A retro terminal', text: 'VT323 and IBM Plex Mono, a dark and a paper theme, and printer-paper banding, so typing commands feels like part of the story.' },
+      { title: 'Say what changed', text: 'After a command, a plain line states what moved, for example "readme.txt: untracked → staged".' },
+      { title: 'Mistakes are cheap', text: 'Undo returns an earlier copy of the whole repository, so trying a command costs nothing.' },
+      { title: 'Judge the outcome', text: 'A goal passes however the player got there. Recovery missions look for the exact commit, so look-alike files do not count.' },
+    ],
+    video: { src: '/media/chronos-mission.mp4', poster: '/media/chronos-mission.jpg', label: 'Chronos mission recording', caption: 'One mission played from start to finish. No audio.' },
     contributions: {
       developed: [
         'Git simulation in plain JavaScript: staging, commits, branches, merge and conflicts, rebase, revert, stash, reflog, and a simulated remote',
-        'Eight missions and a sandbox, with three levels of hints, stars, badges, move targets and timed challenges',
+        '29 missions with lessons and four-step hints, practice challenges, a sandbox, stars, badges and timed runs',
         'Terminal with Tab completion, a timeline map, a file panel, undo, and saved unfinished missions',
       ],
-      others: ['Solo project, built with Claude Code as an AI coding assistant (commits dated Dec 23, 2026)'],
+      others: ['Solo project, built with Claude Code as an AI coding assistant (commits from Dec 23, 2026)'],
     },
     process: [
       { title: 'Engine apart from the screen', text: 'The simulation has one entry point that takes a repository and a command line and returns a new repository, without changing the old one.' },
@@ -259,36 +351,14 @@ export const caseStudies = {
       { challenge: 'Players should be able to take a mistake back', solution: 'The whole repository, remote included, is one plain object, so undo is a list of earlier copies.' },
       { challenge: 'A goal could be faked with look-alike files', solution: 'Missions about recovering or merging a commit look for that exact commit.' },
     ],
-    results: ['92 engine and level tests pass (run Dec 23, 2026)'],
     limits: [
       'It is a simulation of Git, not Git itself: one flat folder, and one command at a time with no pipes.',
       'Not included: cherry-pick, tags, config, and reverting merge commits. Rebase has no -i or --onto.',
-      'Undo and reset are game features; they also reverse a push, which real Git cannot do that easily.',
+      'Not yet tested with students or on physical devices; a beta is planned.',
     ],
     gallery: [
-      { src: '/images/projects/chronos.webp', alt: 'Chronos sandbox: a timeline map with a merged branch, the terminal with Git output, and the file panel', caption: 'Sandbox after a merge' },
-      { src: '/images/projects/chronos-menu.webp', alt: 'Chronos mission list with the first mission unlocked and the rest locked', caption: 'Missions' },
-    ],
-  },
-
-  'japlearn-2': {
-    overview:
-      'Japlearn 2.0 is the second iteration of a Japanese learning platform, built for the IT411 Capstone 2 course by a team of five. I was the Project Manager.',
-    contributions: {
-      managed: [
-        'Project management plan (SPMP): scope, milestones, roles, and communication plan',
-        'Risk register with probability and impact scoring, kept in a shared Google Sheet; I am the owner of the three listed risks',
-        'Budget',
-        'Weekly team meeting and weekly adviser consultation',
-        'Re-baselined the plan after the MVP validation results',
-      ],
-      others: ['The other four members covered front end, back end, UI/UX, documentation, and QA/testing, per the SPMP role table'],
-    },
-    process: [
-      { title: 'Planning to MVP', text: 'Group planning began in February 2026; the SPMP records formal project initiation on Apr 28, and MVP development and deployment by May 29.' },
-      { title: 'MVP validation', text: 'Sep 23 – Oct 4, 2026 with 29 students and one instructor. Conversational response scored 73% against a 75% target, so it became the main refactoring priority.' },
-      { title: 'Re-plan', text: 'Findings were due Oct 12; the refactor and the updated SRS, SDD, and SPMP followed by Oct 17.' },
-      { title: 'Final validation', text: 'Planned for Nov 9–20, run Nov 13 – Dec 4, 2026 with 32 students and one instructor. Final defense was scheduled for Dec 11–12.' },
+      { src: '/images/projects/chronos.webp', alt: 'Chronos sandbox: the Pip hint panel, a timeline map after a merge, a Git terminal and a file panel', caption: 'Sandbox after a merge' },
+      { src: '/images/projects/chronos-mobile.webp', alt: 'Chronos home screen on a phone in the paper theme', caption: 'Paper theme on a phone', portrait: true },
     ],
     challenges: [
       { challenge: 'Conversational accuracy below target at the MVP stage (risk R1)', solution: 'The team shifted requirements and design toward a proficiency-based conversational progression, then re-validated.' },
@@ -298,8 +368,24 @@ export const caseStudies = {
   },
 
   klase: {
+    users: ['Students, who enroll, submit work and study', 'Instructors, who run courses and grade', 'Administrators, who manage accounts and courses'],
+    constraints: ['A course project with five original requirements: authentication, course management, enrollment, assignment submission and discussion forums', 'The scope grew well beyond them, to quizzes, flashcards, a planner, study groups and messaging'],
+    decisions: [
+      { title: 'Lead with what is due', text: 'The student dashboard opens with the number of assignments due this week, then four summary figures and the upcoming list.' },
+      { title: 'Status in words', text: 'Assignments are labelled Due soon, Overdue or Submitted, not marked by color alone.' },
+      { title: 'One shell for every page', text: 'A persistent sidebar and top bar keep courses, grades, calendar and study tools one step away.' },
+    ],
+    compare: {
+      label: 'Design and build',
+      text: 'The Redesign frame in Figma beside the page that shipped. A later design-parity pass compared the live pages with the frames for copy, button alignment and error pages.',
+      pairs: [{
+        before: { src: '/images/projects/klase-figma-login.webp', alt: 'Figma frame of the Klase log-in page with a form beside a violet panel', label: 'Figma' },
+        after: { src: '/images/projects/klase-live-login.webp', alt: 'The shipped Klase log-in page with a form beside a violet panel', label: 'Shipped' },
+        caption: 'Log in.',
+      }],
+    },
     overview:
-      'Klase is a learning management system with three roles (student, instructor, administrator) built for an Information Management 2 course. I worked on the interface and on the app itself.',
+      'Klase is a learning management system with three roles (student, instructor, administrator) built for an Information Management 2 course. I was the UI/UX designer and documentation lead, and also worked on the app itself.',
     goals: [
       'Cover the original five requirements: authentication, course management, enrollment, assignment submission, and discussion forums',
       'Give each role its own dashboard',
@@ -307,7 +393,7 @@ export const caseStudies = {
     ],
     contributions: {
       designed: ['The UI/UX in Figma: the original design and the "Redesign" frames that the current app follows (the repo README points to them)'],
-      others: ['Team project with two classmates; the repository has contributions from all three'],
+      others: ['Documentation lead: co-authored the functional requirements that shaped the layouts', 'Team project with two classmates; the repository has contributions from all three'],
     },
     process: [
       { title: 'Plan', text: 'Functional requirements document, a Gantt chart with an owner per task, and an entity relationship diagram in Figma, all kept with the repo.' },
@@ -320,6 +406,9 @@ export const caseStudies = {
       'Test suite of 275 tests passed at the time of that QA pull request',
     ],
     limits: ['A few Figma designs have no matching screen yet; the known gaps are listed in the pull requests.'],
+    gallery: [
+      { src: '/images/projects/klase-figma-dashboard.webp', alt: 'Klase student dashboard design: assignments due, progress figures, courses, calendar and grades', caption: 'Student dashboard, Figma Redesign frame (sample data)' },
+    ],
   },
 
   readkomi: {
@@ -353,6 +442,27 @@ export const caseStudies = {
   },
 
   lore: {
+    users: [
+      'People who have downloaded their own data exports and want to see what is in them',
+      'People who would rather not hand that data to another company to get a recap',
+    ],
+    flow: {
+      text: 'Nothing is saved until the person has seen what was detected, and nothing leaves the device at any step.',
+      caption: 'From export file to shareable recap.',
+      steps: [
+        { label: 'Import', items: [{ name: 'Choose an export file', note: 'eight platforms, or any CSV or spreadsheet' }] },
+        { label: 'Preview', items: [{ name: 'Check what was found', note: 'records, date range, duplicates and skipped rows' }] },
+        { label: 'Recap', items: [{ name: 'Swipe the story', note: 'one idea per slide' }, { name: 'Customize', note: 'palette, font and motion' }] },
+        { label: 'Export', items: [{ name: 'PNG, video or PDF', note: '9:16, 1:1, 4:5 or 16:9' }] },
+      ],
+    },
+    decisions: [
+      { title: 'Privacy wins over visuals', text: 'If a design needed data better left unkept, the design changed.' },
+      { title: 'Units are never added together', text: 'Minutes, messages and films stay in their own units. That is why the cross-platform story is told in chapters, not as one grand total.' },
+      { title: 'Labels show their rules', text: 'Identity labels such as "Night Owl" show the rule and the numbers, so they read as a description of data rather than a judgment of a person.' },
+      { title: 'One renderer', text: 'The story viewer and every export draw from the same slide renderer, so what you see is what you save.' },
+    ],
+    video: { src: '/media/lore-walkthrough.mp4', poster: '/media/lore-walkthrough.jpg', label: 'Lore product walkthrough', caption: '51-second captioned walkthrough with synthetic demo data, recorded from beta 0.9.0. No audio.' },
     architecture: {
       text: 'Everything happens on the device. One shared renderer draws the slides, so the viewer and every export look the same.',
       caption: 'Lore. Nothing is uploaded.',
@@ -376,7 +486,7 @@ export const caseStudies = {
     ],
     contributions: {
       designed: [
-        'Recap slides in the story format: one idea per slide, a colour and motif per platform',
+        'Recap slides in the story format: one idea per slide, a color and motif per platform',
         'Import studio with a step-by-step flow, a preview before anything is saved, and diagnostics for duplicates and skipped rows',
         'Export Studio with live preview, and native layouts for 9:16, 1:1, 4:5 and 16:9',
       ],
@@ -411,10 +521,14 @@ export const caseStudies = {
       'No testing on physical devices yet; video and PDF export are experimental and depend on the browser',
     ],
     gallery: [
+      { src: '/images/projects/lore.webp', alt: 'Lore landing page: the headline "Your year, as lore." over pink and violet rings', caption: 'Landing page' },
+      { src: '/images/projects/lore-recap.webp', alt: 'Lore story viewer showing 5,855 minutes listened in large lime numerals', caption: 'Story viewer (demo data)' },
       { src: '/images/projects/lore-import.webp', alt: 'Lore import studio showing a Spotify file detected with a preview of records, duplicates, and date range', caption: 'Import studio' },
       { src: '/images/projects/lore-dashboard.webp', alt: 'Lore dashboard with demo data', caption: 'Dashboard' },
       { src: '/images/projects/lore-compare.webp', alt: 'Lore vs. Lore comparison of two periods', caption: 'Lore vs. Lore' },
       { src: '/images/projects/lore-studio.webp', alt: 'Lore Export Studio with a 9:16 preview, aspect ratio and resolution options, and slide list', caption: 'Export Studio' },
+      { src: '/images/projects/lore-mobile.webp', alt: 'Lore story viewer on a phone', caption: 'Story viewer on a phone', portrait: true },
+      { src: '/images/projects/lore-life-mobile.webp', alt: 'Lore life story page on a phone', caption: 'Life Lore on a phone', portrait: true },
     ],
   },
 
@@ -481,5 +595,11 @@ export const caseStudies = {
     limits: [
       'The live demo needs sign-in: it opens on a login page, so you need to sign up to see the app.',
     ],
+  },
+
+  'discord-bots': {
+    overview: 'Two small Discord bots. The utility bot, written in Python with discord.py, plays music, greets members and offers basic moderation. The second, written with discord.js, joins your voice channel and stays until told to leave. Both handle each server independently.',
+    goals: ['Keep each server’s music queue and voice connection separate', 'Report real errors (missing permission, timeout, deleted channel) instead of failing silently'],
+    decisions: [{ title: 'Confirm before claiming success', text: 'The voice bot waits for the connection to report ready before it says it has joined.' }],
   },
 };
