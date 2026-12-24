@@ -1,0 +1,516 @@
+{
+ "/images/projects/chronos-before-home.webp": {
+  "w": 1200,
+  "h": 797,
+  "files": [
+   [
+    640,
+    "chronos-before-home-640"
+   ],
+   [
+    1200,
+    "chronos-before-home"
+   ],
+   [
+    1280,
+    "chronos-before-home-2400"
+   ]
+  ]
+ },
+ "/images/projects/chronos-home.webp": {
+  "w": 1200,
+  "h": 750,
+  "files": [
+   [
+    640,
+    "chronos-home-640"
+   ],
+   [
+    1200,
+    "chronos-home"
+   ],
+   [
+    2400,
+    "chronos-home-2400"
+   ]
+  ]
+ },
+ "/images/projects/chronos-mobile.webp": {
+  "w": 390,
+  "h": 844,
+  "files": [
+   [
+    390,
+    "chronos-mobile"
+   ]
+  ]
+ },
+ "/images/projects/chronos.webp": {
+  "w": 1200,
+  "h": 750,
+  "files": [
+   [
+    640,
+    "chronos-640"
+   ],
+   [
+    1200,
+    "chronos"
+   ],
+   [
+    2400,
+    "chronos-2400"
+   ]
+  ]
+ },
+ "/images/projects/freq-player.webp": {
+  "w": 1200,
+  "h": 675,
+  "files": [
+   [
+    640,
+    "freq-player-640"
+   ],
+   [
+    1200,
+    "freq-player"
+   ]
+  ]
+ },
+ "/images/projects/freq.webp": {
+  "w": 1200,
+  "h": 750,
+  "files": [
+   [
+    640,
+    "freq-640"
+   ],
+   [
+    1200,
+    "freq"
+   ]
+  ]
+ },
+ "/images/projects/japlearn.webp": {
+  "w": 1200,
+  "h": 750,
+  "files": [
+   [
+    640,
+    "japlearn-640"
+   ],
+   [
+    1200,
+    "japlearn"
+   ]
+  ]
+ },
+ "/images/projects/klase-figma-dashboard.webp": {
+  "w": 1200,
+  "h": 1067,
+  "files": [
+   [
+    640,
+    "klase-figma-dashboard-640"
+   ],
+   [
+    1200,
+    "klase-figma-dashboard"
+   ],
+   [
+    1440,
+    "klase-figma-dashboard-2400"
+   ]
+  ]
+ },
+ "/images/projects/klase-figma-login.webp": {
+  "w": 1200,
+  "h": 750,
+  "files": [
+   [
+    640,
+    "klase-figma-login-640"
+   ],
+   [
+    1200,
+    "klase-figma-login"
+   ],
+   [
+    1440,
+    "klase-figma-login-2400"
+   ]
+  ]
+ },
+ "/images/projects/klase-live-login.webp": {
+  "w": 1200,
+  "h": 750,
+  "files": [
+   [
+    640,
+    "klase-live-login-640"
+   ],
+   [
+    1200,
+    "klase-live-login"
+   ],
+   [
+    1440,
+    "klase-live-login-2400"
+   ]
+  ]
+ },
+ "/images/projects/lore-compare.webp": {
+  "w": 1200,
+  "h": 750,
+  "files": [
+   [
+    640,
+    "lore-compare-640"
+   ],
+   [
+    1200,
+    "lore-compare"
+   ]
+  ]
+ },
+ "/images/projects/lore-dashboard.webp": {
+  "w": 1200,
+  "h": 750,
+  "files": [
+   [
+    640,
+    "lore-dashboard-640"
+   ],
+   [
+    1200,
+    "lore-dashboard"
+   ]
+  ]
+ },
+ "/images/projects/lore-import.webp": {
+  "w": 1200,
+  "h": 750,
+  "files": [
+   [
+    640,
+    "lore-import-640"
+   ],
+   [
+    1200,
+    "lore-import"
+   ]
+  ]
+ },
+ "/images/projects/lore-life-mobile.webp": {
+  "w": 1170,
+  "h": 2532,
+  "files": [
+   [
+    640,
+    "lore-life-mobile-640"
+   ],
+   [
+    1170,
+    "lore-life-mobile"
+   ]
+  ]
+ },
+ "/images/projects/lore-mobile.webp": {
+  "w": 1170,
+  "h": 2532,
+  "files": [
+   [
+    640,
+    "lore-mobile-640"
+   ],
+   [
+    1170,
+    "lore-mobile"
+   ]
+  ]
+ },
+ "/images/projects/lore-recap.webp": {
+  "w": 1200,
+  "h": 750,
+  "files": [
+   [
+    640,
+    "lore-recap-640"
+   ],
+   [
+    1200,
+    "lore-recap"
+   ],
+   [
+    2400,
+    "lore-recap-2400"
+   ]
+  ]
+ },
+ "/images/projects/lore-studio.webp": {
+  "w": 1200,
+  "h": 750,
+  "files": [
+   [
+    640,
+    "lore-studio-640"
+   ],
+   [
+    1200,
+    "lore-studio"
+   ]
+  ]
+ },
+ "/images/projects/lore.webp": {
+  "w": 1200,
+  "h": 750,
+  "files": [
+   [
+    640,
+    "lore-640"
+   ],
+   [
+    1200,
+    "lore"
+   ],
+   [
+    2400,
+    "lore-2400"
+   ]
+  ]
+ },
+ "/images/projects/marginalia-drawing.webp": {
+  "w": 1200,
+  "h": 750,
+  "files": [
+   [
+    640,
+    "marginalia-drawing-640"
+   ],
+   [
+    1200,
+    "marginalia-drawing"
+   ]
+  ]
+ },
+ "/images/projects/marginalia.webp": {
+  "w": 1200,
+  "h": 750,
+  "files": [
+   [
+    640,
+    "marginalia-640"
+   ],
+   [
+    1200,
+    "marginalia"
+   ]
+  ]
+ },
+ "/images/projects/memora.webp": {
+  "w": 1200,
+  "h": 750,
+  "files": [
+   [
+    640,
+    "memora-640"
+   ],
+   [
+    1200,
+    "memora"
+   ]
+  ]
+ },
+ "/images/projects/mentalease.webp": {
+  "w": 1200,
+  "h": 750,
+  "files": [
+   [
+    640,
+    "mentalease-640"
+   ],
+   [
+    1200,
+    "mentalease"
+   ]
+  ]
+ },
+ "/images/projects/readkomi-browse.webp": {
+  "w": 1200,
+  "h": 750,
+  "files": [
+   [
+    640,
+    "readkomi-browse-640"
+   ],
+   [
+    1200,
+    "readkomi-browse"
+   ]
+  ]
+ },
+ "/images/projects/readkomi-series.webp": {
+  "w": 1200,
+  "h": 750,
+  "files": [
+   [
+    640,
+    "readkomi-series-640"
+   ],
+   [
+    1200,
+    "readkomi-series"
+   ]
+  ]
+ },
+ "/images/projects/readkomi.webp": {
+  "w": 1200,
+  "h": 750,
+  "files": [
+   [
+    640,
+    "readkomi-640"
+   ],
+   [
+    1200,
+    "readkomi"
+   ]
+  ]
+ },
+ "/images/projects/resolve-board.webp": {
+  "w": 1200,
+  "h": 750,
+  "files": [
+   [
+    640,
+    "resolve-board-640"
+   ],
+   [
+    1200,
+    "resolve-board"
+   ],
+   [
+    2400,
+    "resolve-board-2400"
+   ]
+  ]
+ },
+ "/images/projects/resolve-mobile.webp": {
+  "w": 1170,
+  "h": 2532,
+  "files": [
+   [
+    640,
+    "resolve-mobile-640"
+   ],
+   [
+    1170,
+    "resolve-mobile"
+   ]
+  ]
+ },
+ "/images/projects/resolve-queue.webp": {
+  "w": 1200,
+  "h": 750,
+  "files": [
+   [
+    640,
+    "resolve-queue-640"
+   ],
+   [
+    1200,
+    "resolve-queue"
+   ],
+   [
+    2400,
+    "resolve-queue-2400"
+   ]
+  ]
+ },
+ "/images/projects/resolve-ticket.webp": {
+  "w": 1200,
+  "h": 750,
+  "files": [
+   [
+    640,
+    "resolve-ticket-640"
+   ],
+   [
+    1200,
+    "resolve-ticket"
+   ],
+   [
+    2400,
+    "resolve-ticket-2400"
+   ]
+  ]
+ },
+ "/images/projects/resolve.webp": {
+  "w": 1200,
+  "h": 750,
+  "files": [
+   [
+    640,
+    "resolve-640"
+   ],
+   [
+    1200,
+    "resolve"
+   ],
+   [
+    2400,
+    "resolve-2400"
+   ]
+  ]
+ },
+ "/images/projects/waypointr-mobile.webp": {
+  "w": 1170,
+  "h": 2532,
+  "files": [
+   [
+    640,
+    "waypointr-mobile-640"
+   ],
+   [
+    1170,
+    "waypointr-mobile"
+   ]
+  ]
+ },
+ "/images/projects/waypointr-plan.webp": {
+  "w": 1200,
+  "h": 750,
+  "files": [
+   [
+    640,
+    "waypointr-plan-640"
+   ],
+   [
+    1200,
+    "waypointr-plan"
+   ],
+   [
+    2400,
+    "waypointr-plan-2400"
+   ]
+  ]
+ },
+ "/images/projects/waypointr.webp": {
+  "w": 1200,
+  "h": 750,
+  "files": [
+   [
+    640,
+    "waypointr-640"
+   ],
+   [
+    1200,
+    "waypointr"
+   ],
+   [
+    2400,
+    "waypointr-2400"
+   ]
+  ]
+ }
+}
