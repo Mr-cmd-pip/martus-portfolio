@@ -32,12 +32,12 @@ export default function Projects() {
       {view === 'carousel' ? <ProjectShelf list={projects} /> : (
         <div className="flex flex-col gap-16 md:gap-20">
           <div className="flex flex-col gap-6">
-            <h3 className="t-label uppercase tracking-wide">Selected work</h3>
+            <h3 className="t-label">Selected work</h3>
             <ProjectGrid list={selected} label="Selected work" large />
           </div>
           <div className="flex flex-col gap-6 border-t border-ink pt-6">
             <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-              <h3 className="t-label uppercase tracking-wide">Project archive</h3>
+              <h3 className="t-label">Project archive</h3>
               <Toggle label="Filter the archive" options={FILTERS.map((f) => [f, `${f.replace(' Development', '')} (${count(f)})`])} value={filter} onChange={setFilter} />
             </div>
             <p className="sr-only" role="status">{shown.length} projects shown</p>

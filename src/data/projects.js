@@ -311,6 +311,7 @@ const allProjects = [
     accent: '#8B9BFF', // card glow and highlights
     categories: ['Full-Stack Development'],
     title: 'Discord Bots',
+    cover: [['Utility bot · discord.py', 'Music, moderation, welcome, general commands'], ['AFK voice bot · discord.js', 'Stays in your voice channel until told to leave']],
     role: 'Solo Project',
     roleNote: 'Modular utility bot & AFK voice bot',
     description:

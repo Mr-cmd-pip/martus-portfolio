@@ -34,7 +34,7 @@ export default function Skills() {
         <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
           {skills.map((g) => (
             <div key={g.category} className="flex flex-col gap-3">
-              <h3 className="t-label uppercase tracking-wide">{g.category}</h3>
+              <h3 className="t-label">{g.category}</h3>
               <ul className="border-b border-line">
                 {g.items.map((x) => <Skill key={x.name} {...x} />)}
               </ul>

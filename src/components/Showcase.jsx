@@ -51,7 +51,7 @@ export default function Showcase() {
             onPointerEnter={() => want(i)}
             className={`t-label-sm -mb-px flex min-h-11 items-center gap-2 border-b-2 text-left transition-colors hover:text-ink ${i === on ? 'border-ink text-ink' : 'border-transparent text-muted'}`}
           >
-            <span aria-hidden="true" className="hidden sm:inline">{String(i + 1).padStart(2, '0')}</span>
+            <span aria-hidden="true" className="hidden sm:inline">{i + 1}</span>
             {p.title}
           </button>
         ))}

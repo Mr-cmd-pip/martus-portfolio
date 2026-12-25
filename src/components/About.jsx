@@ -39,7 +39,7 @@ export default function About() {
         </div>
 
         <div className="flex flex-col gap-4">
-          <h3 className="t-label uppercase tracking-wide">Experience and education</h3>
+          <h3 className="t-label">Experience and education</h3>
           <ol aria-label="Timeline">
             {timeline.map((r) => (
               <li key={r.title} className="grid-12 gap-y-2 border-t border-line py-5">
