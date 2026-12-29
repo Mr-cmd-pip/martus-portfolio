@@ -4,7 +4,7 @@ import ProjectShelf from './ProjectShelf';
 import Section from './Section';
 import { useSessionState } from './useSessionState';
 
-const VIEWS = [['grid', 'Grid'], ['carousel', 'Carousel']];
+const VIEWS = [['carousel', 'Carousel'], ['grid', 'Grid']];
 const FILTERS = ['All', 'UI/UX Design', 'Front-End Development', 'Full-Stack Development', 'Project Management'];
 const chip = 't-label-sm inline-flex min-h-11 items-center border border-control px-4 transition-colors hover:border-ink aria-pressed:border-inverse aria-pressed:bg-inverse aria-pressed:text-on-inverse';
 
@@ -18,10 +18,10 @@ function Toggle({ label, options, value, onChange, className = '' }) {
   );
 }
 
-/** Selected Work and the Project Archive (grid, the default), or every project on the carousel. View and filter are remembered. */
+/** Selected Work and the Project Archive in grid view, or every project on the carousel. Carousel is the default; view and filter are remembered. */
 export default function Projects() {
   const { projects, selectedWork } = siteData;
-  const [view, setView] = useSessionState('projects-view', 'grid', VIEWS.map(([id]) => id));
+  const [view, setView] = useSessionState('projects-view-v2', 'carousel', VIEWS.map(([id]) => id));
   const [filter, setFilter] = useSessionState('projects-filter', 'All', FILTERS);
   const selected = selectedWork.map((id) => projects.find((p) => p.id === id)).filter(Boolean);
   const archive = projects.filter((p) => !selectedWork.includes(p.id));
