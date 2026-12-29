@@ -4,7 +4,7 @@ const allProjects = [
   {
     id: 'resolve',
     kind: 'IT service management platform',
-    pitch: 'A service desk that helps IT teams manage incidents, track deadlines and coordinate resolutions.',
+    pitch: 'IT teams need to spot urgent incidents and move them through a reliable process. Resolve brings triage, SLA clocks, and enforced lifecycle rules into one service desk.',
     myRole: 'Product design · Full-stack · Solo',
     order: 1,
     year: '2026',
@@ -25,7 +25,7 @@ const allProjects = [
   {
     id: 'lore',
     kind: 'Local-first recap studio',
-    pitch: 'Turns the data exports you already own into a swipeable year in review, without uploading anything.',
+    pitch: 'Your personal data is spread across services, but a recap should not require handing it to another one. Lore turns local exports into a private, swipeable year in review.',
     myRole: 'UI/UX design · Data visualization · Solo',
     order: 2,
     year: '2026',
@@ -69,7 +69,7 @@ const allProjects = [
   {
     id: 'waypointr',
     kind: 'Cebu transit explorer',
-    pitch: 'Puts Cebu’s jeepney, bus and ferry routes on one map and plans the trip between two places.',
+    pitch: 'Finding a way across Cebu by jeepney, bus, or ferry can mean asking around. WayPointr puts routes on one map and plans a trip, including transfers and ferry legs.',
     myRole: 'Product design · Front-end · Solo',
     order: 4,
     year: '2026',
@@ -149,7 +149,7 @@ const allProjects = [
   {
     id: 'chronos',
     kind: 'Git learning game',
-    pitch: 'Teaches Git by having you type the commands that repair a broken timeline.',
+    pitch: 'Git is easier to learn by doing than by memorizing commands. Chronos turns practice into missions where you type commands to repair a broken timeline.',
     myRole: 'Learning design · Front-end · Solo',
     order: 7,
     year: '2026',

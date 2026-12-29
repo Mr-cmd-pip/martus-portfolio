@@ -4,8 +4,8 @@ export const hero = {
   status: 'Open to internships and freelance work',
   // Small line above the headline: the role, stated plainly.
   role: 'UI/UX Designer & Front-end Developer',
-  headline: 'I design interfaces and build the software behind them.',
-  subtitle: 'Fourth-year IT student based in Cebu, Philippines. I turn ideas into working digital products, from Figma prototypes to deployed applications.',
+  headline: 'I turn ideas into thoughtful digital products.',
+  subtitle: 'From interface design to full-stack development, I take projects from first sketch to live product.',
   primaryCta: { label: 'Explore my work', mark: '↗', href: '/projects' },
   secondaryCta: { label: 'View résumé', mark: '↓', href: '/Matthew-Rimar-Martus-Resume.pdf' },
   resumeUrl: '/Matthew-Rimar-Martus-Resume.pdf',
